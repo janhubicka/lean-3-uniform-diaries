@@ -86,3 +86,8 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedWord_bit
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedTable_same
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedWord_same
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.markerBase_faithful
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.blockBase_faithful
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedTable_reflect
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedState_reflect

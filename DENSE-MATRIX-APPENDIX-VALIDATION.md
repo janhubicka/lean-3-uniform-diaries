@@ -169,3 +169,16 @@ composition. Integrate the selected-history readout and repair
 these errors. The checked IntrinsicLocal and BlockBoundary proofs
 are unchanged. The next outstanding mathematical step is the
 anchored leaf-to-diary lift.
+
+### Staged faithfulness of the realized projected state
+
+ProjectionFaithfulness isolates the exact initial frontier hypothesis
+and proves it for both the arbitrary-diary marker anchor and the actual
+complete-block anchor. A lost singleton or pair distinction would have
+its first meet strictly below the selected cut: if before the anchor,
+initial faithfulness is contradicted; otherwise the selected marker
+column bit or pair-word bit contradicts equality. This proves the
+reflection direction of the selected state invariant, complementing
+the easy forward direction in ProjectionReadout. The actual sign and
+normalized pair-word identities, split images, and capped-meet cases
+remain to be linked. Staged source, pending compiler checks.
