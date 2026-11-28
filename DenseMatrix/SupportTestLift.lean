@@ -258,6 +258,7 @@ theorem tests_of_exactTR {H K : Ordered3Graph Nat} {g : Nat → Nat}
       have hk' := hk _ _ _ he
       exact (h.2.2.1 _ _ _ (h.1.lt_iff_lt.mp hk'.1) (h.1.lt_iff_lt.mp hk'.2)).mpr he
 
+include D in
 theorem exists_unique_lift (E : RoleDiary K) :
     ∃! g : Nat → Nat, ExactTR H K 3 g ∧ ∀ x, IsLeaf H x → g x = f x := by
   refine ⟨lift (K := K) D f,⟨exact_lift D f C E,lift_leaf D f C⟩,?_⟩

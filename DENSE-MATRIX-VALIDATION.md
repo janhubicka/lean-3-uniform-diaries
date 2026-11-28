@@ -1235,3 +1235,18 @@ corollary unchanged. This is an import refactoring on the
 validation branch, not a mathematical change; the reduced
 closure and proof terms must be checked by the new CI. The
 last completely green baseline remains 7409444.
+
+## Batch 34: reduced import closure verified; repair canonical partition
+
+CI 46172317849 (f843a3e) passed the source integrity audit
+with only 354 active local Lean files (previously 747).
+No archived Ramsey/stabilization import paths were reported
+by the provenance audit. FiniteDiaryBridge, FiniteSupportShapes,
+and CanonicalLeafSets compiled against the pruned closure.
+The three computational regressions passed. The remaining
+compiler errors are localized to the dependent colour
+definition, two misplaced include commands, and a missing
+proof-only source diary argument in exists_unique_lift.
+Repair those without changing the mathematical statements.
+The full integrated axiom/proof-term audits still await
+a successful build.

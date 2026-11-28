@@ -27,7 +27,8 @@ noncomputable def totalColour (L : Finset Nat) : Refined m colors := by
 theorem totalColour_valid (L : LeafSets K m) :
     totalColour m colors χ L.val = (χ L,leafShape K m L) := by
   classical
-  simp [totalColour,L.property]
+  unfold totalColour
+  rw [dif_pos L.property]
 
 noncomputable def tupleLeaves (F : Nat → Nat) (c : Shapes m)
     (v : Fin c.1.val → Nat) : Finset Nat := by
@@ -35,10 +36,10 @@ noncomputable def tupleLeaves (F : Nat → Nat) (c : Shapes m)
   exact (frameLeaves (boundedShapeGraph c) c.1.val).image
     (fun i => if hi : i < c.1.val then F (v ⟨i,hi⟩) else 0)
 
+include D in
 /-- On an actual finite support tuple the colour domain
 recovers precisely the selected leaves, not all support
 vertices. -/
-include D in
 theorem tupleLeaves_actual (L : LeafSets K m) (F g : Nat → Nat)
     (c : Shapes m) (hc : c = leafShape K m L) :
     tupleLeaves m F c (fun i => g (finiteSupportIndexTotal (finiteLeafMeetSupport K L.val) i.val)) =
@@ -122,9 +123,9 @@ theorem refined_homogeneous (F : markerGeneric.graph.Embedding K)
     tupleLeaves_actual D m M F.toFun (g ∘ p) c hMc.symm] at he
   exact he
 
+include D in
 /-- Canonical partition on the actual diary self-embedding
 range, for all m-element leaf subsets simultaneously. -/
-include D in
 theorem canonical (hu : UniversalRange K {x | IsLeaf K x}) :
     ∃ h : Nat → Nat, ∃ hh : ExactTR K K 3 h,
       ∃ hl : ∀ x, IsLeaf K x → IsLeaf K (h x),
