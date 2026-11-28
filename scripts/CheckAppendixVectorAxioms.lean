@@ -1,0 +1,15 @@
+import DenseMatrixAppendix.VectorWedge
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.tag_lt
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.tag_cover_reflect
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.bot_cover_tag_root
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.gluedLevels_strict
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.glue_root
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.vector_glue
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.glue_vector
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.rootedEquiv
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.glue_refines_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.glue_tag_initialPart
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.glue_bot_initialPart
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.glue_approx_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.glue_neighborhood_iff
