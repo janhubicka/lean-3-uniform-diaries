@@ -173,10 +173,10 @@ theorem pair_agreement (i x y z w : Nat) (hi : i ≤ c)
     exact (P.pair a x y (ha.trans_le hix) hxy (ha.trans_le hi) hl hl').trans
       ((h ha).trans (P.pair a z w (ha.trans_le hiz) hzw (ha.trans_le hi) hl'' hl''').symm)
 
+include P hmono in
 /-- Early meets are preserved even when one or more endpoints
 are already in the fixed prefix. This covers all marker and
 old capped-meet cases, not only active future pairs. -/
-include P hmono in
 theorem early_one (hfix : ∀ j < c, f j = j)
     (x y : Nat) (hl : IsLeaf H x) (hl' : IsLeaf H y)
     (hm : H.oneMeetLevel x y < c) :

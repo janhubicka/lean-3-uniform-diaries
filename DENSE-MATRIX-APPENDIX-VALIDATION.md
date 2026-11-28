@@ -280,3 +280,23 @@ PastData, and the exact leaf meets use early/capped/split cases.
 The fullAction_exact endpoint upgrades the leaf meets to all full
 meets via the checked diary_embedding_of_leaf_meets lemma. This is
 a source implementation of the main geometric lemma, pending CI.
+
+### Consolidated appendix batch: actual infinite diary endpoints
+
+AnchoredRamsey packages the two anchor modes, constructs the actual
+full maps on a fixed reservoir stem, and proves finite-prefix
+continuity using fixed witnesses for each split. It applies the
+already checked full Souslin theorem to the relative embedding
+colour classes, using the literal factorization and uniqueness of
+diary maps. The intended endpoints are countable_diary_souslin on
+an arbitrary universal diary, block_relative_souslin for every
+complete cut, and block_intrinsic_local_souslin. These depend on
+the new geometric proofs, all staged pending CI; no claim of
+kernel verification of those endpoints yet. Finite source case is
+covered by the existing finite theorem. Expanded-leaf transfer,
+vector equivalence and the A.3(2)/ideal obstruction remain separate.
+
+Batch policy: accumulate the projection fixes, physical event
+geometry, mixed-pair/old-prefix proof, full map and topological
+transfer on appendix-next. Advance appendix once to the consolidated
+commit. Do not start a job for every helper or partial proof.
