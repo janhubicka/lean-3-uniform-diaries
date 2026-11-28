@@ -1164,3 +1164,9 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteEnumerationConditions.two_nontrivial
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteEnumerationConditions.first_singleton_sign
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteEnumerationConditions.finite_edge_cases
+
+#print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafCandidates.filtered_proper_mem
+#print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafCandidates.filteredAssignment_mem
+#print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafCandidates.candidate_counts
+#print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafCandidates.candidate_total
+#print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafCandidates.accepted_sound

@@ -1803,3 +1803,15 @@ and that the entire literal finite edge table is determined by the
 roles and permitted incidence tables. These are the soundness and
 exhaustiveness restrictions used by the small direct numerical search.
 They are staged pending CI and not yet a certified enumeration.
+
+### Staged direct executable compact candidate generator
+
+ThreeLeafCandidates enumerates the 3 leaf positions, 2 singleton
+positions, remaining pair splits, and nontrivial active positive masks
+using List.sublists and sublistsLen. The first singleton separation
+computes the sign, rather than treating signs as independent extra
+bits. The intended candidate_counts certificate checks 28/480/5616
+candidates by length (6124 total). Filtered-mask enumeration has a
+generic completeness lemma and accepted_sound uses the exact checker.
+Full finite-frame reconstruction and accepted cardinal evaluation
+remain separate, pending compilation. No main baseline change.
