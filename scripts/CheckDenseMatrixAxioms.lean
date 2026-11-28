@@ -1105,3 +1105,18 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.frozen_equivalence
 #print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.frozen_step
 #print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.telescoping
+
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.count_events
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.one_equiv
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.pair_equiv
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.endCut_ge
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.lt_endCut
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.mem_oneEvents
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.oneEvent_role
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.one_separation
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.one_step
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.singleton_split_count
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.mem_pairs
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.mem_twoEvents
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.pair_step
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.pair_split_bound

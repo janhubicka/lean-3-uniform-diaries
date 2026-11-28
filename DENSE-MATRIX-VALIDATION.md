@@ -1682,3 +1682,16 @@ the surviving binary test. These generic lemmas will be applied to
 singleton and pair types of an embedded finite diary. They are staged
 and uncompiled, not a new numerical count result. Enable CI on the
 supplement branch only, retaining the exact green main baseline.
+
+### Staged sharp split-count applications
+
+SharpSplitCounts applies frozen partition accounting to all selected
+leaves and ordered pairs of leaves in a countable diary. The event sets
+are the distinct singleton meets and the genuine pair-split meets.
+The tests are only enabled at events occurring in the selected support;
+else the surviving classes cannot separate (by the first-difference
+meet lemma). At the final cut the singleton partition is discrete,
+and the pair partition has at most binomial(m,2) classes. The intended
+endpoints are singleton_split_count (m-1) and pair_split_bound. These
+source proofs are staged, pending Lean, and the remaining finite-frame
+adapter will identify the event sets with the actual source splits.
