@@ -21,3 +21,5 @@ import DenseMatrix.UniversalPrefix
 import DenseMatrix.FiniteTailAvoidance
 import DenseMatrix.WedgeCoordinates
 import DenseMatrix.PictureCompletion
+import DenseMatrix.HistoryPictureMeets
+import DenseMatrix.ConversePicture

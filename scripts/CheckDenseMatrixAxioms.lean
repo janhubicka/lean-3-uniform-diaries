@@ -221,3 +221,17 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.PictureCompletion.next_eq_required
 #print axioms ThreeUniformDiaries.DenseMatrix.PictureCompletion.required_mem
 #print axioms ThreeUniformDiaries.DenseMatrix.PictureCompletion.exists_strong_completion
+
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryTower.nodeAt_inf_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.oneHistory_inf
+#print axioms ThreeUniformDiaries.DenseMatrix.pairHistory_inf
+#print axioms ThreeUniformDiaries.DenseMatrix.enumHistory_le
+#print axioms ThreeUniformDiaries.DenseMatrix.enumHistory_inf
+#print axioms ThreeUniformDiaries.DenseMatrix.ConversePicture.map_min_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.ConversePicture.one_meet_closed
+#print axioms ThreeUniformDiaries.DenseMatrix.ConversePicture.pair_meet_closed
+#print axioms ThreeUniformDiaries.DenseMatrix.ConversePicture.enum_meet_closed
+#print axioms ThreeUniformDiaries.DenseMatrix.ConversePicture.one_selected_rank
+#print axioms ThreeUniformDiaries.DenseMatrix.ConversePicture.pair_selected_rank
+#print axioms ThreeUniformDiaries.DenseMatrix.ConversePicture.enum_selected_rank
+#print axioms ThreeUniformDiaries.DenseMatrix.ConversePicture.typeRespecting_pictures_closed

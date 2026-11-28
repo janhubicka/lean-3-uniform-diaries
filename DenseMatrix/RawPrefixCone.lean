@@ -36,17 +36,20 @@ theorem prefixAt_compatible {base : (k : Nat) → OneHistory k}
   intro i hi hn
   change restrictEnum i (k+1) hi
     (restrictEnum (k+1) (a.last+1) (Nat.succ_le_succ hk) a.history) = _
-  rw [restrictEnum_trans]
-  exact ha i (by omega) hn
+  have hi' : i ≤ k+1 := hi
+  exact (restrictEnum_trans hi' (Nat.succ_le_succ hk) a.history).trans
+    (ha i (hi'.trans (Nat.succ_le_succ hk)) hn)
 
 theorem compatible_branch (base b : (k : Nat) → OneHistory k)
     (n : Nat) (h : branchPrefix b n = branchPrefix base n) (i : Nat) :
     (rawBranchNode b i).Compatible base n := by
   intro k hk hkn
   change restrictEnum k (i+1) hk (branchPrefix b (i+1)) = _
-  rw [branchPrefix_restrict]
+  have hk' : k ≤ i+1 := hk
   calc
-    branchPrefix b k = restrictEnum k n hkn (branchPrefix b n) :=
+    restrictEnum k (i+1) hk' (branchPrefix b (i+1)) = branchPrefix b k :=
+      branchPrefix_restrict b hk'
+    _ = restrictEnum k n hkn (branchPrefix b n) :=
       (branchPrefix_restrict b hkn).symm
     _ = restrictEnum k n hkn (branchPrefix base n) := congrArg _ h
     _ = branchPrefix base k := branchPrefix_restrict base hkn
@@ -57,7 +60,8 @@ theorem compatible_unique_initial {base : (k : Nat) → OneHistory k}
     a = rawBranchNode base a.last := by
   cases a with
   | mk j p =>
-    have he := h (j+1) (le_refl _) (by omega)
+    change j < n at ha
+    have he := h (j+1) (le_refl _) (Nat.succ_le_of_lt ha)
     change restrictEnum (j+1) (j+1) (le_refl _) p = branchPrefix base (j+1) at he
     rw [restrictEnum_self] at he
     exact congrArg (RawBranchNode.mk j) he
@@ -65,9 +69,8 @@ theorem compatible_unique_initial {base : (k : Nat) → OneHistory k}
 theorem prefixAt_branch (b : (k : Nat) → OneHistory k)
     {i j : Nat} (h : i ≤ j) :
     (rawBranchNode b j).prefixAt i h = rawBranchNode b i := by
-  change RawBranchNode.mk i (restrictEnum (i+1) (j+1) _
-    (branchPrefix b (j+1))) = RawBranchNode.mk i (branchPrefix b (i+1))
-  rw [branchPrefix_restrict]
+  exact congrArg (RawBranchNode.mk i)
+    (branchPrefix_restrict b (Nat.succ_le_succ h))
 
 /-- The raw history prefix of length n is uniquely determined by
 its restrictions. The compatible-cone definition includes no
@@ -252,7 +255,8 @@ theorem enumeration_initial (i : Nat) (hi : i < n) :
       have he := congrArg (fun a : RawPrefixCone base n => a.val.last) (hp.symm.trans hj)
       change j = i at he
       omega
-    have hlo := enumeration_length_mono base n hij
+    have hlo : (enumeration base n i).val.last ≤ (enumeration base n j).val.last :=
+      enumeration_length_mono base n hij
     rw [hj] at hlo
     change (enumeration base n i).val.last ≤ i at hlo
     have hge : i ≤ (enumeration base n i).val.last := by
@@ -300,7 +304,10 @@ theorem parentIndex_lt (hn : 0 < n) (j : Nat) (hj : 0 < j) :
     (enumeration base n).symm (parentNode base n (enumeration base n j)) < j := by
   by_contra hh
   have hle := Nat.le_of_not_gt hh
-  have hm := enumeration_length_mono base n hle
+  have hm : (enumeration base n j).val.last ≤
+      (enumeration base n ((enumeration base n).symm
+        (parentNode base n (enumeration base n j)))).val.last :=
+    enumeration_length_mono base n hle
   rw [Equiv.apply_symm_apply] at hm
   change (enumeration base n j).val.last ≤ (enumeration base n j).val.last-1 at hm
   have hpos := positive_length base n hn j hj
@@ -314,9 +321,9 @@ theorem parentNode_branch (b : (k : Nat) → OneHistory k)
     (h : branchPrefix b n = branchPrefix base n) (i : Nat) :
     parentNode base n (branchNode base n b h (i+1)) = branchNode base n b h i := by
   apply Subtype.ext
-  change (rawBranchNode b (i+1)).prefixAt ((i+1)-1) _ = rawBranchNode b i
-  simpa only [Nat.add_sub_cancel] using
-    (RawBranchNode.prefixAt_branch b (Nat.le_succ i))
+  change (rawBranchNode b (i+1)).prefixAt ((i+1)-1) (Nat.sub_le _ _) =
+    rawBranchNode b i
+  exact RawBranchNode.prefixAt_branch b (Nat.le_succ i)
 
 theorem branchIndex_follows (hn : 0 < n) (b : (k : Nat) → OneHistory k)
     (h : branchPrefix b n = branchPrefix base n) :

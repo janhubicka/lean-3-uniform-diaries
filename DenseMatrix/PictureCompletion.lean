@@ -28,15 +28,15 @@ def Required (k : Nat) (x : U) : Prop :=
 determine the direction of comparison. -/
 theorem ancestor_le_of_level {x y z : U} (hx : x ≤ z) (hy : y ≤ z)
     (h : U.level x ≤ U.level y) : x ≤ y := by
-  rcases le_total_of_directed hx hy with hxy | hyx
+  rcases le_total_of_directed hx hy with hyx | hxy
   · exact hxy
   · have he : U.level x = U.level y := le_antisymm h (U.level_mono hyx)
     exact (U.eq_of_le_of_level_eq hyx he.symm).symm.le
 
+include hf hD hm in
 /-- A child cone contains at most one required node at the next
 selected frontier. Otherwise the meet of the two witnesses is
 strictly between the chosen levels, contrary to meet closure. -/
-include hf hD hm in
 theorem required_unique_in_cone (k : Nat) {x y a b : U}
     (hx : x ∈ B.sourceLevel (f k)) (hxy : x ⋖ y)
     (ha : Required B f D (k+1) a) (hb : Required B f D (k+1) b)
@@ -53,8 +53,8 @@ theorem required_unique_in_cone (k : Nat) {x y a b : U}
     have hle := B.levels_strictMono.monotone (hf.monotone (Nat.le_of_not_gt hn))
     have h1 := U.level_covBy hxy
     have h2 := U.level_mono hym
-    have h3 := hx.2
-    have h4 := hj.2
+    have h3 : U.level x = B.levels (f k) := hx.2
+    have h4 : U.level m = B.levels (f j) := hj.2
     omega
   have hnext : B.levels (f (k+1)) ≤ U.level m := by
     rw [hj.2]
@@ -103,9 +103,9 @@ noncomputable def choice : StrongSubtree.LevelChoice B f where
   next_mem := fun k x hx y => (next_spec B f hf D k x hx y).1
   next_above := fun k x hx y => (next_spec B f hf D k x hx y).2
 
+include hD hm in
 /-- The completed picture contains the required ancestors on every
 selected frontier, not merely the prescribed nodes themselves. -/
-include hD hm in
 theorem required_mem (k : Nat) (a : U) (ha : Required B f D k a) :
     a ∈ (choice B f hf hf0 D).level k := by
   induction k generalizing a with
@@ -126,16 +126,17 @@ theorem required_mem (k : Nat) (a : U) (ha : Required B f D k a) :
       have hlev := congrArg U.level he
       have h1 := hx.2
       have h2 := ha.1.2
-      have h3 := B.levels_strictMono (hf (Nat.lt_succ_self k))
+      have h3 : B.levels (f k) < B.levels (f (k+1)) :=
+        B.levels_strictMono (hf (Nat.lt_succ_self k))
       omega)
     obtain ⟨y,hxy,hya⟩ := U.exists_child_le_of_lt hlt
     apply ((choice B f hf hf0 D).level_succ_iff k a).mpr
     refine ⟨⟨x,hxm⟩,⟨y,hxy⟩,?_⟩
     exact (next_eq_required B f hf D hD hm k x hx ⟨y,hxy⟩ a ha hya).symm
 
+include hf hf0 hD hm in
 /-- Completion on an arbitrary infinite chosen level sequence,
 inside an arbitrary reservoir, with its root retained. -/
-include hf hf0 hD hm in
 theorem exists_strong_completion :
     ∃ S : StrongSubtree U, S.Refines B ∧
       S.levels = (fun k => B.levels (f k)) ∧ D ⊆ S.carrier := by

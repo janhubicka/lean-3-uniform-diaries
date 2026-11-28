@@ -362,3 +362,33 @@ The eight-leaf check was independently executed again in JS:
 matching proper supports and distinct full supports. No new TeX
 edits. All new code awaits CI; previous kernel evidence is separate
 from the integrated axiom audit.
+
+## Batch 9: actual history-picture meets
+
+Exact-head CI 46150617618 (571bd27) passed integrity (52 active
+local files) and BOTH finite computational regressions (94 for each
+three-leaf graph and the 45-vertex eight-leaf witnesses with all 255
+proper marked supports equal). MappedBranch, UniversalGap and
+FiniteTailAvoidance newly compiled. The remaining diagnostic files
+were RawPrefixCone (dependent rewrite and projection normalization),
+PictureCompletion (ancestor-order convention, doc/include syntax
+and successor normalization) and WedgeCoordinates (same syntax,
+rank normalization, and carrier membership unfolding). These errors
+are addressed in this batch; the full integrated build/axiom audit
+has not yet passed.
+
+HistoryPictureMeets.lean establishes the actual tower meet for
+two histories at possibly different cuts, via one generic
+greatest-common-restriction lemma. For canonical full one- and
+two-type histories its rank is the minimum of the two cuts and
+the actual type meet. ConversePicture.lean proves meet closure and
+selected-level membership of the three actual prescribed pictures
+for a finite or infinite downward-closed source segment. The
+one/pair lemmas require exact meets only on that segment, not on
+an artificially infinite source. This is the meet-closed part of
+tr:converse. Remaining: fixed initial levels, assemble the completed
+wedge picture, verify the canonical recursion reproduces the
+prescribed nodes, prefix-independent finite colouring, and
+composition. New code pending kernel checks. No TeX changes in
+this batch; the unified finite/infinite formulation in manuscript
+commit da61566 is retained.

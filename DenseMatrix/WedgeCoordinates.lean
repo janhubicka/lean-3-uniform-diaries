@@ -81,9 +81,9 @@ theorem level_succ_pos (k : Nat) : 0 < S.levels (k+1) := by
   rw [level_zero T S hroot] at h
   exact h
 
+include hroot in
 /-- The unique selected node on the first positive level in each
 coordinate cone. -/
-include hroot in
 theorem coordRoot_exists (i : Fin 3) :
     ∃ x : T i, WedgeNode.embed T i x ∈ S.sourceLevel 1 := by
   have hr : (⊥ : wedge3 T) ∈ S.carrier := by
@@ -138,9 +138,10 @@ theorem coordRoot_below (i : Fin 3) (x : T i)
     (show 1 ≤ k+1 by omega) hk
   have hne : z ≠ (⊥ : wedge3 T) := by
     intro he
-    rw [he,(wedge3 T).level_root] at hz
-    have hp := level_succ_pos T S hroot 0
-    exact (Nat.ne_of_gt hp) hz.2.symm
+    have hlev := hz.2
+    rw [he,(wedge3 T).level_root] at hlev
+    have hp : 0 < S.levels 1 := level_succ_pos T S hroot 0
+    omega
   obtain ⟨y,hy⟩ := tag_below T i x z hzx hne
   have hys : WedgeNode.embed T i y ∈ S.sourceLevel 1 := by rw [hy]; exact hz
   have hyx : y ≤ x := (WedgeNode.embed_le_embed_iff T i y x).mp (by rw [hy]; exact hzx)
@@ -156,12 +157,14 @@ noncomputable def coordinate (i : Fin 3) : StrongSubtree (T i) where
     have hp := level_succ_pos T S hroot k
     have h : S.levels (k+1) < S.levels (l+1) :=
       S.levels_strictMono (by omega)
+    change S.levels (k+1)-1 < S.levels (l+1)-1
     omega
   root := coordRoot T S hroot i
   root_mem := (coordRoot_spec T S hroot i).1
   root_level := by
     have h := (coordRoot_spec T S hroot i).2
     rw [wedge3_rank T i] at h
+    change (T i).level (coordRoot T S hroot i) = S.levels 1 - 1
     omega
   root_below := fun x hx => coordRoot_below T S hroot i x hx
   carrier_levels := by
@@ -183,7 +186,7 @@ noncomputable def coordinate (i : Fin 3) : StrongSubtree (T i) where
       have hp := level_succ_pos T S hroot k
       omega
     obtain ⟨x,hx⟩ := tag_below T i z w hwz hn
-    refine ⟨x,by rw [hx]; exact hw,?_,(WedgeNode.embed_le_embed_iff T i x z).mp (by rw [hx]; exact hwz)⟩
+    refine ⟨x,by change WedgeNode.embed T i x ∈ S.carrier; rw [hx]; exact hw,?_,(WedgeNode.embed_le_embed_iff T i x z).mp (by rw [hx]; exact hwz)⟩
     rw [← hx,wedge3_rank T i] at hl
     omega
   successor_unique := by
@@ -197,7 +200,7 @@ noncomputable def coordinate (i : Fin 3) : StrongSubtree (T i) where
     obtain ⟨w,hw⟩ := tag_above T i y z hz.2.2
     have hwl := hz.2.1
     rw [← hw,wedge3_rank T i] at hwl
-    refine ⟨w,⟨by rw [hw]; exact hz.1,by omega,
+    refine ⟨w,⟨by change WedgeNode.embed T i w ∈ S.carrier; rw [hw]; exact hz.1,by omega,
       (WedgeNode.embed_le_embed_iff T i y w).mp (by rw [hw]; exact hz.2.2)⟩,?_⟩
     intro v hv
     have hp' := level_succ_pos T S hroot (k+1)
