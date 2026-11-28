@@ -149,3 +149,22 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.selectionOfStrong_pair_mem
 #print axioms ThreeUniformDiaries.DenseMatrix.selectionOfStrong_one_mem
 #print axioms ThreeUniformDiaries.DenseMatrix.selectionOfStrong_enum_mem
+
+#print axioms ThreeUniformDiaries.DenseMatrix.branchPrefix_restrict
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchNode.branch_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchNode.prefix_of_branch_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchNode.branch_edge_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.branch_strictMono
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.indexed_branch_edge
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.early_prefix_is_branch
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.one_offbranch_zero
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.aux_offbranch_zero
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.raw_one_forward
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.raw_aux_forward
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.genericMap_strictMono
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.genericMap_fixed
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.genericMap_edge
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.generic_branch_one
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.generic_branch_aux
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.generic_branch_two
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchIndex.generic_branch_exact

@@ -94,8 +94,8 @@ theorem mixed_pair_zero {H : Ordered3Graph Nat} (D : RoleDiary H)
     (h : ¬ (IsLeaf H x ∧ IsLeaf H y)) : ¬ H.edge a x y := by
   intro he
   rcases D.permitted_edge a x y he with hr | hs | ht | hd | hn
-  · omega
-  · omega
+  · exact (Nat.ne_of_gt ha) hr.1
+  · exact (Nat.ne_of_gt ha) hs.1
   · exact h ht.2
   · exact h hd.2
   · exact h hn.2

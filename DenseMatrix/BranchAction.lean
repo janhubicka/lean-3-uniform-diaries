@@ -22,6 +22,8 @@ variable (S : HistorySelection) (hs : S.Extends)
 variable (H : Ordered3Graph Nat) (b : (k : Nat) → OneHistory k)
 variable (hb : ∀ x, b (S.level x) = S.mapOne x (oneHistory H x x))
 
+include hs hb
+
 theorem branch_table (i x : Nat) (hi : i ≤ x) :
     restrictOne (S.level i) (S.level x) (S.increasing.monotone hi) (b (S.level x)) =
       S.mapOne i (oneHistory H i x) := by

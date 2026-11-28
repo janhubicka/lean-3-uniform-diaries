@@ -22,8 +22,9 @@ jobs:
           path: ~/.elan/toolchains
           key: lean-toolchain-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}
 
-      - name: Cache Lake workspace
-        uses: actions/cache@v5
+      - name: Restore Lake workspace
+        id: lake-cache
+        uses: actions/cache/restore@v5
         with:
           path: .lake
           key: dense-matrix-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ github.sha }}
@@ -48,7 +49,15 @@ jobs:
         run: python3 scripts/check_three_leaf_counts.py
 
       - name: Build only dense-matrix
+        id: dense-build
         run: lake build DenseMatrix
+
+      - name: Save dependency and partial build cache
+        if: ${{ !cancelled() && steps.dense-build.outcome != 'skipped' && steps.dense-build.outcome != '' && steps.lake-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v5
+        with:
+          path: .lake
+          key: ${{ steps.lake-cache.outputs.cache-primary-key }}
 
       - name: Check every new exported endpoint
         run: |

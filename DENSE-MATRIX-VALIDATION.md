@@ -235,3 +235,44 @@ or the BRD theorem.
 
 The fourth CI was still running when these files were prepared.
 No new kernel verification is asserted until the new batch runs.
+
+## Batch 6
+
+Fourth CI 46144189520 (321d4db) passed integrity for 27 active local
+files. Histories, ModelTheory, MeetBridge, CanonicalHistory,
+HistoryRestriction (including selected bit/entry and enum entry),
+DiaryTransitions, PreembeddingCore, SupportArity, DiarySupport,
+DiarySupportTransport, WedgeRamsey compiled. HistoryTower failed
+on one Nat.findGreatest_spec predicate inference; BranchAction
+failed because hs/hb section proof variables were not included.
+Both are repaired here. The staged fifth batch is included in this
+one active-branch update, rather than triggering a separate CI run.
+
+IMPORTANT MATHEMATICAL REPAIR: manuscript commit
+13526cd7356e08fe397a40572fafdac8a1cade81, blob
+dd2cf138eeb933989565e53b8fa8243045ab4927, fixes tr:universal.
+Genericity cannot prescribe all edges through vertices below a
+newly chosen image: only a fixed finite initial segment is
+available in advance. Copy all omitted-pair tests below the
+image of the immediate branch predecessor, and set new omitted
+tests to zero. This is the old verified generic parent-schedule
+construction, independent of old auxiliary-type Ramsey coding.
+For source tests entirely in the raw-node image, length-first
+prefix comparability still forces every nonzero test onto the
+branch. The correction is to the proof, not the theorem.
+
+RawBranchGraph.lean gives the raw comparable-node graph,
+canonical prefixes of arbitrary raw branches, and source-side
+type transport in a length-first indexed cone.
+UniversalGap.lean combines it with the already checked generic
+fixed-parent-gap transfer for full type agreement, then exact
+meet preservation. Both modules remain pending CI, and the
+existence of the actual length-first enumeration and compatible
+parent schedule (and arbitrary avoidance bound) still must be
+formalized. No old ATR Ramsey theorem imported.
+
+The three-leaf regression was actually run locally for both
+edge bits and passed [34,7,6,7,6,34] (sum 94).
+CI now saves partial Lake build caches even after elaboration
+failures, avoiding repeated upstream builds. No admissions
+or change of axiom policy. No main Lean branch changes.

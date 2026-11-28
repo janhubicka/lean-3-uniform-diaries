@@ -142,7 +142,7 @@ theorem commonRank_witness (x y : T.Node) :
     ∃ z : T.Node, z.rank = T.commonRank x y ∧ z ≤ x ∧ z ≤ y := by
   classical
   unfold commonRank
-  apply Nat.findGreatest_spec (m := 0)
+  apply Nat.findGreatest_spec (P := fun n => ∃ z : T.Node, z.rank = n ∧ z ≤ x ∧ z ≤ y) (m := 0)
   · omega
   · exact ⟨⊥, rfl, bot_le, bot_le⟩
 

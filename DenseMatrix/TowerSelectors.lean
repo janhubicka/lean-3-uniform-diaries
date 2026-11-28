@@ -42,8 +42,7 @@ def nodeAt (n : Nat) (p : T.F n) : T.Node := ⟨n,p⟩
 theorem nodeAt_injective (n : Nat) : Function.Injective (T.nodeAt n) := by
   intro a b h
   change (Node.mk n a : T.Node) = Node.mk n b at h
-  injection h with _ hh
-  exact eq_of_heq hh
+  injection h <;> first | assumption | exact eq_of_heq (by assumption) | rfl
 
 theorem nodeAt_ambient_rank (n : Nat) (p : T.F n) :
     T.ambient.level (T.nodeAt n p) = n :=
@@ -134,7 +133,9 @@ theorem selector_mem (S : StrongSubtree T.ambient) (n : Nat)
 theorem selector_injective (S : StrongSubtree T.ambient) (n : Nat) :
     Function.Injective (T.selector S n) := by
   intro p q h
-  rw [← T.selector_extends S n p, ← T.selector_extends S n q,h]
+  exact (T.selector_extends S n p).symm.trans
+    ((congrArg (restrictHistory T.parent (S.levels n+1) (S.levels (n+1))
+      (S.levels_strictMono (Nat.lt_succ_self n))) h).trans (T.selector_extends S n q))
 
 /-- Reindex the selector along an explicitly shared selected-level map.
 The equality proof is used only for dependent transports. -/
