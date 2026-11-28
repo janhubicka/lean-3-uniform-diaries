@@ -397,3 +397,21 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.MarkerOrientation.sign_class
 #print axioms ThreeUniformDiaries.DenseMatrix.MarkerOrientation.relative_sign_of_zigzag
 #print axioms ThreeUniformDiaries.DenseMatrix.MarkerOrientation.preembedding_of_cuts_and_zigzag
+
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.early_leaf_zero
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.marker_zero
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.initial_one_actual
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.initial_pair_actual
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.nonleaf_test
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.nonleaf_pair_test
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.correct_initial
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.correct_step
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.correct
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.singleton_witness
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.pair_split_witness
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.singleton_meet_lt
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.singleton_meet_role_ordered
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.singleton_meet_role
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.pair_meet_role
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.marker_lex
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionSchedule.roleDiary

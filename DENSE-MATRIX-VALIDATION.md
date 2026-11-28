@@ -596,3 +596,18 @@ old stabilization/fusion assembly. Further checking is needed
 for the newly added split-witness dependencies.
 No downstream full TR or pre-embedding endpoint claimed verified
 until its integrated Lean build succeeds.
+
+## Batch 16 (staged): construction from partitions
+
+PartitionSchedule.lean implements the converse of the diary
+transition lemma: the schedule includes actual edge-table data,
+the prescribed equivalences at each cut, coordinate compatibility,
+positive side coherence and witnesses, leaf isolation/deletion
+conditions, and orientation. The proof identifies the prescribed
+classes with actual full types by induction, obtains every split's
+exact meet, rules out other meet roles, and obtains the actual
+Devlin marker sign from the first singleton disagreement. The
+endpoint PartitionSchedule.roleDiary is independent of all TR
+Ramsey/stabilization modules. It remains to construct the actual
+countable block schedule and prove that it satisfies these
+explicit hypotheses. New code is staged pending CI.

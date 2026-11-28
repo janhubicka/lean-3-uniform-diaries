@@ -46,3 +46,4 @@ import DenseMatrix.StabilizedDiaryCuts
 import DenseMatrix.DiaryCutData
 import DenseMatrix.SplitImages
 import DenseMatrix.MarkerOrientation
+import DenseMatrix.PartitionSchedule
