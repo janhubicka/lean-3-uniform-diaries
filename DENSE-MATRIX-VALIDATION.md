@@ -708,3 +708,28 @@ pairs each). With reverse order, pair split counts in blocks
 9314 total pair splits, two initial sign classes, and all
 transition checks passed. This corroborates the harmless
 within-length ordering simplification, not the infinite theorem.
+
+## Batch 19: actual block graph and final stabilization repair
+
+CI 46154614359 (b048557) compiled UniformTRRamsey,
+OnePointAvoidance, and BinaryRefinement. The 116-file integrity
+scan, three-leaf count, optimal arity and finite block regressions
+passed. Remaining reported failures: TypeStabilization needed
+the diagonal-limit definition unfolded explicitly at its target;
+BlockLabels needed three explicit dependent inequality witnesses;
+PartitionSchedule needed a named auxiliary predicate for the
+marker-zero index; GradedEnumeration needed beta reduction.
+All are addressed. The staged BlockEventData is integrated.
+
+RoleEdgeTable.lean constructs the actual ordered graph from
+three roles and four incidence tables, proving role decoding,
+the five permitted edge forms, marker complement and exact
+incidence formulas. BlockGraph.lean uses the countable finite
+event enumeration, identifies the terminal events with actual
+labels, defines the actual graph and proves its roles and
+incidences at every split/leaf. The explicit block graph is
+no longer a hypothetical schedule. It remains to prove the
+partition signatures agree with block states and instantiate
+PartitionSchedule, and to prove the flip absorption recursion.
+New code pending CI. The full integrated axiom audit remains
+outstanding; do not infer it from the compiled TR endpoint.

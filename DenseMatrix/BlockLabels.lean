@@ -196,7 +196,7 @@ theorem available_left_prefix (n : Nat) (hn : 3 ≤ n) (s : Table n)
 theorem available_right_prefix (n : Nat) (hn : 3 ≤ n) (t : Table n)
     (ht : Permitted n t) (sigma : Bool) (p : Fin n → Bool) (bit : Bool) :
     (availableRight n hn t ht sigma p bit).truncate n (by change n ≤ n+1+1; omega) = t := by
-  change restrictTable n ((n+1)+1) _ (append (n+1) (append n t (fun _ => sigma)) (wordAppend n p bit)) = _
+  change restrictTable n ((n+1)+1) (by omega) (append (n+1) (append n t (fun _ => sigma)) (wordAppend n p bit)) = _
   rw [← prefix_trans (Nat.le_succ n) (Nat.le_succ (n+1)),prefix_append,prefix_append]
 
 theorem available_sign (n : Nat) (hn : 3 ≤ n) (s t : Table n)
@@ -212,10 +212,10 @@ theorem available_sign (n : Nat) (hn : 3 ≤ n) (s t : Table n)
     unfold Label.lex
     rw [dif_pos hle]
     change (tableLex (n+1) (append n s (fun _ => !sigma))
-      (restrictTable (n+1) ((n+1)+1) _ (append (n+1)
+      (restrictTable (n+1) ((n+1)+1) (Nat.le_succ (n+1)) (append (n+1)
         (append n t (fun _ => sigma)) (wordAppend n p bit))) ∨
       (append n s (fun _ => !sigma) =
-        restrictTable (n+1) ((n+1)+1) _ (append (n+1)
+        restrictTable (n+1) ((n+1)+1) (Nat.le_succ (n+1)) (append (n+1)
           (append n t (fun _ => sigma)) (wordAppend n p bit)) ∧ _)) ↔ _
     rw [prefix_append]
     have hne : append n s (fun _ => !sigma) ≠ append n t (fun _ => sigma) := by

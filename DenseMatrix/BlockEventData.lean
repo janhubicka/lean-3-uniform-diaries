@@ -246,7 +246,8 @@ theorem vertex_inj : Function.Injective vertex := by
 
 theorem eventAt_vertex (e : AllEvents) : eventAt (vertex e) = e := by
   unfold eventAt vertex
-  rw [Nat.add_sub_cancel]
+  have h : blockCode.index e+3-3 = blockCode.index e := by omega
+  rw [h]
   exact blockCode.enumeration.apply_symm_apply e
 
 theorem vertex_eventAt (i : Nat) (hi : 3 ≤ i) : vertex (eventAt i) = i := by
@@ -266,6 +267,31 @@ theorem vertex_same_block {n : Nat} (x y : Event (n+3)) :
   change blockCode.index ⟨n,x⟩+3 < blockCode.index ⟨n,y⟩+3 ↔ _
   rw [← h]
   omega
+
+theorem vertex_ge_three (e : AllEvents) : 3 ≤ vertex e := by
+  unfold vertex
+  omega
+
+theorem vertex_grade_le {x y : AllEvents} (h : vertex x ≤ vertex y) : x.1 ≤ y.1 := by
+  by_contra hn
+  exact (not_lt_of_ge h) (vertex_grade_lt (Nat.lt_of_not_ge hn))
+
+theorem vertex_pair_before_one (n : Nat) (p : PairEvent (n+3)) (q : OneEvent (n+3)) :
+    vertex ⟨n,.pair p⟩ < vertex ⟨n,.one q⟩ :=
+  (vertex_same_block _ _).mpr (eventCode_pair_before_one _ p q)
+
+theorem vertex_pair_before_leaf (n : Nat) (p : PairEvent (n+3)) (q : Terminal (n+3)) :
+    vertex ⟨n,.pair p⟩ < vertex ⟨n,.leaf q⟩ :=
+  (vertex_same_block _ _).mpr (eventCode_pair_before_leaf _ p q)
+
+theorem vertex_one_before_leaf (n : Nat) (p : OneEvent (n+3)) (q : Terminal (n+3)) :
+    vertex ⟨n,.one p⟩ < vertex ⟨n,.leaf q⟩ :=
+  (vertex_same_block _ _).mpr (eventCode_one_before_leaf _ p q)
+
+theorem keyCode_le_bit {C : Type} [Fintype C] {m : Nat} {k l : Key C m}
+    (h : keyCode k < keyCode l) : k.atBit ≤ l.atBit := by
+  by_contra hn
+  exact (not_lt_of_ge (keyCode_bit_lt (lt_of_not_ge hn)).le) h
 
 /-- The designated first pair split really is one of the
 enumerated present keys, with no assumed event-selection axiom. -/

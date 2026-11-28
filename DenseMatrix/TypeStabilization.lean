@@ -174,6 +174,8 @@ theorem exists_stabilised (hF : Function.Injective F) :
       have hh := hm l hl H a b ha' hb'
       change profile K F (F (p k k)+1) (k+1+d) (k+1+l) (fun t => p (k+1) (a t.val)) =
         profile K F (F (p k k)+1) (k+1+d) (k+1+l) (fun t => p (k+1) (b t.val)) at hh
+      change profile K F (F (p k k)+1) (n+d) (n+l) (fun t => p (k+1) (a t.val)) =
+        profile K F (F (p k k)+1) (n+d) (n+l) (fun t => p (k+1) (b t.val))
       simpa only [hkn] using hh
     exact TRFusion.finite_colour_persists G.graph p u hc H (k+1) (n+l) n
       (by omega) (profile K F (F (g (n-1))+1) (n+d) (n+l)) hhom a b ha hb

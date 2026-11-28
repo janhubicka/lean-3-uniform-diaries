@@ -92,6 +92,7 @@ theorem enumeration_code (i : Nat) :
 
 theorem enumeration_code_strictMono : StrictMono (fun i => C.globalCode (C.enumeration i)) := by
   intro i j hij
+  change C.globalCode (C.enumeration i) < C.globalCode (C.enumeration j)
   rw [C.enumeration_code,C.enumeration_code]
   exact C.orderIso.strictMono hij
 

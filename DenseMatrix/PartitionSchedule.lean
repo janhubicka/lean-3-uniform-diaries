@@ -334,7 +334,8 @@ theorem marker_lex (x y : Nat) (hxy : x < y) (hx : IsLeaf H x) (hy : IsLeaf H y)
         fun _ _ _ h => (Nat.not_lt_zero _ h).elim,
         fun _ h => (Nat.not_lt_zero _ h).elim⟩
     · intro h
-      exact hdiff (h.2.2 (a := 0) (by decide))
+      have haux : H.SameAuxTypeBelow 1 i x i y := h.2.2
+      exact hdiff (haux (a := 0) (by decide))
   have hsign := S.orientation i x y hs hx hy hix hxy h0 hdiff
   change H.edge 1 x y ↔ ((x < y ∧ i = x) ∨ (i < min x y ∧ H.edge (H.twoMeetLevel i x i y) i y))
   rw [hm]

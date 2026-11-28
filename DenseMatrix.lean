@@ -52,3 +52,5 @@ import DenseMatrix.BinaryRefinement
 import DenseMatrix.BlockEndClasses
 import DenseMatrix.GradedEnumeration
 import DenseMatrix.BlockEventData
+import DenseMatrix.RoleEdgeTable
+import DenseMatrix.BlockGraph
