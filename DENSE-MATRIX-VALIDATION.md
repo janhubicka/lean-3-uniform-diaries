@@ -1321,3 +1321,21 @@ finite support frame and the leaf-index identity to prove
 both directions of equality between marked codes and atomic
 diagrams of actual labelled tuples. New endpoints await CI.
 No completed BRS or optimal arity claim yet.
+
+### Staged optimal-arity finite witness certificate
+OptimalArityPairCertificate.lean defines the 28 actual leaf
+pairs, 26 group labels and 27 pair events of the explicit
+eight-leaf witness. The finite statements check earlier-bit
+agreement, first separation, positive coherence, witnesses
+for every split, and that swapping the last two pair tests
+swaps the first differing event. They use ordinary kernel
+decide (split into pair/event cases to control reduction),
+not native_decide or any trusted external computation.
+OptimalArityDiary.lean defines the actual 45-vertex frames
+with zero-extended edges and proves the marker roles,
+permitted forms, singleton meet equation, pair test and
+pair meet equation from the first-disagreement lemmas.
+Both modules await CI. The finite V/E/S assembly, equality of
+proper supports, distinct full supports and the general BRS
+arity lower-bound transfer are still to be completed. The
+Python regression remains a separate check, not a kernel proof.

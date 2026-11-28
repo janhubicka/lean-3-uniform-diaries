@@ -97,3 +97,5 @@ import DenseMatrix.FiniteLocalSupport
 import DenseMatrix.FiniteAtomicTypes
 import DenseMatrix.FiniteTRTests
 import DenseMatrix.MarkedAtomicClassification
+import DenseMatrix.OptimalArityPairCertificate
+import DenseMatrix.OptimalArityDiary
