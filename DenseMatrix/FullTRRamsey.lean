@@ -1,4 +1,5 @@
 import DenseMatrix.ActionEmbedding
+import DenseMatrix.TRAlgebra
 
 /-!
 # Full TR Ramsey theorem for finite enumerated hypergraphs
@@ -16,22 +17,6 @@ independence. There is no assumed Ramsey or factorization axiom.
 -/
 namespace ThreeUniformDiaries.DenseMatrix
 open Milliken Milliken.GeneralTree Ordered3Graph
-
-def ExactTR (H K : Ordered3Graph Nat) (n : Nat) (f : Nat → Nat) : Prop :=
-  StrictMono f ∧
-  (∀ i < n, f i = i) ∧
-  (∀ i x y, i < x → x < y → (H.edge i x y ↔ K.edge (f i) (f x) (f y))) ∧
-  (∀ x y, K.oneMeetLevel (f x) (f y) = f (H.oneMeetLevel x y)) ∧
-  (∀ x y z w, x < y → z < w →
-    K.twoMeetLevel (f x) (f y) (f z) (f w) = f (H.twoMeetLevel x y z w))
-
-def FiniteTR (H K : Ordered3Graph Nat) (h n : Nat) (a : Nat → Nat) : Prop :=
-  StrictMono a ∧
-  (∀ i < n, a i = i) ∧
-  (∀ i x y, i < x → x < y → y < h → (H.edge i x y ↔ K.edge (a i) (a x) (a y))) ∧
-  (∀ x < h, ∀ y < h, K.oneMeetLevel (a x) (a y) = a (H.oneMeetLevel x y)) ∧
-  (∀ x < h, ∀ y < h, ∀ z < h, ∀ w < h, x < y → z < w →
-    K.twoMeetLevel (a x) (a y) (a z) (a w) = a (H.twoMeetLevel x y z w))
 
 theorem extendFinite_strictMono (h : Nat) (a : Fin h → Nat) (ha : StrictMono a) :
     ∃ f : Nat → Nat, StrictMono f ∧ ∀ i : Fin h, f i.val = a i := by

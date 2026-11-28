@@ -70,8 +70,8 @@ theorem oneRecursion (hd : ConversePicture.Downward I)
     R.S.oneNode i (oneHistory H i x) =
       oneTower.nodeAt (a i) (oneHistory K (a i) (a x)) := by
   induction i with
-  | zero => exact oneTower.source_zero_unique R.Q (R.one_mem 0 _)
-      (hp.2.1 0 x hi hx hix)
+  | zero =>
+    exact oneTower.source_zero_unique R.Q (R.one_mem 0 _) (hp.2.1 0 x hi hx hix)
   | succ i ih =>
     have hi' : i ∈ I := hd (i+1) hi i (Nat.le_succ i)
     have hlt : i < x := by omega

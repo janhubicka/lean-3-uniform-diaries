@@ -318,3 +318,26 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.finiteColour_eq
 #print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.action_factorization
 #print axioms ThreeUniformDiaries.DenseMatrix.fullTR_Ramsey
+
+#print axioms ThreeUniformDiaries.DenseMatrix.ExactTR.identity
+#print axioms ThreeUniformDiaries.DenseMatrix.ExactTR.comp
+#print axioms ThreeUniformDiaries.DenseMatrix.ExactTR.weaken
+#print axioms ThreeUniformDiaries.DenseMatrix.ExactTR.embedding
+#print axioms ThreeUniformDiaries.DenseMatrix.ExactTR.typeRespecting
+#print axioms ThreeUniformDiaries.DenseMatrix.ExactTR.of_typeRespecting
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteTR.postcomp
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteTR.prefix_agreement
+#print axioms ThreeUniformDiaries.DenseMatrix.sameOne_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.sameTwo_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.oneMeet_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.twoMeet_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteTR.change_source
+#print axioms ThreeUniformDiaries.DenseMatrix.shapeCode_correct
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_family_fullTR
+#print axioms ThreeUniformDiaries.DenseMatrix.bounded_tail_fullTR
+#print axioms ThreeUniformDiaries.DenseMatrix.TRFusion.stable_step
+#print axioms ThreeUniformDiaries.DenseMatrix.TRFusion.stable
+#print axioms ThreeUniformDiaries.DenseMatrix.TRFusion.limit_eq_stage
+#print axioms ThreeUniformDiaries.DenseMatrix.TRFusion.limit_exact
+#print axioms ThreeUniformDiaries.DenseMatrix.TRFusion.factor
+#print axioms ThreeUniformDiaries.DenseMatrix.TRFusion.finite_colour_persists

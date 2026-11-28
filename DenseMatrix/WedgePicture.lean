@@ -54,10 +54,10 @@ theorem meet_closed (P : Set (T 0)) (Q : Set (T 1)) (B : Set (T 2))
   simp only [join,Set.mem_union,Set.mem_singleton_iff,Set.mem_image] at hx hy
   rcases hx with rfl | ⟨x,hx,rfl⟩ | ⟨x,hx,rfl⟩ | ⟨x,hx,rfl⟩
   · change (⊥ : wedge3 T) ⊓ y ∈ join T P Q B
-    exact (show (⊥ : wedge3 T) ⊓ y = ⊥ from bot_inf_eq).symm ▸ root_mem T P Q B
+    exact (show (⊥ : wedge3 T) ⊓ y = ⊥ from bot_inf_eq y).symm ▸ root_mem T P Q B
   all_goals
     rcases hy with rfl | ⟨y,hy,rfl⟩ | ⟨y,hy,rfl⟩ | ⟨y,hy,rfl⟩
-    · exact (show _ ⊓ (⊥ : wedge3 T) = ⊥ from inf_bot_eq).symm ▸ root_mem T P Q B
+    · exact (show _ ⊓ (⊥ : wedge3 T) = ⊥ from inf_bot_eq _).symm ▸ root_mem T P Q B
   · exact (meet_same T 0 x y).symm ▸ pair_mem T (hp x hx y hy)
   · exact (meet_diff T (by decide : (0 : Fin 3) ≠ 1) x y).symm ▸ root_mem T P Q B
   · exact (meet_diff T (by decide : (0 : Fin 3) ≠ 2) x y).symm ▸ root_mem T P Q B

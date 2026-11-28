@@ -35,3 +35,6 @@ import DenseMatrix.FiniteStemMaps
 import DenseMatrix.BranchPrefixAction
 import DenseMatrix.ActionEmbedding
 import DenseMatrix.FullTRRamsey
+import DenseMatrix.TRAlgebra
+import DenseMatrix.UniformTRRamsey
+import DenseMatrix.TRFusion

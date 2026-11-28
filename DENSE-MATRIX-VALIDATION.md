@@ -483,3 +483,24 @@ the tuple color domain. These are substantial new implementations
 awaiting CI. The next step after compile/debug is the exact
 finite-domain interface and type stabilization, not an assertion
 that fullTR_Ramsey has already been kernel checked.
+
+## Batch 13: repair first blocked composition run; independent TR fusion
+
+CI 46152296780 (0bdfd2f) compiled HistoryRealization, TowerMaps,
+and CompositionRecursion. The 66-file integrity audit and both
+finite regressions passed. The reported errors were missing
+explicit arguments to bottom-meet lemmas in WedgePicture and
+a misindented zero case in ConverseRecursion. Both corrected.
+The downstream fullTR_Ramsey endpoint had not been reached.
+
+TRAlgebra.lean moves ExactTR and FiniteTR into a dependency-light
+module and implements composition, fixed-stem weakening, full
+type-respecting equivalence, finite-source replacement and finite
+Boolean graph codes. TRFusion.lean implements the independent
+full-TR fusion lemma and persistence of any stabilized finite
+tuple colour, including tuples outside the protected prefix.
+These two modules can compile even if the full TR assembly is
+still blocked. UniformTRRamsey.lean implements the actual finite
+family iteration of the new full TR theorem over every graph
+with bounded tail length. No old ATR Ramsey input is imported.
+All new proofs await CI; no additional manuscript edit here.
