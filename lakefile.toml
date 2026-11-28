@@ -23,3 +23,6 @@ name = "ThreeUniformDiaries"
 
 [[lean_lib]]
 name = "DenseMatrix"
+
+[[lean_lib]]
+name = "DenseMatrixAppendix"
