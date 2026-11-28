@@ -52,6 +52,46 @@ abbrev restrictPair := @restrictHistory PairHistory pairParent
 abbrev restrictOne := @restrictHistory OneHistory oneParent
 abbrev restrictEnum := @restrictHistory EnumHistory enumParent
 
+
+@[simp] theorem restrictPair_self (i : Nat) (p : PairHistory i) :
+    restrictPair i i (le_refl i) p = p :=
+  restrictHistory_self pairParent i p
+
+theorem restrictPair_step {i j : Nat} (h : i ≤ j) (p : PairHistory (j+1)) :
+    restrictPair i (j+1) (by omega) p = restrictPair i j h (pairParent j p) :=
+  restrictHistory_step pairParent h p
+
+theorem restrictPair_trans {i j k : Nat} (hij : i ≤ j) (hjk : j ≤ k) (p : PairHistory k) :
+    restrictPair i j hij (restrictPair j k hjk p) =
+      restrictPair i k (hij.trans hjk) p :=
+  restrictHistory_trans pairParent hij hjk p
+
+@[simp] theorem restrictOne_self (i : Nat) (p : OneHistory i) :
+    restrictOne i i (le_refl i) p = p :=
+  restrictHistory_self oneParent i p
+
+theorem restrictOne_step {i j : Nat} (h : i ≤ j) (p : OneHistory (j+1)) :
+    restrictOne i (j+1) (by omega) p = restrictOne i j h (oneParent j p) :=
+  restrictHistory_step oneParent h p
+
+theorem restrictOne_trans {i j k : Nat} (hij : i ≤ j) (hjk : j ≤ k) (p : OneHistory k) :
+    restrictOne i j hij (restrictOne j k hjk p) =
+      restrictOne i k (hij.trans hjk) p :=
+  restrictHistory_trans oneParent hij hjk p
+
+@[simp] theorem restrictEnum_self (i : Nat) (p : EnumHistory i) :
+    restrictEnum i i (le_refl i) p = p :=
+  restrictHistory_self enumParent i p
+
+theorem restrictEnum_step {i j : Nat} (h : i ≤ j) (p : EnumHistory (j+1)) :
+    restrictEnum i (j+1) (by omega) p = restrictEnum i j h (enumParent j p) :=
+  restrictHistory_step enumParent h p
+
+theorem restrictEnum_trans {i j k : Nat} (hij : i ≤ j) (hjk : j ≤ k) (p : EnumHistory k) :
+    restrictEnum i j hij (restrictEnum j k hjk p) =
+      restrictEnum i k (hij.trans hjk) p :=
+  restrictHistory_trans enumParent hij hjk p
+
 theorem restrict_pairHistory (H : Ordered3Graph Nat) {i j : Nat} (h : i ≤ j)
     (x y : Nat) :
     restrictPair i j h (pairHistory H j x y) = pairHistory H i x y := by
@@ -65,7 +105,7 @@ theorem restrict_pairHistory (H : Ordered3Graph Nat) {i j : Nat} (h : i ≤ j)
     · subst i
       simp
     · have h' : i ≤ j := by omega
-      rw [restrictHistory_step pairParent h']
+      rw [restrictPair_step h']
       exact ih h'
 
 theorem restrict_oneHistory (H : Ordered3Graph Nat) {i j : Nat} (h : i ≤ j)
@@ -81,7 +121,7 @@ theorem restrict_oneHistory (H : Ordered3Graph Nat) {i j : Nat} (h : i ≤ j)
     · subst i
       simp
     · have h' : i ≤ j := by omega
-      rw [restrictHistory_step oneParent h']
+      rw [restrictOne_step h']
       exact ih h'
 
 theorem restrict_enumHistory (H : Ordered3Graph Nat) {i j : Nat} (h : i ≤ j) :
@@ -96,7 +136,7 @@ theorem restrict_enumHistory (H : Ordered3Graph Nat) {i j : Nat} (h : i ≤ j) :
     · subst i
       simp
     · have h' : i ≤ j := by omega
-      rw [restrictHistory_step enumParent h']
+      rw [restrictEnum_step h']
       exact ih h'
 
 theorem pairBit_restrict {i j a : Nat} (h : i ≤ j) (ha : a < i) (p : PairHistory j) :
@@ -108,7 +148,7 @@ theorem pairBit_restrict {i j a : Nat} (h : i ≤ j) (ha : a < i) (p : PairHisto
     · subst i
       simp
     · have h' : i ≤ j := by omega
-      rw [restrictHistory_step pairParent h']
+      rw [restrictPair_step h']
       have hh := ih h' (pairParent j p)
       simpa [pairBit, pairParent, show a ≠ j by omega] using hh
 
@@ -121,7 +161,7 @@ theorem oneEntry_restrict {i j a : Nat} (h : i ≤ j) (ha : a < i) (p : OneHisto
     · subst i
       simp
     · have h' : i ≤ j := by omega
-      rw [restrictHistory_step oneParent h']
+      rw [restrictOne_step h']
       have hh := ih h' (oneParent j p)
       simpa [oneEntry, oneParent, show a ≠ j by omega] using hh
 
@@ -134,7 +174,7 @@ theorem enumEntry_restrict {i j a : Nat} (h : i ≤ j) (ha : a < i) (p : EnumHis
     · subst i
       simp
     · have h' : i ≤ j := by omega
-      rw [restrictHistory_step enumParent h']
+      rw [restrictEnum_step h']
       have hh := ih h' (enumParent j p)
       simpa [enumEntry, enumParent, show a ≠ j by omega] using hh
 
@@ -181,37 +221,37 @@ theorem mapPair_parent (S : HistorySelection) (hs : S.Extends) (n : Nat)
     (p : PairHistory (n+1)) :
     restrictPair (S.level n) (S.level (n+1)) (S.increasing.monotone (Nat.le_succ n))
       (S.mapPair (n+1) p) = S.mapPair n (pairParent n p) := by
-  rw [← restrictHistory_trans pairParent (Nat.le_succ (S.level n))
+  rw [← restrictPair_trans (Nat.le_succ (S.level n))
     (S.increasing (Nat.lt_succ_self n))]
   change restrictPair (S.level n) (S.level n+1) _
     (restrictPair (S.level n+1) (S.level (n+1)) _
       (S.selectPair n (pairChild _ (S.mapPair n p.1)
         (S.mapPair n p.2.1) (S.mapPair n p.2.2.1) p.2.2.2))) = _
-  rw [hs.pair, restrictHistory_step pairParent (le_refl _), restrictHistory_self]
+  rw [hs.pair, restrictPair_step (le_refl _), restrictPair_self]
   rfl
 
 theorem mapOne_parent (S : HistorySelection) (hs : S.Extends) (n : Nat)
     (p : OneHistory (n+1)) :
     restrictOne (S.level n) (S.level (n+1)) (S.increasing.monotone (Nat.le_succ n))
       (S.mapOne (n+1) p) = S.mapOne n (oneParent n p) := by
-  rw [← restrictHistory_trans oneParent (Nat.le_succ (S.level n))
+  rw [← restrictOne_trans (Nat.le_succ (S.level n))
     (S.increasing (Nat.lt_succ_self n))]
   change restrictOne (S.level n) (S.level n+1) _
     (restrictOne (S.level n+1) (S.level (n+1)) _
       (S.selectOne n (oneChild _ (S.mapOne n p.1) (S.mapPair n p.2)))) = _
-  rw [hs.one, restrictHistory_step oneParent (le_refl _), restrictHistory_self]
+  rw [hs.one, restrictOne_step (le_refl _), restrictOne_self]
   rfl
 
 theorem mapEnum_parent (S : HistorySelection) (hs : S.Extends) (n : Nat)
     (p : EnumHistory (n+1)) :
     restrictEnum (S.level n) (S.level (n+1)) (S.increasing.monotone (Nat.le_succ n))
       (S.mapEnum (n+1) p) = S.mapEnum n (enumParent n p) := by
-  rw [← restrictHistory_trans enumParent (Nat.le_succ (S.level n))
+  rw [← restrictEnum_trans (Nat.le_succ (S.level n))
     (S.increasing (Nat.lt_succ_self n))]
   change restrictEnum (S.level n) (S.level n+1) _
     (restrictEnum (S.level n+1) (S.level (n+1)) _
       (S.selectEnum n (enumChild _ (S.mapEnum n p.1) (S.mapOne n p.2)))) = _
-  rw [hs.enum, restrictHistory_step enumParent (le_refl _), restrictHistory_self]
+  rw [hs.enum, restrictEnum_step (le_refl _), restrictEnum_self]
   rfl
 
 theorem mapPair_restrict (S : HistorySelection) (hs : S.Extends)
@@ -271,6 +311,26 @@ theorem mapOne_selectedEntry (S : HistorySelection) (hs : S.Extends)
   rw [hs.one] at hh
   rw [← hh]
   simp [oneEntry, oneChild]
+
+theorem mapEnum_selectedEntry (S : HistorySelection) (hs : S.Extends)
+    {i j : Nat} (h : i < j) (p : EnumHistory j) :
+    enumEntry (S.level j) (S.mapEnum j p) (S.level i) (S.increasing h) =
+      S.mapOne i (enumEntry j p i h) := by
+  have hij : i+1 ≤ j := by omega
+  let q := restrictEnum (i+1) j hij p
+  have h1 := enumEntry_restrict (S.increasing.monotone hij)
+    (S.increasing (Nat.lt_succ_self i)) (S.mapEnum j p)
+  rw [S.mapEnum_restrict hs hij] at h1
+  rw [← h1, ← enumEntry_restrict hij (Nat.lt_succ_self i) p]
+  change enumEntry (S.level (i+1))
+    (S.selectEnum i (enumChild _ (S.mapEnum i q.1) (S.mapOne i q.2))) (S.level i) _ =
+      S.mapOne i (enumEntry (i+1) q i _)
+  have hh := enumEntry_restrict (S.increasing (Nat.lt_succ_self i))
+    (Nat.lt_succ_self (S.level i))
+    (S.selectEnum i (enumChild _ (S.mapEnum i q.1) (S.mapOne i q.2)))
+  rw [hs.enum] at hh
+  rw [← hh]
+  simp [enumEntry, enumChild]
 
 end HistorySelection
 end ThreeUniformDiaries.DenseMatrix

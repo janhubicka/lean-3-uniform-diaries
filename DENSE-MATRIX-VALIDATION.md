@@ -174,3 +174,30 @@ each support vertex has a finite witness of at most four leaves;
 uniqueness of any lift agreeing on terms. Actual induced support
 reindexing and existence of lifts remain to be proved.
 All new code awaits kernel checking; one consolidated push.
+
+## Batch 4
+
+CI 46141795961 (8b630c3): source integrity passed for 24 active local
+files. ModelTheory, Histories, MeetBridge, CanonicalHistory,
+DiaryTransitions, PreembeddingCore, SupportArity, DiarySupport and
+WedgeRamsey compiled. HistoryRestriction alone reported rewrite
+failures at the generic aliases; BranchAction was blocked by this.
+No integrated axiom audit yet. Local Lean and network are unavailable
+in this container.
+
+Repair: concrete restriction self/step/trans lemmas remove the
+generic-alias matching problem. The new batch adds an actual
+mapped raw branch read from nested canonical enumeration histories,
+with the selected entry identity and exact meet endpoints. A common
+finite-level tower implements rooted tree geometry for all three
+coordinates, with prefix order, greatest common predecessor,
+finite children, successor existence, actual ambient rank. The
+selector extraction from genuine StrongSubtree carriers remains
+separate. The new support transport proves image equality in both
+directions for arbitrary leaf sets from actual meet preservation;
+this is the support-range part of pullback and of the BRS lifting
+argument. It does not prove reindexed support is a diary or that
+an arbitrary expansion embedding lifts.
+
+All new proofs pending CI. No manuscript or main-branch changes.
+Main-text percentages exclude the infinite-dimensional appendix.
