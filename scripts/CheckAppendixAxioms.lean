@@ -25,3 +25,14 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.sameTwo_at_cut
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.fixed_frontiers
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.factor_of_range_subset
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.start_zero
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.start_strictMono
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.before_start_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.active_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.one_types
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.pair_types
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.tableBase_realized
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.tableBase_permitted
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.wordBase_realized
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.wordBase_zero

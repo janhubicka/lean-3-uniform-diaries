@@ -3,3 +3,4 @@ import DenseMatrixAppendix.SouslinField
 import DenseMatrixAppendix.InfiniteTR
 import DenseMatrixAppendix.RelativeTR
 import DenseMatrixAppendix.IntrinsicFrontier
+import DenseMatrixAppendix.BlockBoundary

@@ -71,3 +71,12 @@ pinned lean-ramsey-space-todorcevic library directly; no duplicate
 abstract Ramsey proof and no restriction to Borel colourings. The
 short repository name lean-ramsey-space returned 404; the pinned
 repository is accessible. This batch is pending CI.
+
+### Staged complete-block cut interface
+
+BlockBoundary defines the actual least vertex of each block, proves
+that the sequence of these physical cuts is strictly increasing,
+and identifies the active labels and full leaf/pair type classes
+at each boundary. Extend the realized initial table and pair word
+assignments to raw histories, retaining bit zero even on unrealized
+pair histories. Pending compiler checks.
