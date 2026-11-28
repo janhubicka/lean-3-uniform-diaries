@@ -7,8 +7,8 @@ Traverse every local declaration in the type and body (including
 opaque theorem bodies and generated private constants). Stop at
 external modules, which cannot depend on this repository.
 Print a concrete chain if a new endpoint invokes an archived
-Ramsey, stabilization or degree theorem. This is a diagnostic:
-the CI reports the chain even if the mathematical build passes.
+Ramsey, stabilization or degree theorem. This is a strict provenance check:
+the CI rejects any such chain even if the mathematical build passes.
 -/
 open Lean Elab Command
 
@@ -86,7 +86,9 @@ run_cmd do
     `ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_finite_diary,
     `ThreeUniformDiaries.DenseMatrix.ReductTransfer.universal_hypergraph_degrees,
     `ThreeUniformDiaries.DenseMatrix.finite_embedding_iff_fullTR,
-    `ThreeUniformDiaries.DenseMatrix.finite_unavoidability_fullTR
+    `ThreeUniformDiaries.DenseMatrix.finite_unavoidability_fullTR,
+    `ThreeUniformDiaries.DenseMatrix.relative_TR_universality_avoiding,
+    `ThreeUniformDiaries.DenseMatrix.finite_flip_absorption
   ]
   for n in roots do
     unless (env.find? n).isSome do
@@ -96,4 +98,4 @@ run_cmd do
     | none => logInfo m!"DEPENDENCY PASS {n}: {seen.size} reachable constants"
     | some path =>
       let msg := String.intercalate " -> " (path.map fun x => s!"{x} [{declarationModule env x}]")
-      logWarning m!"LEGACY PROOF DEPENDENCY {n}: {msg}"
+      logError m!"LEGACY PROOF DEPENDENCY {n}: {msg}"

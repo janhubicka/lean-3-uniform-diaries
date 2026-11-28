@@ -1617,3 +1617,25 @@ and unfolding membership in a set comprehension. Repair both, also
 anticipate the same inference issue in the two adapter headers. No
 mathematical statement changed. ReductCopyAdapters has not yet run.
 Integrated axiom and proof-dependency audits remain pending.
+
+
+## Batch 47: only the finite-set projection instance mismatch remained
+
+CI 46183645462 compiled ReductTransfer, including both ordinary
+copy-domain palette invariance statements and the exact leaf-reduct
+relation isomorphism. All three computational regressions and the
+375-file source integrity scan passed. The only reported failures
+were two uses of Finset.mem_image in copyAdapter_vertices: vertices
+is defined uniformly with classical decidable equality, whereas
+the specialized carrier inferred the subtype instance. Install the
+matching local instance explicitly. The final ordinary-domain degree
+adapter has not yet compiled as a module. Add the two direct endpoint
+wrappers for relative TR universality with avoidance and finite-source
+flip absorption. The source proofs of these wrappers use previously
+compiled endpoints; the wrappers themselves await CI.
+Add the manuscript statement map, which distinguishes compiled
+endpoints, component proofs, computational regressions and the
+pending whole-library axiom/proof-term audit. Make a detected legacy
+proof dependency a CI failure, not just a warning. No manuscript
+statement or TeX source changed. Current manuscript blob
+f03855911f5bd7158f53740b21450d2838132d91.

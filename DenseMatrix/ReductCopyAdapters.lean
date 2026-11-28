@@ -33,6 +33,9 @@ theorem copyAdapter_vertices {K : Ordered3Graph Nat} {m : Nat} {A : Presentation
     (a : LabelledCopies K m A) :
     (vertices (copyAdapter K m A a)).map (leafValEmbedding K) = labelledVertices a := by
   classical
+  -- vertices is defined uniformly in an arbitrary carrier, using
+  -- classical decidable equality, rather than the subtype instance.
+  letI : DecidableEq (Leaves K) := fun x y => Classical.propDecidable (x = y)
   ext x
   constructor
   · intro hx

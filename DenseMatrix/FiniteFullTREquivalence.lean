@@ -1,4 +1,7 @@
 import DenseMatrix.FiniteDiaryRamsey
+import DenseMatrix.CanonicalPrefix
+import DenseMatrix.OnePointAvoidance
+import DenseMatrix.AbsorptionIntoFlip
 
 /-! The finite-source formulation of the leaf-meet embedding lemma.
 A finite leaf-meet embedding has exactly the support of its selected
@@ -101,5 +104,29 @@ theorem finite_diary_maps_iff_fullTR {H K : Ordered3Graph Nat} {n : Nat}
     exact ⟨f,finiteMeet_fullTR D hn E hf,hv⟩
   · rintro ⟨f,hf,hv⟩
     exact ⟨f,fullTR_finiteMeet hf,hv⟩
+
+
+/-- The relative universality corollary, with literal avoidance of
+every bounded target vertex after the fixed prefix. -/
+theorem relative_TR_universality_avoiding (G : GenericEnumerated3Graph)
+    (H : Ordered3Graph Nat) (n B : Nat) (he : SamePrefix H G.graph n) :
+    ∃ f : Nat → Nat, ExactTR H G.graph n f ∧
+      ∀ i, n ≤ i → B < f i := by
+  obtain ⟨f,hf⟩ := generic_exactTR G H n he
+  obtain ⟨g,hg,ha⟩ := fullTR_tail_avoids G n B
+  refine ⟨g ∘ f,hg.comp hf,?_⟩
+  intro i hi
+  exact ha (f i) (hi.trans (hf.1.id_le i))
+
+/-- Finite-source version of the every-flip absorption proposition.
+Use the checked local finite completion, then countable absorption,
+then the equivalence of bounded leaf-meet maps and full TR maps. -/
+theorem finite_flip_absorption {H K : Ordered3Graph Nat} {n : Nat}
+    (D : FiniteRoleDiaryBlock H n) (hn : 3 ≤ n)
+    (F : FlipPartitions.Flip BlockLabels.blockGraph K) :
+    ∃ f : Nat → Nat, FiniteTR H K n 3 f := by
+  obtain ⟨C,hC,p,hp⟩ := finite_countable_completion D
+  obtain ⟨q,hq⟩ := countable_flip_absorption hC F
+  exact ⟨q ∘ p,finiteMeet_fullTR D hn F.1 (finiteMeet_postcomp hp hq)⟩
 
 end ThreeUniformDiaries.DenseMatrix

@@ -1069,3 +1069,6 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.finite_embedding_iff_fullTR
 #print axioms ThreeUniformDiaries.DenseMatrix.finite_unavoidability_fullTR
 #print axioms ThreeUniformDiaries.DenseMatrix.finite_diary_maps_iff_fullTR
+
+#print axioms ThreeUniformDiaries.DenseMatrix.relative_TR_universality_avoiding
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_flip_absorption
