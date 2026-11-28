@@ -1157,3 +1157,10 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.compact_card
 #print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.three_leaf_bound
 #print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.three_leaf_compact_card
+
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteEnumerationConditions.one_opposite
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteEnumerationConditions.two_opposite
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteEnumerationConditions.one_nontrivial
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteEnumerationConditions.two_nontrivial
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteEnumerationConditions.first_singleton_sign
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteEnumerationConditions.finite_edge_cases

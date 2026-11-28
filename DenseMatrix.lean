@@ -120,3 +120,4 @@ import DenseMatrix.SharpFiniteFrameCounts
 import DenseMatrix.ThreeLeafRecursion
 import DenseMatrix.FiniteDiaryCheck
 import DenseMatrix.CompactDiaryCodes
+import DenseMatrix.FiniteEnumerationConditions

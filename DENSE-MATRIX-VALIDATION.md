@@ -1793,3 +1793,13 @@ The three-leaf sharp bound gives a maximum length ten. The intended
 three_leaf_compact_card endpoint is an exact cardinal reduction, not
 an assumed enumeration bijection. Pending CI on the staging branch;
 the compact enumeration and its own correctness proof remain separate.
+
+### Staged necessary restrictions for exhaustive finite enumeration
+
+FiniteEnumerationConditions proves that genuine finite split events
+have nonempty positive and negative active sides, that the first
+singleton separation controls the marker sign of every leaf pair,
+and that the entire literal finite edge table is determined by the
+roles and permitted incidence tables. These are the soundness and
+exhaustiveness restrictions used by the small direct numerical search.
+They are staged pending CI and not yet a certified enumeration.
