@@ -100,7 +100,8 @@ theorem lex_earlier (reverse : Bool) (a b : Nat) (ha : 37 ≤ a)
       · intro u v huv hv; omega
       · intro u hu; omega
     · intro h
-      exact hneg ((h.2.2 (a := 0) (by decide)).mpr hpos)
+      have haux : (graph reverse).SameAuxTypeBelow 1 s a s b := h.2.2
+      exact hneg ((haux (a := 0) (by decide)).mpr hpos)
   unfold LexEarlier
   rw [hm]
   exact Or.inr ⟨by omega,by rw [hpair]; exact hpos⟩

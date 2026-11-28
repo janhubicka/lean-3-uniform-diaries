@@ -1443,3 +1443,22 @@ positions; the argument includes repeated positions and arity zero.
 The final no_arity_seven_bigRamsey endpoint is implemented, pending
 compilation. It has the actual exact labelled degree as its cardinal
 hypothesis, and does not assume an injective diary-type colouring.
+
+
+## Batch 40: integrate the final intended main-text endpoint
+
+CI 46178075825 compiled MarkedAtomicClassification (both directions),
+OptimalArityDiary (the actual numerical singleton and pair meet
+formulas), and OptimalArityPalette. The integrity scan covered 366
+active local files and all three finite regressions passed. The only
+reported failures were missing Fintype instances for the dependent
+atomic diagram index and its Boolean function space, a definitional
+composition simplification in BRS postcomposition, and an implicit
+binder projection in the finite diary lexicographic proof. Address
+those directly. Integrate the staged actual witness realization,
+simultaneous canonicalization and candidate relational theorem. Add
+all new theorem declarations to the strict axiom manifest, and the
+actual witness and final no_arity_seven_bigRamsey endpoints to the
+proof-term dependency audit. No new endpoint claimed verified until
+CI succeeds. Manuscript commit 7366b14 clarifies that the candidate
+language may be infinite and handles repeated-position tuples.

@@ -98,7 +98,9 @@ theorem proper_subtuple_types {n : Nat} (hn : n ≤ 7) (u : Fin n → Fin 8) :
   have hmiss : ∃ j : Fin 8, j ∉ Finset.univ.image u := by
     by_contra hh
     push_neg at hh
-    have he : Finset.univ.image u = Finset.univ := Finset.eq_univ_of_forall hh
+    have he : Finset.univ.image u = Finset.univ := by
+      ext j
+      exact iff_of_true (hh j) (Finset.mem_univ j)
     have hc := Finset.card_image_le (s := (Finset.univ : Finset (Fin n))) (f := u)
     rw [he,Finset.card_univ,Fintype.card_fin,Finset.card_univ,Fintype.card_fin] at hc
     omega

@@ -18,6 +18,17 @@ namespace BigRamseyStructure
 abbrev AtomicIndex (m : Nat) := Σ n : Fin 9, Rel n.val × (Fin n.val → Fin m)
 abbrev Diagram (m : Nat) := AtomicIndex m → Bool
 
+noncomputable instance atomicIndexFintype (m : Nat) : Fintype (AtomicIndex m) := by
+  classical
+  change Fintype (Σ n : Fin 9, Rel n.val × (Fin n.val → Fin m))
+  letI : ∀ n : Fin 9, Fintype (Rel n.val × (Fin n.val → Fin m)) := fun n => by infer_instance
+  infer_instance
+
+noncomputable instance diagramFintype (m : Nat) : Fintype (Diagram m) := by
+  classical
+  change Fintype (AtomicIndex m → Bool)
+  infer_instance
+
 noncomputable def diagram {m : Nat} (H : Ordered3Graph Nat) (a : Fin m → Nat) :
     Diagram m := by
   classical
@@ -163,7 +174,7 @@ noncomputable def postcompose {K : Ordered3Graph Nat}
   · intro i j k
     have he := SupportLanguage.exactTR_symmetric hg (v.val i) (v.val j) (v.val k)
     exact (v.property.2.2 i j k).trans ((FlipPartitions.bool_eq_iff _ _).mpr
-      (by simpa only [decide_eq_true_eq] using he))
+      (by simpa only [decide_eq_true_eq,Function.comp_apply] using he))
 
 theorem postcompose_type {K : Ordered3Graph Nat} (D : RoleDiary K)
     {m : Nat} {A : Presentation m} (g : Nat → Nat) (hg : ExactTR K K 3 g)

@@ -85,8 +85,9 @@ theorem no_arity_seven_bigRamsey {K : Ordered3Graph Nat}
       ext t
       simp only [Finset.mem_univ,iff_true,ExactTypeDegrees.mem_realized]
       exact candidate_surjective M m t
-    rw [hr,Finset.card_univ,(bigRamsey D m (emptyPresentation m) hu).1,
-      ← Nat.card_eq_fintype_card]
+    have hC : Nat.card (CandidateColor M m) = Fintype.card (CandidateColor M m) :=
+      Nat.card_eq_fintype_card
+    rw [hr,Finset.card_univ,(bigRamsey D m (emptyPresentation m) hu).1,← hC]
     exact (hcard m).symm
   · exact hunav
   · exact candidate_locality M harity
