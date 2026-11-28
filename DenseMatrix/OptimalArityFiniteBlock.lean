@@ -95,7 +95,10 @@ theorem lex_earlier (reverse : Bool) (a b : Nat) (ha : 37 ≤ a)
     omega
   have hpair : (graph reverse).twoMeetLevel s a s b = 0 := by
     apply two_first_difference _ 0 s a s b (by omega)
-    · exact ⟨fun _ h => by omega,fun _ h => by omega,fun h => by omega⟩
+    · refine ⟨?_,?_,?_⟩
+      · intro u v huv hv; omega
+      · intro u v huv hv; omega
+      · intro u hu; omega
     · intro h
       exact hneg ((h.2.2 (a := 0) (by decide)).mpr hpos)
   unfold LexEarlier
@@ -116,12 +119,14 @@ theorem finite_prediary (reverse : Bool) : FiniteRolePrediaryBlock (graph revers
     rw [leaf_role] at ha
     obtain ⟨p,rfl,rfl⟩ := pair_of_leaves a b ha hab hb
     rw [pair_test reverse 1 p (by decide)]
-    exact ⟨fun _ => lex_earlier reverse _ _ ha hab hb,fun _ => Or.inl rfl⟩
+    have hh := lex_earlier reverse _ _ ha hab hb
+    simp [hh]
   · intro a b hab hb ha _
     rw [leaf_role] at ha
     obtain ⟨p,rfl,rfl⟩ := pair_of_leaves a b ha hab hb
     rw [pair_test reverse 2 p (by decide)]
-    exact ⟨fun h => False.elim (by omega),fun h => False.elim (h (lex_earlier reverse _ _ ha hab hb))⟩
+    have hh := lex_earlier reverse _ _ ha hab hb
+    simp [hh]
 
 /-- The two finite frames are full genuine diaries. -/
 theorem finite_diary (reverse : Bool) : FiniteRoleDiaryBlock (graph reverse) 45 := by

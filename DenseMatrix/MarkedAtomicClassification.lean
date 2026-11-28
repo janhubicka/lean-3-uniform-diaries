@@ -62,7 +62,7 @@ theorem marking_eq_of_order (p q : MarkedCopies K m A)
       intro i j hij hj
       rw [dif_pos (hij.trans hj),dif_pos hj]
       exact hm (show (⟨i,hij.trans hj⟩ : Fin m) < ⟨j,hj⟩ from hij)
-    let a : Nat → Nat := fun i => if h : i<m then (e ⟨i,h⟩).val else 0
+    let a : Nat → Nat := fun i => if h : i < m then (e ⟨i,h⟩).val else 0
     have ha : (Finset.range m).image a = Finset.range m := by
       ext x
       constructor

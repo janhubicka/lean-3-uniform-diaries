@@ -103,3 +103,4 @@ import DenseMatrix.BigRamseyStructure
 import DenseMatrix.OptimalArityFiniteBlock
 import DenseMatrix.OptimalAritySupportSwap
 import DenseMatrix.OptimalArityPalette
+import DenseMatrix.OptimalArityProperTypes

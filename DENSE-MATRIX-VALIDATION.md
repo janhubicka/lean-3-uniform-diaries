@@ -1399,3 +1399,21 @@ canonicality, both unavoidability assumptions and equal realized
 cardinality. This is the general pigeonhole step in optimal arity;
 simultaneous stabilization and relational locality must still be
 connected to the actual candidate expansion. Staged only, not compiled.
+
+
+## Batch 39: proper marked types and remaining compiler repairs
+
+CI 46177494823 compiled FiniteAtomicTypes; the only reported failures
+were the coercion in the prefix certificate and the unspaced i<m token
+in MarkedAtomicClassification. Repair both explicitly. Integrate the
+staged SupportSwap and Palette modules and add OptimalArityProperTypes:
+edge reflection under the transposition is proved from the checked
+pair-bit permutation and the three role predicates, and every atomic
+support test is transported on an arbitrary proper tuple of leaves,
+including repeated entries. This avoids a large finite enumeration of
+all graphs or all ternary tables. Finite witness assembly and these
+new endpoints await kernel verification. The last mathematical step
+is realization and transfer to an arbitrary candidate BRS.
+Manuscript commits 8d48408 and dbcaf47 specify the independent pair
+split schedule, proper-support isomorphism, precise leaf-meet scope,
+and finite number of relation symbols.

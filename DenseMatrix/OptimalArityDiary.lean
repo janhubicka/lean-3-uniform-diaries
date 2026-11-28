@@ -199,7 +199,7 @@ theorem pair_agree (reverse : Bool) (p q : Pair) (n : Nat)
   intro i hi
   rw [pair_test reverse i p (by omega),pair_test reverse i q (by omega)]
   by_cases h3 : 3 ≤ i
-  · have he := prefix_certificate reverse p q ⟨i-3,by omega⟩ (by omega)
+  · have he := prefix_certificate reverse p q ⟨i-3,by omega⟩ (by change i-3 < first reverse p q; omega)
     change bit reverse (i-3) p = bit reverse (i-3) q at he
     rw [he]
   · simp [h3]
