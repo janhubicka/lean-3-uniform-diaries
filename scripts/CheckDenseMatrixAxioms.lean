@@ -892,3 +892,11 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.small_edge
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.edge_iff
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.support_graph_eq
+
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.local_order
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.local_valid
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.local_tests
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.tupleMap_apply
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.sameType_local
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.sameType_support
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.sameType_order

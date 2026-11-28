@@ -1281,3 +1281,15 @@ the finite reconstruction part of the arity-eight BRS proof;
 it still requires the connection to equality of actual atomic
 types on labelled finite tuples and the final degree transfer.
 Staged, awaiting CI.
+
+### Staged finite atomic type interface
+FiniteAtomicTypes.lean defines the actual atomic diagram of
+a labelled finite tuple via all substitutions of its positions
+into the concrete finite language. Proves that equality of
+these diagrams yields the local support tests, equality of
+the entire finite induced support graph, and reflection of
+the relative order of every pair of labelled positions.
+This is the forward direction of marked expansion type
+classification. The converse via bounded full-TR support
+inclusions and the final marked-type/BRS cardinal equality
+still need assembly. New declarations await CI.
