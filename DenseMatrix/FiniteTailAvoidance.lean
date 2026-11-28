@@ -18,7 +18,8 @@ theorem strictMono_nat_ge (f : Nat → Nat) (hf : StrictMono f) (x : Nat) :
   induction x with
   | zero => omega
   | succ x ih =>
-    have h := hf (Nat.lt_succ_self x)
+    have h : f x < f (x+1) := hf (Nat.lt_succ_self x)
+    change x+1 ≤ f (x+1)
     omega
 
 /-- A homogeneous image of an unbounded set under an increasing
@@ -76,7 +77,7 @@ theorem finite_family_tail_avoidance {ι : Type*}
         change B < f (g x)
         omega
       · exact havoid j hj (g x) (hinvariant j (hsub hj) g hg x hx)
-  exact aux J (Finset.Subset.refl J)
+  exact aux J (fun _ h => h)
 
 /-- If the finite classes cover the tail, the resulting one map
 avoids the entire bounded region on the tail. -/

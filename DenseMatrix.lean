@@ -19,3 +19,5 @@ import DenseMatrix.UniversalGap
 import DenseMatrix.RawPrefixCone
 import DenseMatrix.UniversalPrefix
 import DenseMatrix.FiniteTailAvoidance
+import DenseMatrix.WedgeCoordinates
+import DenseMatrix.PictureCompletion

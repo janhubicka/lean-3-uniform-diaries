@@ -43,7 +43,7 @@ theorem graph_initialSegment_eq_of_increasing {H K : Ordered3Graph Nat}
 
 namespace RawPrefixCone
 
-def genericBase (G : GenericEnumerated3Graph) (k : Nat) : OneHistory k :=
+noncomputable def genericBase (G : GenericEnumerated3Graph) (k : Nat) : OneHistory k :=
   oneHistory G.graph k k
 
 theorem generic_initial (G : GenericEnumerated3Graph) (n : Nat) :
@@ -92,7 +92,7 @@ theorem universalBranch_exact (G : GenericEnumerated3Graph) (n : Nat)
   have hp : GenericEnumerated3Graph.FollowsFixedParents n (parentSchedule B n hn) e :=
     branchIndex_follows B n hn b hb
   let f := C.genericBranchEmbedding G n (generic_initial G n)
-    (parentSchedule B n hn) b e he hp
+    (parentSchedule B n hn) b e he
   have hf := C.generic_branch_exact G n (generic_initial G n)
     (parentSchedule B n hn) b e he hp (branchIndex_fixed B n b hb)
   exact ⟨f.strictMono,hf.1,fun _ _ _ hab hbc => f.edge_iff hab hbc,hf.2⟩

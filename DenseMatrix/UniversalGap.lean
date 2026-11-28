@@ -110,19 +110,19 @@ noncomputable def genericBranchEmbedding : (decodeBranch b).Embedding G.graph wh
       (C.genericMap_edge G n hI parent (e a) (e b') (e c) (he' hab) (he' hbc))
 
 theorem generic_branch_exact (hfix : ∀ i < n, e i = i) :
-    (∀ i < n, C.genericBranchEmbedding G n hI parent b e he hp i = i) ∧
+    (∀ i < n, C.genericBranchEmbedding G n hI parent b e he i = i) ∧
     (∀ x y, G.graph.oneMeetLevel
-      (C.genericBranchEmbedding G n hI parent b e he hp x)
-      (C.genericBranchEmbedding G n hI parent b e he hp y) =
-        C.genericBranchEmbedding G n hI parent b e he hp
+      (C.genericBranchEmbedding G n hI parent b e he x)
+      (C.genericBranchEmbedding G n hI parent b e he y) =
+        C.genericBranchEmbedding G n hI parent b e he
           ((decodeBranch b).oneMeetLevel x y)) ∧
     (∀ x y z w, x < y → z < w →
       G.graph.twoMeetLevel
-        (C.genericBranchEmbedding G n hI parent b e he hp x)
-        (C.genericBranchEmbedding G n hI parent b e he hp y)
-        (C.genericBranchEmbedding G n hI parent b e he hp z)
-        (C.genericBranchEmbedding G n hI parent b e he hp w) =
-        C.genericBranchEmbedding G n hI parent b e he hp
+        (C.genericBranchEmbedding G n hI parent b e he x)
+        (C.genericBranchEmbedding G n hI parent b e he y)
+        (C.genericBranchEmbedding G n hI parent b e he z)
+        (C.genericBranchEmbedding G n hI parent b e he w) =
+        C.genericBranchEmbedding G n hI parent b e he
           ((decodeBranch b).twoMeetLevel x y z w)) := by
   refine ⟨?_,?_,?_⟩
   · intro i hi
@@ -130,10 +130,10 @@ theorem generic_branch_exact (hfix : ∀ i < n, e i = i) :
     rw [hfix i hi]
     exact C.genericMap_fixed G n hI parent i hi
   · exact oneMeet_of_forward (decodeBranch b) G.graph
-      (C.genericBranchEmbedding G n hI parent b e he hp)
+      (C.genericBranchEmbedding G n hI parent b e he)
       (C.generic_branch_one G n hI parent b e he hp)
   · exact twoMeet_of_forward (decodeBranch b) G.graph
-      (C.genericBranchEmbedding G n hI parent b e he hp)
+      (C.genericBranchEmbedding G n hI parent b e he)
       (C.generic_branch_two G n hI parent b e he hp)
 
 end RawBranchIndex

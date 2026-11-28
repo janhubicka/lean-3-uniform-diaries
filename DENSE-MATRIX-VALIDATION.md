@@ -328,3 +328,37 @@ of the general no-arity-seven theorem. Added to the focused CI.
 
 No new TeX edits, no new main Lean changes. Keep the current
 CI running; stage both parts of this batch as its descendant.
+
+## Batch 8: scalar wedge geometry and picture completion
+
+CI 46149442322 (2b460be) passed the 47-file integrity check and
+the independent three-leaf regression (94 each), and compiled 15
+of 17 DenseMatrix modules. In particular the actual history tower,
+canonical strong selectors, branch-action exact meets, diary leaf
+embedding criterion and source-side raw branch comparison compiled.
+The only failures were successor-index normalization in MappedBranch
+and an extra unused parent proof argument in UniversalGap's embedding
+definition. Both corrected; staged Batch 7 is included in the next
+active build. The partial build cache saved successfully.
+
+WedgeCoordinates.lean pulls back rooted scalar reservoirs into the
+three genuine strong coordinates, proving rank, carrier and cone
+conditions using the pinned Milliken API. The root-fixed scalar
+approach avoids a separate vector-to-scalar encoding in the later
+TR proof; finite pictures can be completed directly in the wedge.
+It establishes the actual HistorySelection from the wedge, not an
+assumed synthetic selector. PictureCompletion.lean uses the upstream
+LevelChoice constructor to keep every required ancestor of a
+meet-closed picture. The crucial geometric uniqueness proof uses
+the meet of two prescribed witnesses: two distinct required nodes
+in one cone at the next selected level would force a meet between
+selected levels. This proves the root-fixed completion form inside
+any reservoir, even for infinite pictures on the chosen levels.
+To finish the finite converse/composition still need history picture
+meet closure and finite-extension/prefix-independence interfaces.
+
+The eight-leaf check was independently executed again in JS:
+45 vertices in each witness, all V/E/S conditions checked, 255
+matching proper supports and distinct full supports. No new TeX
+edits. All new code awaits CI; previous kernel evidence is separate
+from the integrated axiom audit.

@@ -12,7 +12,8 @@ theorem level_ge_index (S : HistorySelection) (n : Nat) : n ≤ S.level n := by
   induction n with
   | zero => omega
   | succ n ih =>
-    have hs := S.increasing (Nat.lt_succ_self n)
+    have hs : S.level n < S.level (n+1) := S.increasing (Nat.lt_succ_self n)
+    change n+1 ≤ S.level (n+1)
     omega
 
 /-- The entry at ambient index k can be read from a sufficiently

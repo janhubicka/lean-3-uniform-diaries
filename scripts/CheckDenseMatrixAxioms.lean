@@ -200,3 +200,24 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.homogeneous_threshold_avoids
 #print axioms ThreeUniformDiaries.DenseMatrix.finite_family_tail_avoidance
 #print axioms ThreeUniformDiaries.DenseMatrix.finite_cover_tail_avoidance
+
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.tag_injective
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.tag_root_child
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.tag_child
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.tag_above
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.tag_below
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.coordRoot_exists
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.coordRoot_unique
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.coordRoot_below
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.coordinate
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.coordinate_sourceLevel
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.coordinate_refines
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.stem_sourceLevel_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgeCoordinates.root_of_fixedStem
+#print axioms ThreeUniformDiaries.DenseMatrix.selectionOfWedge
+#print axioms ThreeUniformDiaries.DenseMatrix.selectionOfWedge_extends
+#print axioms ThreeUniformDiaries.DenseMatrix.PictureCompletion.required_unique_in_cone
+#print axioms ThreeUniformDiaries.DenseMatrix.PictureCompletion.next_spec
+#print axioms ThreeUniformDiaries.DenseMatrix.PictureCompletion.next_eq_required
+#print axioms ThreeUniformDiaries.DenseMatrix.PictureCompletion.required_mem
+#print axioms ThreeUniformDiaries.DenseMatrix.PictureCompletion.exists_strong_completion
