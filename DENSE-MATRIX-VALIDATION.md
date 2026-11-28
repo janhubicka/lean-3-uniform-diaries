@@ -1250,3 +1250,19 @@ proof-only source diary argument in exists_unique_lift.
 Repair those without changing the mathematical statements.
 The full integrated axiom/proof-term audits still await
 a successful build.
+
+### Staged concrete finite relational language
+SupportLanguage.lean implements indexed support-term templates
+with repetition allowed, a finite set of all comparison symbols
+of arity <= 8 and incidence symbols of arity <= 6, plus the
+original symmetric ternary relation. Proves the total symbol
+set finite (not just individual arities), the original reduct
+identity, representation of every actual support test by a
+tuple of its distinct leaves, and recovery of the tests from
+atomic relation preservation. Conversely exact TR maps preserve
+the literal language and give Mathlib relational embeddings.
+The unique lift follows from SupportTestLift. These declarations
+await CI. The finite-type classification and big Ramsey structure
+degree transfer still need the local support reconstruction
+and labelled copy correspondence; optimal arity has its separate
+finite witness obligation.

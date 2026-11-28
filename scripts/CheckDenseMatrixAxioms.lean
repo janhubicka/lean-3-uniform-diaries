@@ -857,3 +857,20 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryRamsey.same_diary_shape
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryRamsey.leaves_postcompose
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryRamsey.diaries_ramsey
+
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.realize_map
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.realize_leaves
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.exists_pattern
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.relation_arity
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.finite_symbols
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.language_finite_relations
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.base_reduct
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.realize_on_leaves
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.leafTuple_covers
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.order_on_leaves
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.map_valid_of_order
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.tests_of_preserves
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.exactTR_symmetric
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.preserves_of_exactTR
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.toModelEmbedding
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.preserves_lift
