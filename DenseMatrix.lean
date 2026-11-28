@@ -32,3 +32,6 @@ import DenseMatrix.TowerMaps
 import DenseMatrix.CompositionRecursion
 import DenseMatrix.CompositionAssembly
 import DenseMatrix.FiniteStemMaps
+import DenseMatrix.BranchPrefixAction
+import DenseMatrix.ActionEmbedding
+import DenseMatrix.FullTRRamsey

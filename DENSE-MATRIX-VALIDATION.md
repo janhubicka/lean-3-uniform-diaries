@@ -459,3 +459,27 @@ completion of a finite approximation and identity on fixed levels.
 These files are a single integrated implementation awaiting CI,
 not new verified theorems yet. Full TR Ramsey assembly and finite
 embedding interface remain. No main Lean branch changes.
+
+### Integrated full TR endpoint (same large batch)
+
+BranchPrefixAction.lean identifies the literal raw branch prefix
+with the immediate-child hat map, and defines a single universal
+raw-node map independent of the compatible branch. ActionEmbedding.lean
+composes the already compiled raw branch and universal-embedding
+theorems to produce exact full-type meet preservation and fixation
+of the prefix. The empty stem uses the unique first raw node for
+the common universal map, without fixing the first selected level.
+
+FullTRRamsey.lean gives the actual final finite-TR theorem statement
+and proof with no assumed composition, converse, or Ramsey axiom.
+It colors finite tuples, using the fixed-stem scalar Milliken theorem
+and the finite-approximation independence lemma to choose any
+infinite completion. For every finite TR map, converse and composition
+give a refining reservoir with the same finite tuple as the composed
+self-embedding. Finite maps can be extended to strictly increasing
+Nat functions; only the initial finite segment is used in the
+hypotheses. A coloring on genuine embeddings extends arbitrarily to
+the tuple color domain. These are substantial new implementations
+awaiting CI. The next step after compile/debug is the exact
+finite-domain interface and type stabilization, not an assertion
+that fullTR_Ramsey has already been kernel checked.

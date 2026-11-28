@@ -298,3 +298,23 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.fixed_one
 #print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.fixed_enum
 #print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.fixed_hat
+
+#print axioms ThreeUniformDiaries.DenseMatrix.enumEntry_ext
+#print axioms ThreeUniformDiaries.DenseMatrix.enumEntry_branchPrefix
+#print axioms ThreeUniformDiaries.DenseMatrix.RawBranchNode.asHistoryNode_injective
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.hatRaw_node
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.mappedBranch_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.mappedBranch_hat
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.mappedBranch_fixed_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.pairHistory_prefix_agree
+#print axioms ThreeUniformDiaries.DenseMatrix.oneHistory_prefix_agree
+#print axioms ThreeUniformDiaries.DenseMatrix.enumHistory_prefix_agree
+#print axioms ThreeUniformDiaries.DenseMatrix.RawPrefixCone.rawValue_branch
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.mappedBranch_compatible
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.action_eq_universal
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.action_exact
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.action_of_equal_hat
+#print axioms ThreeUniformDiaries.DenseMatrix.extendFinite_strictMono
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.finiteColour_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.action_factorization
+#print axioms ThreeUniformDiaries.DenseMatrix.fullTR_Ramsey

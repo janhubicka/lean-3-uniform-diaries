@@ -109,6 +109,7 @@ end HistoryRealization
 
 namespace HistorySelection
 variable (S : HistorySelection) (hs : S.Extends)
+include hs
 
 theorem fixed_pair (n : Nat) (hf : ∀ i < n, S.level i = i)
     (i : Nat) (p : PairHistory i) (hi : i < n) :
