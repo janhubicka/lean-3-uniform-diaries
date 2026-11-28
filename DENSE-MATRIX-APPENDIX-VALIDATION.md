@@ -194,3 +194,16 @@ Integrate ProjectionFaithfulness and mark the history-dependent
 readout definitions noncomputable as appropriate. This checks the
 entire actual projected-state reflection proof in the next batch.
 The numerical supplements and finite-proof baseline are untouched.
+
+### Staged actual projected labels and pair words
+
+ProjectedLabels identifies actual label prefixes and columns with the
+selected projected histories. The sign proof splits at the first
+singleton meet: before the anchor use the prescribed initial distinct
+prefixes, after it use the unchanged bit-zero incidence in the first
+new column. Verify normalized marker words for both anchor bases,
+then identify the literal pair word at its first coding length and
+at any earlier selected cut. The continuation bit and ordinary
+leaf hyperedge are read from the same selected incidence equation.
+These are source proofs pending CI. They do not yet establish the
+actual lift on split vertices or the capped-meet/old-prefix cases.

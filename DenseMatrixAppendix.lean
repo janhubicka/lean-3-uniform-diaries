@@ -9,3 +9,4 @@ import DenseMatrixAppendix.IntrinsicLocal
 import DenseMatrixAppendix.ProjectedLeafAction
 import DenseMatrixAppendix.ProjectionReadout
 import DenseMatrixAppendix.ProjectionFaithfulness
+import DenseMatrixAppendix.ProjectedLabels

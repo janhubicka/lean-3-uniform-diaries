@@ -91,3 +91,19 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.blockBase_faithful
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedTable_reflect
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedState_reflect
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_length
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_earlier
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_action
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_initial
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_column
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_column_zero
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_lex
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.markerBase_markers
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.blockBase_markers
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_sign
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_word_at_code
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_word_at_cut
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_continuation
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_normalEdge
