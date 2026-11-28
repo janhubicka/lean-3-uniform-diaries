@@ -594,3 +594,22 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.completed_word_at_code
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.completed_word_at_cut
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.completed_normalEdge
+
+#print axioms ThreeUniformDiaries.DenseMatrix.ScheduleSignatures.initial_one
+#print axioms ThreeUniformDiaries.DenseMatrix.ScheduleSignatures.initial_pair
+#print axioms ThreeUniformDiaries.DenseMatrix.ScheduleSignatures.one_succ
+#print axioms ThreeUniformDiaries.DenseMatrix.ScheduleSignatures.pair_succ
+#print axioms ThreeUniformDiaries.DenseMatrix.ScheduleSignatures.schedule
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.every_one_event
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.every_pair_event
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.active_at_cut
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.physical_one_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.sign_eq_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.physical_pair_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.partialOne_at_pair
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.partialOne_at_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.partialPair_at_one
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.partialPair_at_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.endClass_partialOne
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.partial_coordinates
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_coordinates

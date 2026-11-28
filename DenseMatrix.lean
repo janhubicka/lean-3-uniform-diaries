@@ -59,3 +59,5 @@ import DenseMatrix.AbsorptionInvariant
 import DenseMatrix.RefinementCuts
 import DenseMatrix.BlockFrontiers
 import DenseMatrix.AbsorptionRealization
+import DenseMatrix.ScheduleSignatures
+import DenseMatrix.BlockPhysicalCuts

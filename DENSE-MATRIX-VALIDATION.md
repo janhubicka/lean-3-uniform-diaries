@@ -814,3 +814,22 @@ leaf-edge preservation by reading the column appended at a
 coding leaf. New endpoints await CI. The physical-cut assembly
 of the schedule, selected split images, and final exact-meet
 and flip pullback arguments remain. No main branch or TeX edits.
+
+### Staged physical-cut interface
+
+ScheduleSignatures.lean gives the prescribed equivalences as
+literal past split-test signatures. The initial and successor
+partition laws are proved for any graph, leaving only actual
+coordinate/deletion/coherence/witness/orientation obligations.
+BlockPhysicalCuts.lean identifies these signatures at EVERY
+physical vertex of the countable block enumeration with its
+old state and earlier current-block events. At a pair split
+the singleton signatures are exactly the old coordinate
+classes; at a singleton split or coding event all pair
+refinements have completed. Thus the actual coordinate
+compatibility field of PartitionSchedule is implemented,
+including all cuts within the blocks, not just boundaries.
+This module is staged pending CI 46156766733; no active restart.
+The remaining fields use the verified end-class identities,
+the new partial refinement witnesses, and lexicographic
+orientation of the end columns. All staged proofs await CI.
