@@ -1526,3 +1526,20 @@ This coverage is implemented but not yet compiled. Manuscript commit
 77ae525 clarifies infinite enumeration and capped meet retention.
 The full BRS module compiled in batch 40; the final optimal arity
 endpoint and fresh integrated axiom/dependency audit remain pending.
+
+
+## Batch 43: proper-subtuple equivalence compiled
+
+CI 46179178307 compiled OptimalArityProperTypes, hence actual
+proper-subtuple atomic equivalence, including repeated arguments.
+All three regressions and the 372-file source integrity audit passed.
+Only four failures were reported: two elementary marker-rank arithmetic
+obligations in CountableSupportCore, and a composition/coercion and
+negation simplification in OptimalArityRealization. Repair all four.
+The countable support assembly and final optimal-arity theorem remain
+pending kernel checks; the full axiom/dependency audit is still pending.
+Separately stage ReductTransfer on the next branch, to make the ordinary
+labelled and unlabelled copy palette invariance under isomorphism
+explicit. It is not necessary for this CI repair and is not integrated
+until its leaf-interface adapters are ready. The three-leaf numerical
+example remains a computational regression, not a new kernel count.
