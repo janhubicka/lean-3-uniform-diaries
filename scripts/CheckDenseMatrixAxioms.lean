@@ -1146,3 +1146,14 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.check_iff
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.decode_encode
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.check_encode
+
+#print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.encode_normalized
+#print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.normalized_ext
+#print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.pack_length
+#print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.pack_graph
+#print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.pack_mem
+#print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.pack_injective
+#print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.pack_surjective
+#print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.compact_card
+#print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.three_leaf_bound
+#print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.three_leaf_compact_card

@@ -92,7 +92,8 @@ run_cmd do
     `ThreeUniformDiaries.DenseMatrix.FlipConstruction.flip,
     `ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_sharp_split_counts,
     `ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_sharp_size_bound,
-    `ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.check_iff
+    `ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.check_iff,
+    `ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.three_leaf_compact_card
   ]
   for n in roots do
     unless (env.find? n).isSome do

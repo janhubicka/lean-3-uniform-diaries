@@ -1781,3 +1781,15 @@ FiniteDiaryCheck reported one decidability instance failure, not any
 reported error in its logical reflection lemmas. Provide explicit
 computable instances and a larger synthesis budget. The integrated
 supplement audit remains pending. No changes to the verified baseline.
+
+### Staged exact compact-code counting adapter
+
+CompactDiaryCodes establishes a literal equivalence between normalized
+small finite Boolean tables satisfying the actual finite V/E/S checks
+and the padded genuineDiaryTypes domain of the principal degree theorem.
+The pack map retains the length and actual graph; normalized tables
+eliminate all redundant bits, and every genuine shape is decoded.
+The three-leaf sharp bound gives a maximum length ten. The intended
+three_leaf_compact_card endpoint is an exact cardinal reduction, not
+an assumed enumeration bijection. Pending CI on the staging branch;
+the compact enumeration and its own correctness proof remain separate.
