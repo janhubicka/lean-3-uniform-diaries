@@ -88,3 +88,4 @@ import DenseMatrix.MarkedTypeTransfer
 import DenseMatrix.FiniteMarkingTorsor
 import DenseMatrix.GenuineDiaryShapes
 import DenseMatrix.SupportTestLift
+import DenseMatrix.ActualLeafPresentations

@@ -1172,3 +1172,15 @@ mathlib revision). Integrate staged SupportTestLift and source-import
 provenance diagnostics. The previously green 7409444 baseline
 remains the last fully audited integrated build. Track E endpoints
 not claimed verified until this build passes.
+
+### Staged actual leaf presentation and ordered sum
+ActualLeafPresentations.lean identifies the increasing enumeration
+of support leaves with the original finite leaf enumeration using
+the exact support image equality and uniqueness of increasing
+enumerations. It transfers the symmetric ternary table for every
+triple, including repeats, and proves the actual copy predicate
+and the precise ordered presentation sum for genuine diagrams.
+The proof uses Mathlib's checked fibrewise cardinality identity.
+The module awaits CI; next identify actual labelled embeddings
+with markings over the leaf sets, and the usual self-embedding
+range formulation. Staged while the active batch builds.

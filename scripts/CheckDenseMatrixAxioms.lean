@@ -825,3 +825,10 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.exact_lift
 #print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.tests_of_exactTR
 #print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.exists_unique_lift
+
+#print axioms ThreeUniformDiaries.DenseMatrix.symmetricEdge_of_ordered_tests
+#print axioms ThreeUniformDiaries.DenseMatrix.symmetricEdge_support
+#print axioms ThreeUniformDiaries.DenseMatrix.total_index_range
+#print axioms ThreeUniformDiaries.DenseMatrix.shapePresentation_actual
+#print axioms ThreeUniformDiaries.DenseMatrix.actual_copyPredicate
+#print axioms ThreeUniformDiaries.DenseMatrix.genuineDiaryTypes_ordered_sum
