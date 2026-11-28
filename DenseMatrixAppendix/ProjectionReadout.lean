@@ -46,7 +46,7 @@ theorem wordAt_new {i j : Nat} (hj : c ≤ j) (hji : j < i) (p : PairHistory i) 
     subst K
     subst L
     exact word_new B k l (by omega) p
-  exact aux _ _ _ _ _
+  exact aux (c+k-c) (c+l-c) (by omega) (by omega) (by omega)
 
 theorem wordAt_prefix {i j : Nat} (hi : c ≤ i) (hij : i ≤ j)
     (p : PairHistory j) (a : Nat) (ha : a < translate (c := c) (n := n) i) :

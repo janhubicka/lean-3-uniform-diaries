@@ -236,3 +236,14 @@ This removes the additional capped-refinement obligation at the
 abstract state level. These proofs await Lean and still require
 transport from the selected block length to the actual event index,
 the anchored past-prefix cases and assembly of the full map.
+
+## Batch 9: close the remaining transport error
+
+CI 46196871887 reported only the unresolved equality proof in the
+wordAt_new absolute-cut adapter. Supply both offsets and all arithmetic
+proofs explicitly. The remaining readout declarations reported no
+errors, and the 24 core axiom checks again passed. Integrate the
+staged ProjectedSplits module; the sign, state and split proofs still
+need their first complete compiler check. The manuscript now explains
+mixed pairs with a first endpoint below c and simplifies the capped
+meet proof using equality of the actual columns (commit 0b9b914).
