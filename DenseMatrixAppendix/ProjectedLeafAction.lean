@@ -1,6 +1,7 @@
 import DenseMatrixAppendix.HistoryProjection
 import DenseMatrixAppendix.RelativeTR
 import DenseMatrix.DiaryEmbedding
+import DenseMatrix.FiniteTailAvoidance
 
 /-! Candidate leaf images for the history projection and exact
 relative factorization on leaves. Extension to genuine diary maps

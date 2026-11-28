@@ -10,17 +10,22 @@ namespace BlockBoundary
 theorem exists_event (n : Nat) : ∃ v : Nat, ∃ e : Event (n+3), vertex ⟨n,e⟩ = v :=
   ⟨vertex ⟨n,blockCode.witness n⟩,blockCode.witness n,rfl⟩
 
-noncomputable def start (n : Nat) : Nat := Nat.find (exists_event n)
+noncomputable def start (n : Nat) : Nat := by
+  classical
+  exact Nat.find (exists_event n)
 
-noncomputable def firstEvent (n : Nat) : Event (n+3) :=
-  Classical.choose (Nat.find_spec (exists_event n))
+noncomputable def firstEvent (n : Nat) : Event (n+3) := by
+  classical
+  exact Classical.choose (Nat.find_spec (exists_event n))
 
-theorem firstEvent_eq (n : Nat) : vertex ⟨n,firstEvent n⟩ = start n :=
-  Classical.choose_spec (Nat.find_spec (exists_event n))
+theorem firstEvent_eq (n : Nat) : vertex ⟨n,firstEvent n⟩ = start n := by
+  classical
+  exact Classical.choose_spec (Nat.find_spec (exists_event n))
 
 theorem start_le (n : Nat) (e : Event (n+3)) :
-    start n ≤ vertex ⟨n,e⟩ :=
-  Nat.find_min' (exists_event n) ⟨e,rfl⟩
+    start n ≤ vertex ⟨n,e⟩ := by
+  classical
+  exact Nat.find_min' (exists_event n) ⟨e,rfl⟩
 
 theorem start_ge_three (n : Nat) : 3 ≤ start n := by
   rw [← firstEvent_eq]

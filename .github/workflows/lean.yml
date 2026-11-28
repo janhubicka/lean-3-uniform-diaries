@@ -53,6 +53,16 @@ jobs:
           path: .lake
           key: ${{ steps.lake-cache.outputs.cache-primary-key }}
 
+      - name: Audit the compiled full Souslin and infinite TR core
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixCoreAxioms.lean > proof-audit/appendix-core-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-core-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-core-axioms.log scripts/CheckAppendixCoreAxioms.lean
+
       - name: Check every new exported endpoint
         run: |
           mkdir -p proof-audit

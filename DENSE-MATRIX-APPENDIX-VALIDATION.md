@@ -118,3 +118,19 @@ leaf equality to full equality. The remaining geometric obligation
 is extension of the projected leaf actions to genuine exact TR diary
 maps, including incidences and capped meets across the fixed prefix.
 Staged pending CI; this does not yet establish the anchored theorem.
+
+## Batch 4: full Souslin and infinite TR core compiled
+
+Exact-head CI 46194155540 (b97d9389) compiled FullEllentuck,
+SouslinField, InfiniteTR, RelativeTR and IntrinsicFrontier. Thus the
+full topological equivalences on the general scalar reservoir, arbitrary
+Souslin closure, iterated metric Souslin field, and countable full TR
+Ramsey theorem on the actual relative embedding subtype all compile.
+The physical-cut type preservation and frontier factorization also
+compile. The only reported build errors are four missing classical
+DecidablePred instances in BlockBoundary's Nat.find interface.
+Use classical in all four declarations and integrate IntrinsicLocal
+and ProjectedLeafAction from staging. No geometric diary lift is yet
+proved. Add a separate axiom audit for the five compiled core modules,
+which runs even if a later appendix module fails. The previous job's
+whole-appendix axiom audit was skipped. Do not claim it passed.
