@@ -101,7 +101,7 @@ theorem firstPrefix_unique (b c : (k : Nat) → OneHistory k) :
     branchPrefix b 1 = branchPrefix c 1 := by
   have h : b 0 = c 0 := by
     change (b 0 : Unit) = (c 0 : Unit)
-    exact Subsingleton.elim _ _
+    exact @Subsingleton.elim Unit inferInstance (b 0) (c 0)
   change enumChild 0 () (b 0) = enumChild 0 () (c 0)
   rw [h]
 

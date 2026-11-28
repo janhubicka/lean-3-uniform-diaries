@@ -29,9 +29,9 @@ determine the direction of comparison. -/
 theorem ancestor_le_of_level {x y z : U} (hx : x ≤ z) (hy : y ≤ z)
     (h : U.level x ≤ U.level y) : x ≤ y := by
   rcases le_total_of_directed hx hy with hyx | hxy
-  · exact hxy
   · have he : U.level x = U.level y := le_antisymm h (U.level_mono hyx)
     exact (U.eq_of_le_of_level_eq hyx he.symm).symm.le
+  · exact hxy
 
 include hf hD hm in
 /-- A child cone contains at most one required node at the next

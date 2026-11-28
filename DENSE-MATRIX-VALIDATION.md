@@ -392,3 +392,27 @@ prescribed nodes, prefix-independent finite colouring, and
 composition. New code pending kernel checks. No TeX changes in
 this batch; the unified finite/infinite formulation in manuscript
 commit da61566 is retained.
+
+## Batch 10: the actual converse recursion
+
+CI 46150912317 (009efed) compiled HistoryPictureMeets,
+ConversePicture, RawPrefixCone and WedgeCoordinates. Both finite
+regressions and the 54-file source integrity scan passed. Remaining
+errors were reversed branch-local hypothesis names in PictureCompletion
+and level-zero Subsingleton instance synthesis in UniversalPrefix.
+Both repaired here.
+
+HistoryRealization.lean bundles the already kernel-compiled
+selectionOfWedge and selected-node membership with the actual
+strong coordinate carriers. It supplies unique root and child-cone
+selection, the immediate-child extension laws for all three maps,
+and congruence of node-valued child constructors across rank indices.
+ConverseRecursion.lean implements the simultaneous induction in
+tr:converse, separated into pair, singleton and enumeration stages.
+Its final hat identity uses only the prescribed nodes through the
+last source cut, including the finite boundary case. The source may
+be any downward-closed initial segment; only inducedness on that
+segment is required. The geometric completion still has to be
+assembled with the prescribed membership record, followed by
+composition and finite-colour independence. No new manuscript edit.
+New code awaits CI; the full integrated axiom check is outstanding.

@@ -23,3 +23,5 @@ import DenseMatrix.WedgeCoordinates
 import DenseMatrix.PictureCompletion
 import DenseMatrix.HistoryPictureMeets
 import DenseMatrix.ConversePicture
+import DenseMatrix.HistoryRealization
+import DenseMatrix.ConverseRecursion

@@ -235,3 +235,21 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.ConversePicture.pair_selected_rank
 #print axioms ThreeUniformDiaries.DenseMatrix.ConversePicture.enum_selected_rank
 #print axioms ThreeUniformDiaries.DenseMatrix.ConversePicture.typeRespecting_pictures_closed
+
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryTower.source_zero_unique
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryTower.source_child_unique
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryTower.restrict_node_le
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.pairCone_child
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.oneCone_child
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.hatNode_child
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.pairCone_le
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.oneCone_le
+#print axioms ThreeUniformDiaries.DenseMatrix.HistorySelection.hatNode_le
+#print axioms ThreeUniformDiaries.DenseMatrix.pairChild_node_congr
+#print axioms ThreeUniformDiaries.DenseMatrix.oneChild_node_congr
+#print axioms ThreeUniformDiaries.DenseMatrix.enumChild_node_congr
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.ofWedge
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.pairRecursion
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.oneRecursion
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.enumRecursion
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.converse_hat
