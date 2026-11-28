@@ -171,7 +171,6 @@ theorem two_image_role (m x y z w : Nat) (hm : IsTwoSplit H m)
   · omega
   · exact htwo
 
-include D E C hLeaf in
 /-- All split and leaf constraints for a single source vertex.
 The full marker-one case is intentionally not a field. -/
 structure ImageAt (i t : Nat) : Prop where
@@ -226,6 +225,7 @@ theorem exists_imageAt (i : Nat) : ∃ t, ImageAt a L i t := by
           two_witness_independent D a L C i x y z w u v p q ht
             hxy hzw huv hpq hx hy hz hw hu hv hp hq he hm⟩
 
+include D E C hLeaf in
 /-- Choose the images simultaneously, then verify strict increase
 using the separated cut intervals. -/
 theorem exists_map :

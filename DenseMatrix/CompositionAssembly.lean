@@ -67,15 +67,21 @@ theorem composition_reservoir
     · exact ⟨0,by rw [← hu]; exact ⟨U.root_mem,U.root_level⟩⟩
     · obtain ⟨i,hi⟩ := tower_carrier_rank R.pairMap A.P p hp
       have hi' : R.pairMap.node p ∈ R.P.sourceLevel (a i) := by
-        simpa only [A.pLevels] using hi
+        change R.pairMap.node p ∈ R.P.sourceLevel (A.P.levels i) at hi
+        rw [A.pLevels] at hi
+        exact hi
       exact ⟨i+1,(ofWedge_pair_source U hu (a i) _).mp hi'⟩
     · obtain ⟨i,hi⟩ := tower_carrier_rank R.oneMap A.Q q hq
       have hi' : R.oneMap.node q ∈ R.Q.sourceLevel (a i) := by
-        simpa only [A.qLevels] using hi
+        change R.oneMap.node q ∈ R.Q.sourceLevel (A.Q.levels i) at hi
+        rw [A.qLevels] at hi
+        exact hi
       exact ⟨i+1,(ofWedge_one_source U hu (a i) _).mp hi'⟩
     · obtain ⟨i,hi⟩ := tower_carrier_rank R.enumMap A.B b hb
       have hi' : R.enumMap.node b ∈ R.B.sourceLevel (a i) := by
-        simpa only [A.bLevels] using hi
+        change R.enumMap.node b ∈ R.B.sourceLevel (A.B.levels i) at hi
+        rw [A.bLevels] at hi
+        exact hi
       exact ⟨i+1,(ofWedge_enum_source U hu (a i) _).mp hi'⟩
   obtain ⟨V,hVU,hlev,hcontain⟩ :=
     PictureCompletion.exists_strong_completion U l (WedgePicture.shift_strictMono a A.S.increasing)

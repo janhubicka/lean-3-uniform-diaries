@@ -576,3 +576,23 @@ It does not assume a target orientation correspondence. The zigzag
 must still be realized by the universal block diary and its full
 construction/absorption must still be proved. All staged code is
 pending CI. Explicit section-proof inclusion added to SplitImages.
+
+## Batch 15: integrate the local pre-embedding
+
+CI 46153325610 (6192e29) compiled TRAlgebra, ConverseAssembly,
+CanonicalPrefix, TRFusion and DiaryEnvelopes. The complete converse
+factorization and generic TR universality are now kernel-checked.
+All 97 active source files passed integrity, and both finite
+regressions passed. The only reported failures were three
+definitional projection transports in CompositionAssembly.
+This batch makes the target coordinate carrier explicit before
+rewriting its selected level. It also integrates the staged
+SplitImages and MarkerOrientation modules, corrects a misplaced
+section-proof inclusion in SplitImages, and avoids a dependent
+rewrite in BranchPrefixAction by using raw-node injectivity.
+The exact previous 97-file dependency report contains only the
+local finite ATR envelope files, no old ATR Ramsey theorem or
+old stabilization/fusion assembly. Further checking is needed
+for the newly added split-witness dependencies.
+No downstream full TR or pre-embedding endpoint claimed verified
+until its integrated Lean build succeeds.

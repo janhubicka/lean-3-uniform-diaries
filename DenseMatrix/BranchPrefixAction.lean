@@ -115,8 +115,11 @@ theorem mappedBranch_fixed_prefix (S : HistorySelection) (hs : S.Extends)
     have hhat := S.fixed_hat hs (n+1) hfix n (enumHistory H (n+1)) (by omega)
     have he : S.level n = n := hfix n (by omega)
     have hfinal := hnode.trans hhat
-    -- Generalize the selected cut before eliminating the equality.
-    exact enumTower.nodeAt_injective (n+1) (by simpa only [he] using hfinal)
+    have hraw : rawBranchNode (S.mappedBranch H) (S.level n) =
+        (⟨n,enumHistory H (n+1)⟩ : RawBranchNode) :=
+      RawBranchNode.asHistoryNode_injective hfinal
+    rw [he] at hraw
+    exact enumTower.nodeAt_injective (n+1) (congrArg RawBranchNode.asHistoryNode hraw)
 
 end HistorySelection
 
