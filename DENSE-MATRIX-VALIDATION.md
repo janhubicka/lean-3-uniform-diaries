@@ -1670,3 +1670,15 @@ Further auxiliary coverage is staged on validation/dense-matrix-supplements
 rather than overwriting the green active branch. Converse flip construction
 is implemented there, pending validation. The precise sharp split counts,
 three-leaf enumeration certificate and full TeX build remain separate.
+
+### Staged finite partition accounting for sharp split bounds
+
+PartitionCount introduces least-ranked representatives of a finite
+equivalence relation. Refinement retains representatives; a strict
+refinement increases their number, and one binary split adds exactly
+one. A frozen-class relation retains the classes of objects whose
+terminal event has passed. Its step lemma isolates all changes in
+the surviving binary test. These generic lemmas will be applied to
+singleton and pair types of an embedded finite diary. They are staged
+and uncompiled, not a new numerical count result. Enable CI on the
+supplement branch only, retaining the exact green main baseline.

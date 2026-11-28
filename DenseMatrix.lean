@@ -114,3 +114,4 @@ import DenseMatrix.ReductTransfer
 import DenseMatrix.ReductCopyAdapters
 import DenseMatrix.FiniteFullTREquivalence
 import DenseMatrix.FlipConstruction
+import DenseMatrix.PartitionCount

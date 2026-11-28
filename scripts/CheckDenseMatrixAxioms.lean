@@ -1091,3 +1091,17 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.exact_one
 #print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.exact_two
 #print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.flip
+
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.mem_reps
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.reps_subset
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.representative
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.representative_unique
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.reps_refine
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.reps_congr
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.reps_discrete
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.reps_indiscrete_card
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.reps_strict
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.reps_binary_split
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.frozen_equivalence
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.frozen_step
+#print axioms ThreeUniformDiaries.DenseMatrix.PartitionCount.telescoping

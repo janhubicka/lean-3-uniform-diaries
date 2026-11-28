@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - validation/dense-matrix
+      - validation/dense-matrix-supplements
   workflow_dispatch:
 
 concurrency:
