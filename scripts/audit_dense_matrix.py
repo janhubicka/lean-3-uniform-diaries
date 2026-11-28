@@ -7,6 +7,7 @@ strings are skipped so examples in documentation do not trigger it.
 This complements, and does not replace, `#print axioms`.
 """
 from pathlib import Path
+from collections import deque
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,7 +69,8 @@ def executable_text(text: str) -> str:
 # The archived library is intentionally NOT required to be reachable.
 # Every new module, and every old module actually imported by a new
 # module, is scanned. The legacy umbrella is expressly forbidden.
-roots = [ROOT / "DenseMatrix.lean", ROOT / "scripts/CheckDenseMatrixAxioms.lean"]
+roots = [ROOT / "DenseMatrix.lean", ROOT / "scripts/CheckDenseMatrixAxioms.lean", ROOT / "scripts/CheckDenseMatrixDependencies.lean"]
+imports = {}
 files = set()
 pending = list(roots)
 while pending:
@@ -76,6 +78,7 @@ while pending:
     if path in files:
         continue
     files.add(path)
+    imports[path] = set()
     code = executable_text(path.read_text(encoding="utf-8"))
     for line in code.splitlines():
         if not line.lstrip().startswith("import "):
@@ -85,6 +88,7 @@ while pending:
                 raise SystemExit("FAIL: legacy umbrella imported by " + str(path))
             p = ROOT / (mod.replace(".", "/") + ".lean")
             if p.is_file():
+                imports[path].add(p)
                 pending.append(p)
             elif mod.startswith(("ThreeUniformDiaries.", "DenseMatrix.")):
                 raise SystemExit("FAIL: missing local import " + mod)
@@ -99,3 +103,47 @@ if problems:
 print(f"PASS: {len(files)} active local Lean files; no admissions, axioms or legacy umbrella")
 for p in sorted(files):
     print(p.relative_to(ROOT))
+
+# Diagnostic provenance: imports can be broader than actual proof-term
+# dependencies. Report shortest paths and the largest direct-import
+# closures so the next cleanup is aimed at the real source of bloat.
+def closure(start):
+    seen = set()
+    todo = [start]
+    while todo:
+        p = todo.pop()
+        if p not in seen:
+            seen.add(p)
+            todo.extend(imports.get(p, ()))
+    return seen
+
+start = ROOT / "DenseMatrix.lean"
+parent = {start: None}
+queue = deque([start])
+while queue:
+    p = queue.popleft()
+    for q in sorted(imports.get(p, ())):
+        if q not in parent:
+            parent[q] = p
+            queue.append(q)
+
+legacy = {
+    "ActualFiniteAuxRamsey", "ActualFiniteAuxRamseyAll",
+    "ActualFiniteAuxRamseyUnconditional",
+    "DiaryCompleteNativeStabilisation", "DiaryUnorderedNativeStabilisation",
+    "DiaryFusionStabilisation", "DiaryFinitePointedRamsey",
+    "DiaryExactLabelledBigRamseyDegreeNoGeneric",
+    "DiaryExactUnlabelledCopySubtypeDegree",
+}
+print("Legacy import provenance (not necessarily used in proof terms):")
+for p in sorted(parent):
+    if p.parent == ROOT / "ThreeUniformDiaries" and p.stem in legacy:
+        chain = []
+        current = p
+        while current is not None:
+            chain.append(str(current.relative_to(ROOT)))
+            current = parent[current]
+        print("IMPORT PATH: " + " -> ".join(reversed(chain)))
+print("Largest direct new-module import closures:")
+for count, p in sorted(((len(closure(p)), p) for p in imports[start]), reverse=True)[:15]:
+    print(f"  {count:4d} {p.relative_to(ROOT)}")

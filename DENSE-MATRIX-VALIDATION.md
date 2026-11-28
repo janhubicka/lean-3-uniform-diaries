@@ -1144,3 +1144,15 @@ Conversely every exact TR map preserves these tests. This is
 an explicit model-theoretic lift interface; the encoding by a
 finite collection of relation symbols, finite type equivalence
 and final BRS degree transfer still remain. New proofs await CI.
+
+### Import provenance and manuscript interface
+The source-level audit now reports shortest import paths to the
+archived Ramsey/stabilization modules and the sizes of the largest
+direct new-module dependency closures. This complements the actual
+proof-term dependency diagnostic and will identify specific imports
+to split or remove. It does not itself remove dependencies.
+Manuscript commit 4eead6b explicitly describes an alternative finite
+relational language of bounded support-term comparisons and incidence
+tests, matching the staged SupportTestLift interface. It uses the
+same arity bound and theorem statements. No TeX build of this edit
+has been performed.
