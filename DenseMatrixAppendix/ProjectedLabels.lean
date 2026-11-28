@@ -195,10 +195,11 @@ theorem label_word_at_code (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
     have hlen : (label B H S x hx).length < (label B H S y (hx.trans hxy.le)).length :=
       mu_strict S hx hxy
     simp only [pairWordBit,show j.val ≠ 0 by omega,show j.val ≠ 1 by omega,
-      show j.val ≠ 2 by omega,if_false,label_length]
-    rw [if_pos (show mu (c := c) (n := n) S x < mu (c := c) (n := n) S y from
-      mu_strict S hx hxy)]
-    exact label_column B H S hs x y hx hxy j.val j.isLt
+      show j.val ≠ 2 by omega,if_false]
+    split
+    · exact label_column B H S hs x y hx hxy j.val j.isLt
+    · rename_i hn
+      exact (hn hlen).elim
 
 theorem label_word_at_cut (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
     (D : RoleDiary H) (C : BaseFaithful B H) (M : BaseMarkers B H)
