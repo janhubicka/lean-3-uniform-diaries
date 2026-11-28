@@ -76,7 +76,9 @@ run_cmd do
     `ThreeUniformDiaries.DenseMatrix.FiniteDiaryRamsey.diaries_ramsey,
     `ThreeUniformDiaries.DenseMatrix.SupportTestLift.exists_unique_lift,
     `ThreeUniformDiaries.DenseMatrix.SupportLanguage.preserves_lift,
-    `ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.sameType_support
+    `ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.sameType_support,
+    `ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.bigRamsey,
+    `ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.expanded_ramsey
   ]
   for n in roots do
     unless (env.find? n).isSome do

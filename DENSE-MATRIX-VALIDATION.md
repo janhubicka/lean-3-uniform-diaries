@@ -1354,3 +1354,21 @@ full TR self-map, whose restriction is a relational embedding.
 These endpoints await CI; in particular the earlier actual
 labelled degree and marked atomic classification dependencies
 must pass. This is not a claim of a completed axiom audit.
+
+## Batch 37: integrate BRS and actual optimal-arity witness equations
+
+CI 46176554583 (984b66c) compiled ActualLeafPresentations
+(including the actual presentation count and support_leaf_index)
+and FiniteLocalSupport (entire finite support reconstruction).
+All three finite regressions and the pruned 359-file integrity
+audit passed. The only reported failures were indentation inside
+a proof tuple in FiniteTRTests and a Fin coercion in the
+ActualLabelledCopies injectivity proof. Fix both locally.
+Integrate staged BigRamseyStructure and OptimalArityPairCertificate /
+OptimalArityDiary modules. The BRS endpoint is implemented
+but pending kernel checking. The arity witness now has an
+explicit small decidable pair certificate and actual meet
+equations; its full finite diary axioms and proper-support
+comparison, and the general arity lower-bound transfer,
+are still outstanding. The integrated axiom/proof-term
+audits must run after successful compilation. No TeX edit.

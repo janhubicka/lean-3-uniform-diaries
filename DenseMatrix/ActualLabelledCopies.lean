@@ -99,7 +99,7 @@ theorem decodeMarking_injective {K : Ordered3Graph Nat} (D : RoleDiary K)
   have hv := congrFun (congrArg Subtype.val he) i
   change leafEnum p.val.1.val (p.val.2 i) = leafEnum q.val.1.val (q.val.2 i) at hv
   rw [hL'] at hv
-  exact leafEnum_injective q.val.1.val hv
+  exact congrArg Fin.val (leafEnum_injective q.val.1.val hv)
 
 theorem decodeMarking_surjective {K : Ordered3Graph Nat} (D : RoleDiary K)
     (m : Nat) (A : Presentation m) : Function.Surjective (decodeMarking D m A) := by

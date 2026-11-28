@@ -88,8 +88,9 @@ theorem relation_iff {H K : Ordered3Graph Nat} {h : Nat} {f : Nat → Nat}
     rw [realize_map,realize_map,realize_map,← hv p,← hv q,← hv r]
     constructor
     · rintro ⟨hp,hq,hr,ht⟩
-      exact ⟨hp,hq,hr,by rw [← he p hp,← he q hq,← he r hr];
-        exact (hall _ _ _ (term_bound H h hh _ (hb r))).mp ht⟩
+      refine ⟨hp,hq,hr,?_⟩
+      rw [← he p hp,← he q hq,← he r hr]
+      exact (hall _ _ _ (term_bound H h hh _ (hb r))).mp ht
     · rintro ⟨hp,hq,hr,ht⟩
       refine ⟨hp,hq,hr,?_⟩
       rw [← he p hp,← he q hq,← he r hr] at ht

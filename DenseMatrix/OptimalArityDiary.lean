@@ -183,8 +183,7 @@ theorem pair_test (reverse : Bool) (i : Nat) (p : Pair) (hi : i<30) :
   have hn : ¬ (raw reverse).normal i x y := id
   simp only [raw_one,raw_two,raw_leaf,hi,show i<x by omega,hxy,hx,hy,hy',
     show ¬ y<37 by omega,show ¬ y<30 by omega,show ¬ x<37 by omega,show ¬ 37≤i by omega,
-    true_and,and_true,and_false,false_and,false_or,or_false,hsign,not_true_eq_false,hn,hb]
-  tauto
+    true_and,and_true,and_false,false_and,false_or,or_false,hsign,not_true_eq_false,hn,hb] <;> tauto
 
 theorem pair_agree (reverse : Bool) (p q : Pair) (n : Nat)
     (hn : n≤first reverse p q+3) (hn' : n≤30) :
