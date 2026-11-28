@@ -148,7 +148,7 @@ theorem table_new_column (k j : Nat) (hj : j < k) (p : OneHistory (c+k))
       simp [oneEntry,he]
 
 /-- Convenient absolute-index wrapper for the paper's pi_1, pi_2. -/
-def translate {c n : Nat} (i : Nat) : Nat := n + (i-c)
+abbrev translate {c n : Nat} (i : Nat) : Nat := n + (i-c)
 
 def wordAt (i : Nat) (hi : c ≤ i) (p : PairHistory i) : Fin (translate (c := c) (n := n) i) → Bool :=
   word B (i-c) ((show i = c+(i-c) by omega) ▸ p)

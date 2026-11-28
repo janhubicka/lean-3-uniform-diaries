@@ -26,15 +26,27 @@ theorem wordAt_zero (i : Nat) (hi : c ≤ i) (p : PairHistory i) :
     wordAt B i hi p ⟨0,by have h := B.n_ge; unfold translate; omega⟩ =
       pairBit i p 0 := by
   obtain ⟨k,rfl⟩ : ∃ k, i = c+k := ⟨i-c,by omega⟩
-  simpa only [wordAt,translate,Nat.add_sub_cancel_left] using word_zero B k p
+  have aux (l : Nat) (e : c+k = c+l) (h : 0 < n+l) :
+      word B l (e ▸ p) ⟨0,h⟩ = pairBit (c+k) p 0 := by
+    have he : l = k := by omega
+    subst l
+    exact word_zero B k p
+  exact aux _ _ _
 
 theorem wordAt_new {i j : Nat} (hj : c ≤ j) (hji : j < i) (p : PairHistory i) :
     wordAt B i (hj.trans hji.le) p
       ⟨translate (c := c) (n := n) j,translate_strict hj hji⟩ = pairBit i p j := by
   obtain ⟨k,rfl⟩ : ∃ k, i = c+k := ⟨i-c,by omega⟩
   obtain ⟨l,rfl⟩ : ∃ l, j = c+l := ⟨j-c,by omega⟩
-  simpa only [wordAt,translate,Nat.add_sub_cancel_left] using
-    word_new B k l (by omega) p
+  have aux (K L : Nat) (e : c+k = c+K) (el : c+l = c+L)
+      (h : n+L < n+K) :
+      word B K (e ▸ p) ⟨n+L,h⟩ = pairBit (c+k) p (c+l) := by
+    have hK : K = k := by omega
+    have hL : L = l := by omega
+    subst K
+    subst L
+    exact word_new B k l (by omega) p
+  exact aux _ _ _ _ _
 
 theorem wordAt_prefix {i j : Nat} (hi : c ≤ i) (hij : i ≤ j)
     (p : PairHistory j) (a : Nat) (ha : a < translate (c := c) (n := n) i) :
@@ -42,9 +54,16 @@ theorem wordAt_prefix {i j : Nat} (hi : c ≤ i) (hij : i ≤ j)
       wordAt B j (hi.trans hij) p ⟨a,ha.trans_le (translate_mono hij)⟩ := by
   obtain ⟨k,rfl⟩ : ∃ k, i = c+k := ⟨i-c,by omega⟩
   obtain ⟨l,rfl⟩ : ∃ l, j = c+l := ⟨j-c,by omega⟩
-  have ha' : a < n+k := by simpa [translate] using ha
-  simpa only [wordAt,translate,Nat.add_sub_cancel_left] using
-    word_prefix B (show k ≤ l by omega) p (⟨a,ha'⟩ : Fin (n+k))
+  have aux (K L : Nat) (ek : c+k = c+K) (el : c+l = c+L)
+      (hK : a < n+K) (hL : a < n+L) :
+      word B K (ek ▸ restrictPair (c+k) (c+l) hij p) ⟨a,hK⟩ =
+        word B L (el ▸ p) ⟨a,hL⟩ := by
+    have eK : K = k := by omega
+    have eL : L = l := by omega
+    subst K
+    subst L
+    exact word_prefix B (show k ≤ l by omega) p ⟨a,hK⟩
+  exact aux _ _ _ _ _ _
 
 theorem tableAt_prefix {i j : Nat} (hi : c ≤ i) (hij : i ≤ j)
     (p : OneHistory j) :
@@ -53,8 +72,16 @@ theorem tableAt_prefix {i j : Nat} (hi : c ≤ i) (hij : i ≤ j)
         tableAt B i hi (restrictOne i j hij p) := by
   obtain ⟨k,rfl⟩ : ∃ k, i = c+k := ⟨i-c,by omega⟩
   obtain ⟨l,rfl⟩ : ∃ l, j = c+l := ⟨j-c,by omega⟩
-  simpa only [tableAt,translate,Nat.add_sub_cancel_left] using
-    table_prefix B (show k ≤ l by omega) p
+  have aux (K L : Nat) (ek : c+k = c+K) (el : c+l = c+L)
+      (h : n+K ≤ n+L) :
+      restrictTable (n+K) (n+L) h (table B L (el ▸ p)) =
+        table B K (ek ▸ restrictOne (c+k) (c+l) hij p) := by
+    have eK : K = k := by omega
+    have eL : L = l := by omega
+    subst K
+    subst L
+    exact table_prefix B (show k ≤ l by omega) p
+  exact aux _ _ _ _ _
 
 theorem tableAt_column {i j : Nat} (hj : c ≤ j) (hji : j < i)
     (p : OneHistory i) (a : Nat) (ha : a < translate (c := c) (n := n) j) :
@@ -63,28 +90,47 @@ theorem tableAt_column {i j : Nat} (hj : c ≤ j) (hji : j < i)
         wordAt B j hj (oneEntry i p j hji) ⟨a,ha⟩ := by
   obtain ⟨k,rfl⟩ : ∃ k, i = c+k := ⟨i-c,by omega⟩
   obtain ⟨l,rfl⟩ : ∃ l, j = c+l := ⟨j-c,by omega⟩
-  have ha' : a < n+l := by simpa [translate] using ha
-  simpa only [tableAt,wordAt,translate,Nat.add_sub_cancel_left] using
-    table_new_column B k l (by omega) p (⟨a,ha'⟩ : Fin (n+l))
+  have aux (K L : Nat) (ek : c+k = c+K) (el : c+l = c+L)
+      (h : a < n+L) :
+      columnBit (n+K) (table B K (ek ▸ p)) (n+L) a =
+        word B L (el ▸ oneEntry (c+k) p (c+l) hji) ⟨a,h⟩ := by
+    have eK : K = k := by omega
+    have eL : L = l := by omega
+    subst K
+    subst L
+    exact table_new_column B k l (by omega) p ⟨a,h⟩
+  exact aux _ _ _ _ _
 
 theorem tableAt_initial {i : Nat} (hi : c ≤ i) (p : OneHistory i) :
     restrictTable n (translate (c := c) (n := n) i) (by unfold translate; omega)
       (tableAt B i hi p) = B.table (restrictOne c i hi p) := by
   obtain ⟨k,rfl⟩ : ∃ k, i = c+k := ⟨i-c,by omega⟩
-  simpa [tableAt,translate,table] using
-    table_prefix B (i := 0) (j := k) (Nat.zero_le k) p
+  have aux (K : Nat) (ek : c+k = c+K) (h : n ≤ n+K) :
+      restrictTable n (n+K) h (table B K (ek ▸ p)) =
+        B.table (restrictOne c (c+k) hi p) := by
+    have eK : K = k := by omega
+    subst K
+    exact table_prefix B (i := 0) (j := k) (Nat.zero_le k) p
+  exact aux _ _ _
 
 theorem wordAt_initial {i : Nat} (hi : c ≤ i) (p : PairHistory i)
     (a : Nat) (ha : a < n) :
     wordAt B i hi p ⟨a,by unfold translate; omega⟩ =
       B.word (restrictPair c i hi p) ⟨a,ha⟩ := by
   obtain ⟨k,rfl⟩ : ∃ k, i = c+k := ⟨i-c,by omega⟩
-  simpa [wordAt,translate,word] using
-    (word_prefix B (i := 0) (j := k) (Nat.zero_le k) p (⟨a,by omega⟩ : Fin (n+0))).symm
+  have aux (K : Nat) (ek : c+k = c+K) (h : a < n+K) :
+      word B K (ek ▸ p) ⟨a,h⟩ =
+        B.word (restrictPair c (c+k) hi p) ⟨a,ha⟩ := by
+    have eK : K = k := by omega
+    subst K
+    exact (word_prefix B (i := 0) (j := k) (Nat.zero_le k) p
+      (⟨a,ha⟩ : Fin (n+0))).symm
+  exact aux _ _ _
 
 section FixedCut
 
 variable (S : HistorySelection) (hs : S.Extends)
+include hs
 
 theorem pair_initial_node (c : Nat) (hc : 0 < c) (hf : ∀ i < c, S.level i = i)
     (p : PairHistory c) :
@@ -129,7 +175,7 @@ end FixedCut
 
 variable (S : HistorySelection) (H : Ordered3Graph Nat)
 
-def mu (i : Nat) : Nat := translate (c := c) (n := n) (S.level i)
+abbrev mu (i : Nat) : Nat := translate (c := c) (n := n) (S.level i)
 
 theorem mu_mono : Monotone (mu (c := c) (n := n) S) :=
   translate_mono.comp S.increasing.monotone
@@ -148,7 +194,7 @@ theorem selectedTable_restrict (hs : S.Extends) (i j x : Nat) (hi : c ≤ i) (hi
     restrictTable (mu (c := c) (n := n) S i) (mu (c := c) (n := n) S j)
       (mu_mono S hij) (selectedTable B S H j x (hi.trans hij)) =
         selectedTable B S H i x hi := by
-  unfold selectedTable
+  unfold selectedTable mu
   rw [tableAt_prefix B (hi.trans (S.level_ge_index i)) (S.increasing.monotone hij),
     S.mapOne_restrict hs hij,restrict_oneHistory H hij]
 
@@ -165,7 +211,7 @@ theorem selectedTable_initial (hs : S.Extends) (hf : ∀ i < c, S.level i = i)
     (i x : Nat) (hi : c ≤ i) :
     restrictTable n (mu (c := c) (n := n) S i) (by unfold mu translate; omega)
       (selectedTable B S H i x hi) = B.table (oneHistory H c x) := by
-  unfold selectedTable
+  unfold selectedTable mu
   rw [tableAt_initial B,one_initial_restrict S hs c i (by have h := B.c_ge; omega) hi hf,
     restrict_oneHistory H hi]
 
@@ -173,7 +219,7 @@ theorem selectedWord_initial (hs : S.Extends) (hf : ∀ i < c, S.level i = i)
     (i x y : Nat) (hi : c ≤ i) (a : Nat) (ha : a < n) :
     selectedWord B S H i x y hi ⟨a,by unfold mu translate; omega⟩ =
       B.word (pairHistory H c x y) ⟨a,ha⟩ := by
-  unfold selectedWord
+  unfold selectedWord mu
   rw [wordAt_initial B _ _ a ha,
     pair_initial_restrict S hs c i (by have h := B.c_ge; omega) hi hf,
     restrict_pairHistory H hi]
@@ -183,7 +229,7 @@ theorem selectedColumn (hs : S.Extends) (i j x : Nat) (hj : c ≤ j) (hji : j < 
     columnBit (mu (c := c) (n := n) S i) (selectedTable B S H i x (hj.trans hji.le))
       (mu (c := c) (n := n) S j) a = selectedWord B S H j j x hj ⟨a,ha⟩ := by
   unfold selectedTable selectedWord mu
-  rw [tableAt_column B (hj.trans (S.level_ge_index j)) (S.increasing hji),
+  rw [tableAt_column B (hj.trans (S.level_ge_index j)) (S.increasing hji) _ a ha,
     S.mapOne_selectedEntry hs hji,oneEntry_history]
 
 theorem selectedWord_zero (hs : S.Extends) (hf : S.level 0 = 0)
@@ -191,7 +237,7 @@ theorem selectedWord_zero (hs : S.Extends) (hf : S.level 0 = 0)
     selectedWord B S H i x y hi ⟨0,by have h := B.n_ge; unfold mu translate; omega⟩ =
       edgeBit H 0 x y := by
   have h0 : 0 < i := by have h := B.c_ge; omega
-  unfold selectedWord
+  unfold selectedWord mu
   rw [wordAt_zero B]
   calc
     pairBit (S.level i) (S.mapPair i (pairHistory H i x y)) 0 =

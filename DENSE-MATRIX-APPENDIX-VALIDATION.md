@@ -207,3 +207,18 @@ at any earlier selected cut. The continuation bit and ordinary
 leaf hyperedge are read from the same selected incidence equation.
 These are source proofs pending CI. They do not yet establish the
 actual lift on split vertices or the capped-meet/old-prefix cases.
+
+## Batch 8: projected leaf factorization compiled
+
+CI 46196381620 compiled ProjectedLeafAction, including finite-stem
+continuity and infinite relative factorization on leaf actions. The
+24 core axiom reports passed again. ProjectionReadout failed at
+absolute-index adapters: simplification did not remove dependent
+casts under recursive functions, section hs was not included, and
+mu/translate were opaque to the rewrite tactic's implicit transparency.
+Repair the adapter proofs by generalizing the transported offsets and
+eliminating their equality explicitly. Make the arithmetic wrappers
+reducible and include the geometric hypothesis. Integrate the new
+ProjectedLabels module (sign preservation, normalized marker words,
+actual pair word at every selected cut, continuation and ordinary
+edge bits). These later proofs remain pending compilation.
