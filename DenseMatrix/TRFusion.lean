@@ -91,13 +91,13 @@ theorem factor (hc : Coherent G g u) (i k : Nat) (hik : i ≤ k) :
 
 /-- Stabilized finite tuple colours survive fusion, including when
 the tested tuple is not itself contained in the protected prefix. -/
-theorem finite_colour_persists (hc : Coherent G g u) (H : Ordered3Graph Nat)
-    (i h : Nat) (c : (Fin h → Nat) → Nat)
-    (hom : ∀ a b : Nat → Nat, FiniteTR H G h (i+1) a →
-      FiniteTR H G h (i+1) b →
+theorem finite_colour_persists {C : Type*} (hc : Coherent G g u) (H : Ordered3Graph Nat)
+    (i h n : Nat) (hn : n ≤ i+1) (c : (Fin h → Nat) → C)
+    (hom : ∀ a b : Nat → Nat, FiniteTR H G h n a →
+      FiniteTR H G h n b →
       c (fun t => g i (a t.val)) = c (fun t => g i (b t.val)))
-    (a b : Nat → Nat) (ha : FiniteTR H G h (i+1) a)
-    (hb : FiniteTR H G h (i+1) b) :
+    (a b : Nat → Nat) (ha : FiniteTR H G h n a)
+    (hb : FiniteTR H G h n b) :
     c (fun t => limit g (a t.val)) = c (fun t => limit g (b t.val)) := by
   let k := max i (max (a h) (b h))
   have hik : i ≤ k := le_max_left _ _
@@ -117,7 +117,8 @@ theorem finite_colour_persists (hc : Coherent G g u) (H : Ordered3Graph Nat)
     rw [limit_eq_stage G g u hc k _ ht,he]
     rfl
   rw [hta,htb]
-  exact hom (v ∘ a) (v ∘ b) (FiniteTR.postcomp hv ha) (FiniteTR.postcomp hv hb)
+  exact hom (v ∘ a) (v ∘ b)
+    (FiniteTR.postcomp (hv.weaken hn) ha) (FiniteTR.postcomp (hv.weaken hn) hb)
 
 end TRFusion
 end ThreeUniformDiaries.DenseMatrix

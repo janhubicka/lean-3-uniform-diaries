@@ -504,3 +504,19 @@ still blocked. UniformTRRamsey.lean implements the actual finite
 family iteration of the new full TR theorem over every graph
 with bounded tail length. No old ATR Ramsey input is imported.
 All new proofs await CI; no additional manuscript edit here.
+
+### Further staged batch: complete type stabilization
+
+OnePointAvoidance.lean implements the actual one-tail finite TR
+lemma, unbounded realization of each one-tail shape by genericity,
+and the threshold-color avoidance corollary from full TR. Arbitrary
+outer injections reduce to bounded preimages. TypeStabilization.lean
+defines a padded finite edge-table color over the target cut and
+the finite tuple, extracts singleton/full-pair agreements from
+color equality, and constructs the countable fusion of actual
+full TR refinements, with the ordered outer map and all stabilized
+bounded-tail colors. This is the new manuscript's stabilization
+lemma, subject to CI and the remaining finite-envelope application.
+No dependency on the archived ATR stabilization. The stage is
+a descendant of ad9d9cb, kept off the active branch while
+CI 46152674546 runs. New endpoint proofs are not yet kernel verified.

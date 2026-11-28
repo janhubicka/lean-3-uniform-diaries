@@ -38,3 +38,5 @@ import DenseMatrix.FullTRRamsey
 import DenseMatrix.TRAlgebra
 import DenseMatrix.UniformTRRamsey
 import DenseMatrix.TRFusion
+import DenseMatrix.OnePointAvoidance
+import DenseMatrix.TypeStabilization

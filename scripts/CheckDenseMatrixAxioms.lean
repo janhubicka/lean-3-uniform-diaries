@@ -341,3 +341,23 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.TRFusion.limit_exact
 #print axioms ThreeUniformDiaries.DenseMatrix.TRFusion.factor
 #print axioms ThreeUniformDiaries.DenseMatrix.TRFusion.finite_colour_persists
+
+#print axioms ThreeUniformDiaries.DenseMatrix.oneTailMap_mono
+#print axioms ThreeUniformDiaries.DenseMatrix.oneTailMap_fix
+#print axioms ThreeUniformDiaries.DenseMatrix.oneMeet_self
+#print axioms ThreeUniformDiaries.DenseMatrix.one_fixed_cut
+#print axioms ThreeUniformDiaries.DenseMatrix.two_fixed_cut
+#print axioms ThreeUniformDiaries.DenseMatrix.finiteTR_of_oneTail
+#print axioms ThreeUniformDiaries.DenseMatrix.oneTailSource_TR
+#print axioms ThreeUniformDiaries.DenseMatrix.oneTail_unbounded
+#print axioms ThreeUniformDiaries.DenseMatrix.fullTR_tail_avoids
+#print axioms ThreeUniformDiaries.DenseMatrix.injective_bounded_preimages
+#print axioms ThreeUniformDiaries.DenseMatrix.fullTR_outer_avoids
+#print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.profile_comp
+#print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.profile_one_agree
+#print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.profile_two_agree
+#print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.uniform_profile
+#print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.exists_goodStep
+#print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.chooseStep_good
+#print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.coherent
+#print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.exists_stabilised
