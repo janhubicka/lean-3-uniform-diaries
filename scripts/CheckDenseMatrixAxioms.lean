@@ -874,3 +874,21 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.preserves_of_exactTR
 #print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.toModelEmbedding
 #print axioms ThreeUniformDiaries.DenseMatrix.SupportLanguage.preserves_lift
+
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.eval_mem
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.exists_term
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.map_on
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.map_on_surjective
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.rep_spec
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.lift_eval
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.lift_order
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.lift_injective
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.lift_surjective
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.lift_marker
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.lift_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.marker_reflect
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.leaf_reflect
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.edge_from_reps
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.small_edge
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.edge_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteLocalSupport.support_graph_eq

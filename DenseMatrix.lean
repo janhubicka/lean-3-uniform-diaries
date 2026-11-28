@@ -93,3 +93,4 @@ import DenseMatrix.ActualLabelledCopies
 import DenseMatrix.ActualDegreeRanges
 import DenseMatrix.FiniteDiaryRamsey
 import DenseMatrix.SupportLanguage
+import DenseMatrix.FiniteLocalSupport

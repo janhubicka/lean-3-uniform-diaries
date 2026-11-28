@@ -1266,3 +1266,18 @@ await CI. The finite-type classification and big Ramsey structure
 degree transfer still need the local support reconstruction
 and labelled copy correspondence; optimal arity has its separate
 finite witness obligation.
+
+### Staged reconstruction of actual finite support from local tests
+FiniteLocalSupport.lean proves that the literal finite support
+equals the set of valid term evaluations, constructs the local
+support bijection from a leaf correspondence preserving bounded
+comparison and incidence tests, and proves its inducedness.
+The permitted edge shapes ensure that two markers, a marker and
+a leaf, or two leaves can be used as small representatives.
+This works in both directions by reflection of markers and
+selected leaves. The increasing finite reindexing gives equal
+entire support graphs, not merely equal leaf reducts. This is
+the finite reconstruction part of the arity-eight BRS proof;
+it still requires the connection to equality of actual atomic
+types on labelled finite tuples and the final degree transfer.
+Staged, awaiting CI.
