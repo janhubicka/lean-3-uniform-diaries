@@ -654,3 +654,35 @@ bits at n=3,4,5: respectively 4,288,132096 cases, totaling
 132388. The script is staged as an additional regression;
 these tests do not establish the infinite block construction
 or its Lean proof. No active CI restart.
+
+## Batch 18: verified full TR and actual block end classes
+
+CI 46154121616 (7a389ad) compiled FiniteStemMaps,
+BranchPrefixAction, ActionEmbedding, FullTRRamsey, and
+MarkerOrientation. Thus the complete finite full TR Ramsey theorem
+and the local preembedding from stabilized cuts and a source
+zigzag are kernel checked (integrated axiom audit still pending).
+Both numerical regressions and the 114-file integrity scan passed.
+UniformTRRamsey failed on a substituted variable in a vacuous
+source class. The new block modules had a reserved identifier,
+missing explicit section parameter, and dependent elaboration
+errors. Those diagnosed issues are addressed here, with the
+previously staged finite-block regression enabled.
+
+BlockEndClasses.lean implements actual terminal isolation,
+coherence of the end classes with extended table prefixes,
+coordinate compatibility of pair end classes, agreement with
+the next block state, constancy of surviving leaf bits, and
+equality of the incident pair classes at deletion. It also
+defines the length-first enumeration comparison with arbitrary
+fixed tie-breaking by finite table rank. The TeX manuscript
+permits this arbitrary within-length coding order (commit
+c6e5943); lexicographic sign order is unchanged. No proof relies
+on lexicographic coding within a block because all repeated-length
+leaf edges are zero and terminal classes are singletons.
+GradedEnumeration.lean implements the generic countable ordering
+of a sequence of finite coded event blocks using the same
+occupied-code order isomorphism as the verified raw prefix cone.
+These new modules are pending CI. They are the interface for
+the actual indexed block events, not yet a claim of the
+full block diary or flip-absorption theorem.

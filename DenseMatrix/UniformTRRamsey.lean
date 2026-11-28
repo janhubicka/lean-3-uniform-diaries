@@ -37,6 +37,7 @@ theorem finite_family_fullTR {ι : Type*} (G : GenericEnumerated3Graph)
     | @insert i K hi ih =>
       intro hK
       have hiJ := hK (Finset.mem_insert_self i K)
+      have hsize := hn i hiJ
       have hsub : K ⊆ J := fun j hj => hK (Finset.mem_insert_of_mem hj)
       obtain ⟨f,hf,hprev⟩ := ih hsub
       by_cases he : SamePrefix (source i) G.graph n
@@ -50,7 +51,7 @@ theorem finite_family_fullTR {ι : Type*} (G : GenericEnumerated3Graph)
       · refine ⟨f,hf,?_⟩
         intro j hj a b ha hb
         rcases Finset.mem_insert.mp hj with rfl | hj
-        · exact (he (ha.prefix_agreement (hn i hiJ))).elim
+        · exact (he (ha.prefix_agreement hsize)).elim
         · exact hprev j hj a b ha hb
   exact aux J (fun _ h => h)
 

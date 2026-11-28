@@ -49,3 +49,5 @@ import DenseMatrix.MarkerOrientation
 import DenseMatrix.PartitionSchedule
 import DenseMatrix.BlockLabels
 import DenseMatrix.BinaryRefinement
+import DenseMatrix.BlockEndClasses
+import DenseMatrix.GradedEnumeration

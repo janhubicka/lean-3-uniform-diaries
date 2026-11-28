@@ -30,24 +30,24 @@ def zeroTable : (n : Nat) → Table n
   | n+1 => (zeroTable n,fun _ => false)
 
 def parent (n : Nat) (t : Table (n+1)) : Table n := t.1
-abbrev prefix := @restrictHistory Table parent
+abbrev restrictTable := @restrictHistory Table parent
 
 def append (n : Nat) (t : Table n) (c : Fin n → Bool) : Table (n+1) := (t,c)
 
 theorem prefix_self (n : Nat) (t : Table n) :
-    prefix n n (le_refl n) t = t :=
+    restrictTable n n (le_refl n) t = t :=
   restrictHistory_self parent n t
 
 theorem prefix_step {i j : Nat} (h : i ≤ j) (t : Table (j+1)) :
-    prefix i (j+1) (by omega) t = prefix i j h (parent j t) :=
+    restrictTable i (j+1) (by omega) t = restrictTable i j h (parent j t) :=
   restrictHistory_step parent h t
 
 theorem prefix_trans {i j k : Nat} (h : i ≤ j) (h' : j ≤ k) (t : Table k) :
-    prefix i j h (prefix j k h' t) = prefix i k (h.trans h') t :=
+    restrictTable i j h (restrictTable j k h' t) = restrictTable i k (h.trans h') t :=
   restrictHistory_trans parent h h' t
 
 theorem prefix_append (n : Nat) (t : Table n) (c : Fin n → Bool) :
-    prefix n (n+1) (Nat.le_succ n) (append n t c) = t := by
+    restrictTable n (n+1) (Nat.le_succ n) (append n t c) = t := by
   rw [prefix_step (le_refl n),prefix_self]
   rfl
 
@@ -70,7 +70,7 @@ theorem columnBit_append_new (n : Nat) (t : Table n) (c : Fin n → Bool)
 
 theorem columnBit_prefix {i j : Nat} (h : i ≤ j) (t : Table j)
     (u v : Nat) (hu : u < i) :
-    columnBit i (prefix i j h t) u v = columnBit j t u v := by
+    columnBit i (restrictTable i j h t) u v = columnBit j t u v := by
   induction j with
   | zero => omega
   | succ j ih =>
@@ -129,7 +129,7 @@ theorem constant_columns_ne (n : Nat) (hn : 0 < n) (sigma : Bool) :
   cases sigma <;> contradiction
 
 def Permitted (n : Nat) (t : Table n) : Prop :=
-  ∀ h : 3 ≤ n, prefix 3 n h t = zeroTable 3
+  ∀ h : 3 ≤ n, restrictTable 3 n h t = zeroTable 3
 
 theorem permitted_append (n : Nat) (hn : 3 ≤ n) (t : Table n)
     (ht : Permitted n t) (c : Fin n → Bool) :
@@ -145,16 +145,17 @@ structure Label where
   permitted : Permitted length data
 
 def Label.truncate (a : Label) (n : Nat) (h : n ≤ a.length) : Table n :=
-  prefix n a.length h a.data
+  restrictTable n a.length h a.data
 
 def Label.lex (a b : Label) : Prop :=
-  let k := min a.length b.length
-  let s := a.truncate k (min_le_left _ _)
-  let t := b.truncate k (min_le_right _ _)
-  tableLex k s t ∨ (s=t ∧ a.length < b.length)
+  if h : a.length ≤ b.length then
+    tableLex a.length a.data (b.truncate a.length h) ∨
+      (a.data = b.truncate a.length h ∧ a.length < b.length)
+  else tableLex b.length (a.truncate b.length (Nat.le_of_lt (Nat.lt_of_not_ge h))) b.data
 
-noncomputable def Label.sign (a b : Label) : Bool :=
-  if a.lex b then true else false
+noncomputable def Label.sign (a b : Label) : Bool := by
+  classical
+  exact if a.lex b then true else false
 
 noncomputable def pairWordBit (a b : Label) (j : Nat) : Bool :=
   if j = 0 then false else if j = 1 then a.sign b else if j = 2 then !(a.sign b)
@@ -194,8 +195,8 @@ theorem available_left_prefix (n : Nat) (hn : 3 ≤ n) (s : Table n)
 
 theorem available_right_prefix (n : Nat) (hn : 3 ≤ n) (t : Table n)
     (ht : Permitted n t) (sigma : Bool) (p : Fin n → Bool) (bit : Bool) :
-    (availableRight n hn t ht sigma p bit).truncate n (by omega) = t := by
-  change prefix n ((n+1)+1) _ (append (n+1) (append n t (fun _ => sigma)) (wordAppend n p bit)) = _
+    (availableRight n hn t ht sigma p bit).truncate n (by change n ≤ n+1+1; omega) = t := by
+  change restrictTable n ((n+1)+1) _ (append (n+1) (append n t (fun _ => sigma)) (wordAppend n p bit)) = _
   rw [← prefix_trans (Nat.le_succ n) (Nat.le_succ (n+1)),prefix_append,prefix_append]
 
 theorem available_sign (n : Nat) (hn : 3 ≤ n) (s t : Table n)
@@ -207,16 +208,16 @@ theorem available_sign (n : Nat) (hn : 3 ≤ n) (s t : Table n)
   let a := availableLeft n hn s hs sigma
   let b := availableRight n hn t ht sigma p bit
   have hlex : a.lex b ↔ sigma = true := by
-    have hmin : min a.length b.length = n+1 := by
-      change min (n+1) (n+1+1) = n+1
-      omega
+    have hle : a.length ≤ b.length := by change n+1 ≤ n+1+1; omega
     unfold Label.lex
-    simp only [hmin]
-    have ha : a.truncate (n+1) (by change n+1 ≤ n+1; omega) =
-        append n s (fun _ => !sigma) := prefix_self _ _
-    have hb : b.truncate (n+1) (by change n+1 ≤ n+1+1; omega) =
-        append n t (fun _ => sigma) := prefix_append _ _ _
-    rw [ha,hb]
+    rw [dif_pos hle]
+    change (tableLex (n+1) (append n s (fun _ => !sigma))
+      (restrictTable (n+1) ((n+1)+1) _ (append (n+1)
+        (append n t (fun _ => sigma)) (wordAppend n p bit))) ∨
+      (append n s (fun _ => !sigma) =
+        restrictTable (n+1) ((n+1)+1) _ (append (n+1)
+          (append n t (fun _ => sigma)) (wordAppend n p bit)) ∧ _)) ↔ _
+    rw [prefix_append]
     have hne : append n s (fun _ => !sigma) ≠ append n t (fun _ => sigma) := by
       intro he
       have hh : (fun _ : Fin n => !sigma) = (fun _ : Fin n => sigma) :=
@@ -261,19 +262,16 @@ theorem designated_pair_available (n : Nat) (hn : 3 ≤ n) (s t : Table n)
     have hj := j.isLt
     change pairWordBit a b j.val = p j
     by_cases h0 : j.val = 0
-    · have he : j = ⟨0,by omega⟩ := Fin.ext h0
-      subst j
-      simpa only [pairWordBit,if_pos rfl] using hp0.symm
+    · have hp : p j = false := (congrArg p (Fin.ext h0)).trans hp0
+      simp [pairWordBit,h0,hp]
     · by_cases h1 : j.val = 1
-      · have he : j = ⟨1,by omega⟩ := Fin.ext h1
-        subst j
-        change (if (1 : Nat) = 0 then false else if (1 : Nat) = 1 then a.sign b else _) = _
-        simpa only [Nat.one_ne_zero,if_false,if_pos rfl,show a.sign b = sigma from hsign] using hp1.symm
+      · have hp : p j = sigma := (congrArg p (Fin.ext h1)).trans hp1
+        have hh : a.sign b = sigma := hsign
+        simp [pairWordBit,h0,h1,hp,hh]
       · by_cases h2 : j.val = 2
-        · have he : j = ⟨2,by omega⟩ := Fin.ext h2
-          subst j
+        · have hp : p j = !sigma := (congrArg p (Fin.ext h2)).trans hp2
           have hh : a.sign b = sigma := hsign
-          simpa [pairWordBit,hh] using hp2.symm
+          simp [pairWordBit,h0,h1,h2,hp,hh]
         · simp only [pairWordBit,h0,h1,h2,if_false,if_pos hb]
           change columnBit (n+1+1)
             (append (n+1) (append n t (fun _ => sigma)) (wordAppend n p bit))

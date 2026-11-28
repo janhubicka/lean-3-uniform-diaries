@@ -65,6 +65,7 @@ structure PartitionSchedule (H : Ordered3Graph Nat) where
 
 namespace PartitionSchedule
 variable {H : Ordered3Graph Nat} (S : PartitionSchedule H)
+include S
 
 theorem early_leaf_zero (x a b : Nat) (hx : IsLeaf H x)
     (hab : a < b) (hb : b < 3) : ¬ H.edge a b x := by
@@ -107,7 +108,8 @@ theorem initial_pair_actual (x y z w : Nat) (hxy : x < y) (hzw : z < w)
     H.SameTwoTypeBelow 3 x y z w ↔ (H.edge 1 x y ↔ H.edge 1 z w) := by
   constructor
   · intro h
-    exact h.2.2 (a := 1) (by decide)
+    have haux : H.SameAuxTypeBelow 3 x y z w := h.2.2
+    exact haux (a := 1) (by decide)
   · intro h
     refine ⟨S.initial_one_actual x z hx hz,S.initial_one_actual y w hy hw,?_⟩
     intro a ha
@@ -295,8 +297,8 @@ theorem pair_meet_role (x y z w : Nat) (hxy : x < y) (hzw : z < w)
   · exact Or.inl he
   by_cases hm : i = 1
   · exact Or.inr (Or.inl hm)
-  have hsign : H.edge 1 x y ↔ H.edge 1 z w :=
-    (H.twoMeetLevel_agree x y z w).2.2 (a := 1) (by omega)
+  have haux : H.SameAuxTypeBelow i x y z w := (H.twoMeetLevel_agree x y z w).2.2
+  have hsign : H.edge 1 x y ↔ H.edge 1 z w := haux (a := 1) (by omega)
   have h3 : 3 ≤ i := (twoAgreement_iff_le_meet H 3 x y z w (le_min hx.1 hz.1)).mp
     ((S.initial_pair_actual x y z w hxy hzw hx hy hz hw).mpr hsign)
   have hix : i < x := by omega

@@ -37,7 +37,7 @@ def Padded (k : Key C m) : Prop :=
   ∀ i : Fin m, k.atBit ≤ i → k.prior i = false
 
 def Present (k : Key C m) : Prop :=
-  Padded k ∧
+  Padded m k ∧
     (∃ x, InClass old m feature k x ∧ feature x k.atBit = false) ∧
     (∃ x, InClass old m feature k x ∧ feature x k.atBit = true)
 
@@ -85,7 +85,7 @@ theorem separating_event (x y : X) (hold : old x = old y)
   obtain ⟨hi,hbit⟩ := Nat.find_spec hex
   let j : Fin m := ⟨i,hi⟩
   let k : Key C m := ⟨old x,j,fun l => if l < j then feature x l else false⟩
-  have hpad : Padded k := by
+  have hpad : Padded m k := by
     intro l hl
     change (if l < j then feature x l else false) = false
     rw [if_neg (not_lt_of_ge hl)]
