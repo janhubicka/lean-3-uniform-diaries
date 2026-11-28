@@ -38,11 +38,15 @@ theorem term_eval {H K : Ordered3Graph Nat} {h : Nat} {f : Nat → Nat}
       c (hb c (by simp [SupportTerm.leaves]))
       d (hb d (by simp [SupportTerm.leaves])) ht.1 ht.2).symm
 
-theorem relation_iff {H K : Ordered3Graph Nat} {h : Nat} {f : Nat → Nat}
-    (F : FiniteTR H K h 3 f) (hh : 3 ≤ h)
+theorem relation_iff_of_terms {H K : Ordered3Graph Nat} {h : Nat} {f : Nat → Nat}
+    (hm : StrictMono f) (hh : 3 ≤ h)
     (ho : ∀ x y z, H.edge x y z → x < y ∧ y < z)
     (hk : ∀ x y z, K.edge x y z → x < y ∧ y < z)
-    (n : Nat) (r : Rel n) (a : Fin n → Nat) (ha : ∀ i, a i < h) :
+    (hedge : ∀ x y z, x < y → y < z → z < h →
+      (H.edge x y z ↔ K.edge (f x) (f y) (f z)))
+    (n : Nat) (r : Rel n) (a : Fin n → Nat) (ha : ∀ i, a i < h)
+    (hterm : ∀ p : Pattern n, (realize a p).Valid →
+      f ((realize a p).eval H) = ((realize a p).map f).eval K) :
     relation H r a ↔ relation K r (f ∘ a) := by
   classical
   have hb (p : Pattern n) : ∀ x ∈ (realize a p).leaves, x < h := by
@@ -55,19 +59,19 @@ theorem relation_iff {H K : Ordered3Graph Nat} {h : Nat} {f : Nat → Nat}
     | leaf x => rfl
     | one x y => rfl
     | two x y z w =>
-      exact and_congr F.1.lt_iff_lt.symm F.1.lt_iff_lt.symm
+      exact and_congr hm.lt_iff_lt.symm hm.lt_iff_lt.symm
   have he (p : Pattern n) (hp : (realize a p).Valid) :
       f ((realize a p).eval H) = ((realize a p).map f).eval K :=
-    term_eval F _ hp (hb p)
+    hterm p hp
   have hall (x y z : Nat) (hz : z<h) :
       H.edge x y z ↔ K.edge (f x) (f y) (f z) := by
     constructor
     · intro e
       have ht := ho x y z e
-      exact (F.2.2.1 x y z ht.1 ht.2 hz).mp e
+      exact (hedge x y z ht.1 ht.2 hz).mp e
     · intro e
       have ht := hk _ _ _ e
-      exact (F.2.2.1 x y z (F.1.lt_iff_lt.mp ht.1) (F.1.lt_iff_lt.mp ht.2) hz).mpr e
+      exact (hedge x y z (hm.lt_iff_lt.mp ht.1) (hm.lt_iff_lt.mp ht.2) hz).mpr e
   rcases r with ⟨⟨p,q⟩,hn⟩ | (⟨⟨p,q,r⟩,hn⟩ | r)
   · change ((realize a p).Valid ∧ (realize a q).Valid ∧
       (realize a p).eval H < (realize a q).eval H) ↔
@@ -76,11 +80,11 @@ theorem relation_iff {H K : Ordered3Graph Nat} {h : Nat} {f : Nat → Nat}
     rw [realize_map,realize_map,← hv p,← hv q]
     constructor
     · rintro ⟨hp,hq,hr⟩
-      exact ⟨hp,hq,by rw [← he p hp,← he q hq]; exact F.1 hr⟩
+      exact ⟨hp,hq,by rw [← he p hp,← he q hq]; exact hm hr⟩
     · rintro ⟨hp,hq,hr⟩
       refine ⟨hp,hq,?_⟩
       rw [← he p hp,← he q hq] at hr
-      exact F.1.lt_iff_lt.mp hr
+      exact hm.lt_iff_lt.mp hr
   · change ((realize a p).Valid ∧ (realize a q).Valid ∧ (realize a r).Valid ∧
       H.edge ((realize a p).eval H) ((realize a q).eval H) ((realize a r).eval H)) ↔
       ((realize (f ∘ a) p).Valid ∧ (realize (f ∘ a) q).Valid ∧ (realize (f ∘ a) r).Valid ∧
@@ -99,7 +103,7 @@ theorem relation_iff {H K : Ordered3Graph Nat} {h : Nat} {f : Nat → Nat}
     subst n
     apply symmetricEdge_of_ordered_tests f
     · intro x y _ _
-      exact F.1.lt_iff_lt
+      exact hm.lt_iff_lt
     · intro x y z hx hy hz hxy hyz
       have hz' : z < h := by
         simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hz
@@ -107,7 +111,20 @@ theorem relation_iff {H K : Ordered3Graph Nat} {h : Nat} {f : Nat → Nat}
         · exact ha 0
         · exact ha 1
         · exact ha 2
-      exact F.2.2.1 x y z hxy hyz hz'
+      exact hedge x y z hxy hyz hz'
+
+theorem relation_iff {H K : Ordered3Graph Nat} {h : Nat} {f : Nat → Nat}
+    (F : FiniteTR H K h 3 f) (hh : 3 ≤ h)
+    (ho : ∀ x y z, H.edge x y z → x < y ∧ y < z)
+    (hk : ∀ x y z, K.edge x y z → x < y ∧ y < z)
+    (n : Nat) (r : Rel n) (a : Fin n → Nat) (ha : ∀ i, a i < h) :
+    relation H r a ↔ relation K r (f ∘ a) := by
+  apply relation_iff_of_terms F.1 hh ho hk F.2.2.1 n r a ha
+  intro p hp
+  apply term_eval F _ hp
+  intro x hx
+  obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp (realize_leaves a p hx)
+  exact ha i
 
 end FiniteTR
 end ThreeUniformDiaries.DenseMatrix

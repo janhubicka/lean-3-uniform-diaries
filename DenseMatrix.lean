@@ -104,3 +104,4 @@ import DenseMatrix.OptimalArityFiniteBlock
 import DenseMatrix.OptimalAritySupportSwap
 import DenseMatrix.OptimalArityPalette
 import DenseMatrix.OptimalArityProperTypes
+import DenseMatrix.OptimalArityRealization

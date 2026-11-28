@@ -1417,3 +1417,14 @@ is realization and transfer to an arbitrary candidate BRS.
 Manuscript commits 8d48408 and dbcaf47 specify the independent pair
 split schedule, proper-support isomorphism, precise leaf-meet scope,
 and finite number of relation symbols.
+
+### Staged finite witness realization
+
+Factor FiniteTR.relation_iff through a general bounded term-transport
+lemma. The full-TR wrapper is unchanged in strength. The new
+OptimalArityRealization applies the same transport to genuine bounded
+FiniteMeetEmbedding maps on leaf tuples. It identifies both actual
+edgeless eight-leaf copy types in any universal range, with distinct
+full marked diagrams and equal diagrams on all proper subtuples.
+Pending CI, staged off the active branch. No completed optimal-arity
+claim yet.
