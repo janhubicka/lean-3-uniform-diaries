@@ -32,7 +32,7 @@ adds further work without changing that green baseline.
 | lem:leafdata | diary_embedding_of_leaf_meets, diary_embedding_unique, finite_embedding_iff_fullTR | Compiled |
 | lem:flips | FlipPartitions.sameOne, sameTwo, common_sign; FlipPartitions.exists_orientations; PartitionSchedule.roleDiary | Forward characterization verified; converse FlipConstruction.flip compiled in supplement CI 46186318577 (integrated audit pending) |
 | lem:support | finite_support_fullTR, CountableSupport.countable_support, support_image_eq, finite_diary_support_identity | Compiled |
-| cor:count | finite_diary_size_bound, support_size_bound, genuineDiaryTypes | Finiteness and a coarse polynomial carrier bound compiled; sharper split-count estimates remain an English counting argument |
+| cor:count | finite_diary_size_bound, support_size_bound, genuineDiaryTypes | Finiteness, exact singleton split count and stronger pair bound compiled in CI 46186624175; integrated supplement audit pending |
 | lem:block | BlockLabels.blockDiary, ScheduleSignatures.schedule | Compiled |
 | lem:available | BlockLabels.designated_pair_available, designated_present | Compiled |
 | thm:absorption | countable_flip_absorption, finite_flip_absorption | Both finite and countable endpoints verified |
@@ -52,12 +52,13 @@ elementary; the lower endpoint itself is stated on the leaf subtype.
 The displayed three-leaf counts 94 and 564 are checked both by
 `scripts/check_three_leaf_counts.py` and the independent direct V/E/S
 exhaustion `scripts/check_three_leaf_diaries.py` (6124 candidates for
-each edge bit, 94 accepted). The executable Lean recursion's count lemmas also compiled in
-CI 46186318577; neither numerical approach yet gives a kernel
-enumeration of genuineDiaryTypes. The exact general degree formula does not use
-those example counts. The sharp split-count bound, the converse flip
-construction, and the independent numerical count certificate should
-not be marked as separately kernel-verified on the basis of this map.
+each edge bit, 94 accepted). The complete executable Lean recursion compiled in CI 46186624175,
+including kernel computations of all six counts and 94, 564. The
+identification of that computation with genuineDiaryTypes is still
+not a kernel-certified cardinal theorem. The exact general degree formula does not use
+those example counts. The sharp split-count bound and converse flip construction have
+compiled in the supplements. The numerical cardinal identification
+and fresh integrated supplement axiom/dependency audit remain open.
 
 All three strict integrated checks passed at the exact baseline above.
 They must be rerun for additions on the supplement branch.

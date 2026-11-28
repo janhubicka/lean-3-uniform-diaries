@@ -1815,3 +1815,21 @@ candidates by length (6124 total). Filtered-mask enumeration has a
 generic completeness lemma and accepted_sound uses the exact checker.
 Full finite-frame reconstruction and accepted cardinal evaluation
 remain separate, pending compilation. No main baseline change.
+
+
+## Supplement batch 51: sharp counts and numerical recursion compiled
+
+CI 46186624175 compiled SharpSplitCounts and SharpFiniteFrameCounts,
+including the exact m-1 singleton count, stronger pair bound
+binomial(m,2)-1 (truncated at zero), and actual finite-frame size
+bound. ThreeLeafRecursion compiled completely, including all six
+counts and numerical totals 94 and 564 by kernel reduction.
+FlipConstruction remained compiled. The 381-file integrity audit
+and four computational regressions passed. The sole reported
+failure was the large nested Decidable instance in FiniteDiaryCheck.
+Replace the automatic whole-predicate search with explicit decidable
+conjunction, implication, and bounded universal/existential combinators.
+Integrate staged CompactDiaryCodes, FiniteEnumerationConditions,
+and ThreeLeafCandidates. Their precise cardinal correspondence and
+actual generator coverage/computation still need compiler checks.
+The verified principal theorem baseline is unchanged.

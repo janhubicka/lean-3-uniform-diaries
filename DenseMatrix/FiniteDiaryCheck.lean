@@ -193,11 +193,43 @@ def Valid {n : Nat} (t : Table n) : Prop :=
     twoMeet t a.val b.val c.val d.val = min a.val c.val ∨
     twoMeet t a.val b.val c.val d.val = 1 ∨ Two t (twoMeet t a.val b.val c.val d.val))
 
-set_option maxRecDepth 4000 in
+-- Use the explicit finite quantifiers rather than asking the instance
+-- search procedure to elaborate the whole nested V/E/S predicate.
+private def decAnd (P Q : Prop) (p : Decidable P) (q : Decidable Q) :
+    Decidable (P ∧ Q) := by
+  letI : Decidable P := p
+  letI : Decidable Q := q
+  infer_instance
+
+private def decImp (P Q : Prop) (p : Decidable P) (q : Decidable Q) :
+    Decidable (P → Q) := by
+  letI : Decidable P := p
+  letI : Decidable Q := q
+  infer_instance
+
+private def decAll {n : Nat} (p : Fin n → Prop)
+    (d : ∀ i, Decidable (p i)) : Decidable (∀ i, p i) := by
+  letI : DecidablePred p := d
+  exact Fintype.decidableForallFintype
+
+private def decEx {n : Nat} (p : Fin n → Prop)
+    (d : ∀ i, Decidable (p i)) : Decidable (∃ i, p i) := by
+  letI : DecidablePred p := d
+  exact Fintype.decidableExistsFintype
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 set_option synthInstance.maxHeartbeats 0 in
 instance {n : Nat} (t : Table n) : Decidable (Valid t) := by
   unfold Valid
-  infer_instance
+  repeat' first
+    | refine decAnd _ _ ?_ ?_
+    | refine decAll _ ?_
+      intro i
+    | refine decEx _ ?_
+      intro i
+    | refine decImp _ _ ?_ ?_
+    | infer_instance
 
 def check {n : Nat} (t : Table n) : Bool := decide (Valid t)
 
