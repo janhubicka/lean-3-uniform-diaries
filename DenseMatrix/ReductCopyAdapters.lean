@@ -16,18 +16,18 @@ noncomputable def copyAdapter (K : Ordered3Graph Nat) (m : Nat) (A : Presentatio
   classical
   refine {
     toFun := fun a => ⟨fun i => ⟨a.val i,a.property.2.1 i⟩,
-      fun i j h => a.property.1 (congrArg Subtype.val h),?_⟩
+      fun i j h => a.property.1 (congrArg Subtype.val h),by
+        intro i j k
+        have he := (FlipPartitions.bool_eq_iff _ _).mp (a.property.2.2 i j k)
+        simpa only [decide_eq_true_eq] using he⟩
     invFun := fun a => ⟨fun i => (a.val i).val,
-      fun i j h => a.property.1 (Subtype.ext h),fun i => (a.val i).property,?_⟩
+      fun i j h => a.property.1 (Subtype.ext h),fun i => (a.val i).property,by
+        intro i j k
+        apply (FlipPartitions.bool_eq_iff _ _).mpr
+        simpa only [decide_eq_true_eq] using a.property.2 i j k⟩
     left_inv := fun a => Subtype.ext rfl
     right_inv := fun a => Subtype.ext (funext (fun i => Subtype.ext rfl))
   }
-  · intro a i j k
-    have he := (FlipPartitions.bool_eq_iff _ _).mp (a.property.2.2 i j k)
-    simpa only [decide_eq_true_eq] using he
-  · intro a i j k
-    apply (FlipPartitions.bool_eq_iff _ _).mpr
-    simpa only [decide_eq_true_eq] using a.property.2 i j k
 
 theorem copyAdapter_vertices {K : Ordered3Graph Nat} {m : Nat} {A : Presentation m}
     (a : LabelledCopies K m A) :

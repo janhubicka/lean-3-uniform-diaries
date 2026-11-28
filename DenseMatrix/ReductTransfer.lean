@@ -158,10 +158,12 @@ theorem labelled_bound_invariant {α β : Type*} {R : Relation3 α} {S : Relatio
       ExactTypeDegrees.IsBound (good S (vertices (A := A))) d := by
   classical
   apply bound_equiv (e.copyEquiv m A) _ _ _ d
-  apply good_conjugate e
-  intro x
-  ext z
-  simp [vertices,RelIso.copyEquiv,RelIso.mapCopy,Function.comp_def]
+  have hV (x : Copies R m A) :
+      vertices (e.copyEquiv m A x) = (vertices x).map e.equiv.toEmbedding := by
+    change Finset.univ.image (e.equiv ∘ x.val) = (Finset.univ.image x.val).map e.equiv.toEmbedding
+    rw [Finset.map_eq_image,Finset.image_image]
+    rfl
+  exact good_conjugate e (e.copyEquiv m A) vertices vertices hV
 
 theorem unlabelled_bound_invariant {α β : Type*} {R : Relation3 α} {S : Relation3 β}
     (e : RelIso R S) (m : Nat) (A : Presentation m) (d : Nat) :
@@ -169,11 +171,12 @@ theorem unlabelled_bound_invariant {α β : Type*} {R : Relation3 α} {S : Relat
       ExactTypeDegrees.IsBound (good S (fun L : ImageCopies S m A => L.val)) d := by
   classical
   apply bound_equiv (e.imageEquiv m A) _ _ _ d
-  apply good_conjugate e
-  intro L
-  change L.val.image e.equiv = L.val.map e.equiv.toEmbedding
-  ext z
-  simp
+  have hV (L : ImageCopies R m A) :
+      (e.imageEquiv m A L).val = L.val.map e.equiv.toEmbedding := by
+    change L.val.image e.equiv = L.val.map e.equiv.toEmbedding
+    rw [Finset.map_eq_image]
+    rfl
+  exact good_conjugate e (e.imageEquiv m A) (fun L => L.val) (fun L => L.val) hV
 
 abbrev leafRel (K : Ordered3Graph Nat) : Relation3 (Leaves K) :=
   fun x y z => symmetricEdge K x.val y.val z.val

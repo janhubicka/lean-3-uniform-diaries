@@ -1569,3 +1569,7 @@ formulas. The endpoint universal_hypergraph_degrees concerns ordinary
 induced embeddings and image copies of arbitrary universal unordered
 countable hypergraphs. This stage is not yet compiled. The already
 compiled leaf-reduct degree endpoints are unchanged.
+
+The staged reduct adapters have also been reviewed for dependent
+binder scope and exact Finset.map/image identities against pinned
+Mathlib. These are pre-compilation repairs, not verified endpoints.
