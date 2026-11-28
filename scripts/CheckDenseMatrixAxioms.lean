@@ -946,3 +946,17 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.OptimalArity.pair_meet
 #print axioms ThreeUniformDiaries.DenseMatrix.OptimalArity.pair_self
 #print axioms ThreeUniformDiaries.DenseMatrix.OptimalArity.pair_of_leaves
+
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.diagram_eq_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.marked_fibres
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.image_preimage_equiv
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.transfer_canonical
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.transfer_unavoidable
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.atomic_canonical
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.atomic_unavoidable
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.atomic_self_unavoidable
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.bigRamsey
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.expansion_count_exact
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.postcompose_type
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.postcompose_in_range
+#print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.expanded_ramsey

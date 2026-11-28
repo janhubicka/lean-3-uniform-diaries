@@ -1339,3 +1339,18 @@ Both modules await CI. The finite V/E/S assembly, equality of
 proper supports, distinct full supports and the general BRS
 arity lower-bound transfer are still to be completed. The
 Python regression remains a separate check, not a kernel proof.
+
+### Staged finite-language BRS endpoint
+BigRamseyStructure.lean encodes the actual atomic expansion
+pulled back to Fin m by a finite Boolean table, including
+repeated positions and nullary symbols. It uses the marked
+atomic classification to transfer the canonical and unavoidable
+partitions to actual labelled embeddings. bigRamsey and
+expansion_count_exact state equality of the realized expansion
+count with the usual labelled degree and unavoidability under
+all unordered self-embeddings. expanded_ramsey derives the
+Ramsey theorem for a fixed realized atomic expansion using a
+full TR self-map, whose restriction is a relational embedding.
+These endpoints await CI; in particular the earlier actual
+labelled degree and marked atomic classification dependencies
+must pass. This is not a claim of a completed axiom audit.
