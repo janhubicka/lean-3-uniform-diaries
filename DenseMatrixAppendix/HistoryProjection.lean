@@ -87,7 +87,7 @@ theorem word_new (k j : Nat) (hj : j < k) (p : PairHistory (c+k)) :
     · have hj' : j < k := by omega
       change wordAppend (n+k) (word B k p.1) p.2.2.2 _ = _
       rw [wordAppend_old (n+k) _ _ (⟨n+j,by omega⟩ : Fin (n+k)),ih hj' p.1]
-      simp [pairBit,show c+j ≠ c+k by omega]
+      simp [pairBit,he]
 
 theorem word_prefix {i j : Nat} (h : i ≤ j) (p : PairHistory (c+j)) (a : Fin (n+i)) :
     word B i (restrictPair (c+i) (c+j) (by omega) p) a =
@@ -105,7 +105,9 @@ theorem word_prefix {i j : Nat} (h : i ≤ j) (p : PairHistory (c+j)) (a : Fin (
       change word B i (restrictPair (c+i) (c+j+1) _ p) a =
         wordAppend (n+j) (word B j p.1) p.2.2.2 _
       rw [restrictPair_step (show c+i ≤ c+j by omega)]
-      rw [ih hj p.1,wordAppend_old]
+      change word B i (restrictPair (c+i) (c+j) _ p.1) a =
+        wordAppend (n+j) (word B j p.1) p.2.2.2 _
+      exact (ih hj p.1).trans (wordAppend_old (n+j) _ _ ⟨a.val,by have h' := a.isLt; omega⟩).symm
 
 theorem table_prefix {i j : Nat} (h : i ≤ j) (p : OneHistory (c+j)) :
     restrictTable (n+i) (n+j) (by omega) (table B j p) =
@@ -143,7 +145,7 @@ theorem table_new_column (k j : Nat) (hj : j < k) (p : OneHistory (c+k))
     · have hj' : j < k := by omega
       change columnBit (n+k+1) (append (n+k) (table B k p.1) (word B k p.2)) _ _ = _
       rw [columnBit_append_old _ _ _ _ _ (by omega),ih hj' p.1]
-      simp [oneEntry,show c+j ≠ c+k by omega]
+      simp [oneEntry,he]
 
 /-- Convenient absolute-index wrapper for the paper's pi_1, pi_2. -/
 def translate {c n : Nat} (i : Nat) : Nat := n + (i-c)

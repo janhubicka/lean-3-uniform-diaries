@@ -158,3 +158,14 @@ and commute with restriction. The first singleton-split column reads
 the unchanged source marker bit. These are the prerequisites for
 sign preservation, old state reflection and the designated-split
 extension. Pending Lean; no new integrated success claimed.
+
+### Batch 6: remaining projection elaboration repairs
+
+CI 46195689241 again passed all 24 core axiom reports. The only
+reported errors were three in HistoryProjection, all local: two
+simp calls need the simplified index disequality j != k, and
+one dependent rewrite needs an explicit change and equality
+composition. Integrate the selected-history readout and repair
+these errors. The checked IntrinsicLocal and BlockBoundary proofs
+are unchanged. The next outstanding mathematical step is the
+anchored leaf-to-diary lift.

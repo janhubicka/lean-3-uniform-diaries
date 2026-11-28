@@ -192,7 +192,12 @@ theorem selectedWord_zero (hs : S.Extends) (hf : S.level 0 = 0)
       edgeBit H 0 x y := by
   have h0 : 0 < i := by have h := B.c_ge; omega
   unfold selectedWord
-  rw [wordAt_zero B,← hf,S.mapPair_selectedBit hs h0,pairBit_pairHistory H i 0 x y h0]
+  rw [wordAt_zero B]
+  calc
+    pairBit (S.level i) (S.mapPair i (pairHistory H i x y)) 0 =
+        pairBit (S.level i) (S.mapPair i (pairHistory H i x y)) (S.level 0) := by rw [hf]
+    _ = pairBit i (pairHistory H i x y) 0 := S.mapPair_selectedBit hs h0 _
+    _ = edgeBit H 0 x y := pairBit_pairHistory H i 0 x y h0
 
 theorem selectedWord_bit (hs : S.Extends) (i j x y : Nat) (hj : c ≤ j) (hji : j < i) :
     selectedWord B S H i x y (hj.trans hji.le)
