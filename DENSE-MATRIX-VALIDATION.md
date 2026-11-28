@@ -638,3 +638,19 @@ The actual block-by-block concatenation and terminal class
 compatibility are still open, as is the full absorption induction.
 All new endpoints pending kernel checking. No manuscript edits
 in this batch.
+
+### Independent finite regression for block construction
+
+scripts/check_block_schedule.py was executed in local Python.
+The finite label truncations H=3,4,5 (1,9,137 leaves, up to
+9316 pairs) pass every checked transition, including end-class
+coordinate compatibility, positive-side lex orientation,
+terminal isolation, incident pair class constancy, surviving
+edge bit constancy, and exact next block state. At H=5 the
+event counts (pair splits, singleton splits, coding) are
+(134,8,1), (9052,128,8), (0,0,128). Explicit designated-split
+availability is checked for all admissible states and both
+bits at n=3,4,5: respectively 4,288,132096 cases, totaling
+132388. The script is staged as an additional regression;
+these tests do not establish the infinite block construction
+or its Lean proof. No active CI restart.
