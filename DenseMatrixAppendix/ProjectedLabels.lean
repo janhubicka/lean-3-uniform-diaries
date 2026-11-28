@@ -186,6 +186,7 @@ theorem label_word_at_code (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
     have hm := M x y hx hxy hl hl' ⟨j.val,hjn⟩ hj
     rw [selectedWord_initial B S H hs hf x x y hx j.val hjn]
     change pairWordBit (label B H S x hx) (label B H S y (hx.trans hxy.le)) j.val = _
+    change B.word (pairHistory H c x y) ⟨j.val,hjn⟩ = _ at hm
     rw [hm]
     have hsign := label_sign B H S hs hf D C x y hx hxy hl hl'
     have hcases : j.val = 0 ∨ j.val = 1 ∨ j.val = 2 := by omega
@@ -194,7 +195,8 @@ theorem label_word_at_code (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
     have hlen : (label B H S x hx).length < (label B H S y (hx.trans hxy.le)).length :=
       mu_strict S hx hxy
     simp only [pairWordBit,show j.val ≠ 0 by omega,show j.val ≠ 1 by omega,
-      show j.val ≠ 2 by omega,if_false,if_pos hlen,label_length]
+      show j.val ≠ 2 by omega,if_false,label_length,
+      if_pos (mu_strict (n := n) S hx hxy)]
     exact label_column B H S hs x y hx hxy j.val j.isLt
 
 theorem label_word_at_cut (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
@@ -217,9 +219,9 @@ theorem label_continuation (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
     continuationBit (mu (c := c) (n := n) S i)
       (label B H S x (hi.trans hix.le)) (label B H S y (hi.trans (hix.le.trans hxy.le))) =
         edgeBit H i x y := by
-  have hlt := mu_strict S hi hix
+  have hlt := mu_strict (n := n) S hi hix
   unfold continuationBit
-  rw [if_neg (ne_of_gt hlt)]
+  rw [if_neg (show (label B H S x (hi.trans hix.le)).length ≠ mu (c := c) (n := n) S i from ne_of_gt hlt)]
   have hh := congrFun (label_word_at_code B H S hs hf D C M x y (hi.trans hix.le) hxy hl hl')
     ⟨mu (c := c) (n := n) S i,hlt⟩
   exact hh.trans (selectedWord_bit B S H hs x i x y hi hix)
@@ -230,9 +232,11 @@ theorem label_normalEdge (hs : S.Extends) (i x y : Nat)
     (hi : c ≤ i) (hix : i < x) (hxy : x < y) :
     normalEdge (label B H S i hi) (label B H S x (hi.trans hix.le))
       (label B H S y (hi.trans (hix.le.trans hxy.le))) = edgeBit H i x y := by
-  have h1 := mu_strict S hi hix
-  have h2 := mu_strict S (hi.trans hix.le) hxy
+  have h1 := mu_strict (n := n) S hi hix
+  have h2 := mu_strict (n := n) S (hi.trans hix.le) hxy
   unfold normalEdge
+  change (if mu (c := c) (n := n) S i < mu (c := c) (n := n) S x ∧
+      mu (c := c) (n := n) S x < mu (c := c) (n := n) S y then _ else false) = _
   rw [if_pos ⟨h1,h2⟩]
   exact (label_column B H S hs x y (hi.trans hix.le) hxy
     (mu (c := c) (n := n) S i) h1).trans

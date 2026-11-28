@@ -247,3 +247,14 @@ staged ProjectedSplits module; the sign, state and split proofs still
 need their first complete compiler check. The manuscript now explains
 mixed pairs with a first endpoint below c and simplifies the capped
 meet proof using equality of the actual columns (commit 0b9b914).
+
+## Batch 10 (staging): readout and active-state faithfulness compiled
+
+CI 46197178174 compiled ProjectionReadout and ProjectionFaithfulness.
+The separate 24-endpoint core audit passed. ProjectedLabels reported
+four local errors in the word/continuation/ordinary-edge proofs;
+label_lex and the marker bases reported no errors. Fix these, and
+add PhysicalEvent, a generic interface at arbitrary block lengths
+for actual first-difference singleton and pair meets and the common
+terminal capped meet. Reuse the existing block-state invariants.
+The next batch will include the anchored prefix and final lift.

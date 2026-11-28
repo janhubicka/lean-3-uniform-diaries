@@ -117,3 +117,13 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.select_one
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.select_pair
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.capped_end_state
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.atLength_grade
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.atLength_add
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.one_role_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.pair_role_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.one_edge_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.pair_edge_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.one_meet_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.pair_meet_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.capped_meet

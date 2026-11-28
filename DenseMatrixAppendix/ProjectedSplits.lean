@@ -71,8 +71,8 @@ theorem active_pair_iff (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
 theorem active_end_zero (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
     (i x : Nat) (hi : c ≤ i) (hix : i < x) :
     endBits (mu (c := c) (n := n) S i)
-      (activeLabel B H S i x hi hix.le).val ⟨0,by omega⟩ = edgeBit H 0 i x := by
-  have hlt := mu_strict S hi hix
+      (activeLabel B H S i x hi hix.le).val ⟨0,by have h := B.n_ge; unfold mu translate; omega⟩ = edgeBit H 0 i x := by
+  have hlt := mu_strict (n := n) S hi hix
   have h0 : 0 < mu (c := c) (n := n) S i := by
     have hn := B.n_ge
     unfold mu translate

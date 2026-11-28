@@ -11,3 +11,4 @@ import DenseMatrixAppendix.ProjectionReadout
 import DenseMatrixAppendix.ProjectionFaithfulness
 import DenseMatrixAppendix.ProjectedLabels
 import DenseMatrixAppendix.ProjectedSplits
+import DenseMatrixAppendix.PhysicalEvent
