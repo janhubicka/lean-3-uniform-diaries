@@ -48,6 +48,9 @@ jobs:
       - name: Three-leaf partition count regression
         run: python3 scripts/check_three_leaf_counts.py
 
+      - name: Optimal arity finite witness regression
+        run: python3 scripts/check_optimal_arity.py
+
       - name: Build only dense-matrix
         id: dense-build
         run: lake build DenseMatrix

@@ -302,3 +302,29 @@ factorization and the genuine scalar/vector strong subtree transport.
 
 No new manuscript edits in this batch: the previous predecessor-gap
 repair is retained, with no mathematical weakening.
+
+### Additional batch 7 work: avoid a second generic recursion
+
+FiniteTailAvoidance.lean isolates a simpler route to the avoidance
+bound in cor:tr-universal, AFTER thm:tr-ramsey has been proved.
+Take the finite collection of one-point extension types of the
+fixed prefix; their realization sets are unbounded by genericity,
+and invariant under embeddings fixing the prefix. For each class
+homogenize the threshold colour x ≤ B. Monotonicity and unboundedness
+exclude the bounded colour. Compose the finitely many refinements.
+This supplies a TR self-map fixing the prefix and avoiding B on the
+tail, and composing with the already constructed universal branch
+embedding gives the avoidance conclusion. The abstract finite
+family lemma is implemented; the connection to the finite TR
+theorem and one-point types remains open. No circularity: the
+unbounded-avoidance corollary is not needed to prove thm:tr-ramsey.
+
+Independent finite regression check_optimal_arity.py was actually
+executed in the local Python environment: both 45-vertex eight-leaf
+diaries satisfy V/E/S, all 255 proper marked leaf supports coincide,
+and the full supports differ. This is evidence for the finite
+witness of thm:optimal-arity, not a kernel proof or a validation
+of the general no-arity-seven theorem. Added to the focused CI.
+
+No new TeX edits, no new main Lean changes. Keep the current
+CI running; stage both parts of this batch as its descendant.

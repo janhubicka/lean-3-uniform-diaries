@@ -195,3 +195,8 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.RawPrefixCone.universalBranch_exact
 #print axioms ThreeUniformDiaries.DenseMatrix.RawPrefixCone.firstPrefix_unique
 #print axioms ThreeUniformDiaries.DenseMatrix.RawPrefixCone.universalBranch_zero
+
+#print axioms ThreeUniformDiaries.DenseMatrix.strictMono_nat_ge
+#print axioms ThreeUniformDiaries.DenseMatrix.homogeneous_threshold_avoids
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_family_tail_avoidance
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_cover_tail_avoidance

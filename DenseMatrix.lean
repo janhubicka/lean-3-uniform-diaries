@@ -18,3 +18,4 @@ import DenseMatrix.RawBranchGraph
 import DenseMatrix.UniversalGap
 import DenseMatrix.RawPrefixCone
 import DenseMatrix.UniversalPrefix
+import DenseMatrix.FiniteTailAvoidance
