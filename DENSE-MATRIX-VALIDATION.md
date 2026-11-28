@@ -1428,3 +1428,18 @@ edgeless eight-leaf copy types in any universal range, with distinct
 full marked diagrams and equal diagrams on all proper subtuples.
 Pending CI, staged off the active branch. No completed optimal-arity
 claim yet.
+
+### Staged optimal-arity theorem assembly
+
+OptimalArityCanonical canonizes arbitrary finite realized candidate
+palettes simultaneously on one exact diary self-map, identifies its
+actual labelled copy range with the unordered reduct self-embedding
+range, and combines both unavoidability assertions, the equal sharp
+palette cardinalities and the actual two witness types. The final
+OptimalArityTheorem uses an arbitrary Mathlib relational structure,
+without assuming a finite language: only its realized finite types
+are finite. Every tuple of arity <=7 factors through its distinct
+positions; the argument includes repeated positions and arity zero.
+The final no_arity_seven_bigRamsey endpoint is implemented, pending
+compilation. It has the actual exact labelled degree as its cardinal
+hypothesis, and does not assume an injective diary-type colouring.
