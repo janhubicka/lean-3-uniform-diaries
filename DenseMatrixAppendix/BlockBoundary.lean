@@ -168,7 +168,7 @@ theorem wordBase_realized (n : Nat) (a : ActivePair (n+3)) :
   by_cases hj : j.val = 0
   · rw [if_pos hj,pairBit_pairHistory blockGraph _ _ _ _ (by have h := start_ge_three n; omega)]
     have hxy : leafVertex a.left.val < leafVertex a.right.val :=
-      (leafVertex_lt_iff _ _).mpr a.earlier
+      (leafVertex_lt_iff _ _).mpr a.ordered
     have hn : ¬ blockGraph.edge 0 (leafVertex a.left.val) (leafVertex a.right.val) := by
       intro he
       rcases blockDiary.permitted_edge _ _ _ he with h | h | h | h | h

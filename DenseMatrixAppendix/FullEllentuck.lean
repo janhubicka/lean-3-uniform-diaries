@@ -114,7 +114,8 @@ theorem basic_compl (R : AbstractRamseySpace S)
     {X : Set S.Point} (h : IsRamseyOnBasicNeighborhoods X) :
     IsRamseyOnBasicNeighborhoods Xᶜ := by
   have hr : IsRamsey R X := (isRamsey_iff_onBasicNeighborhoods R X).mpr h
-  exact (isRamsey_iff_onBasicNeighborhoods R Xᶜ).mp (IsRamsey.compl hr)
+  intro n a A hne
+  exact (isRamsey_iff_onBasicNeighborhoods R Xᶜ).mp (IsRamsey.compl R hr) a A hne
 
 theorem basic_iUnion (R : AbstractRamseySpace S)
     (hc : S.IsMetricallyClosed) (A : Nat → Set S.Point)
@@ -144,8 +145,9 @@ theorem prefixOpen_ramsey (R : AbstractRamseySpace S)
     (hc : S.IsMetricallyClosed) {X : Set S.Point}
     (h : PrefixOpen (S := S) X) : IsRamseyOnBasicNeighborhoods X := by
   letI : TopologicalSpace S.Point := S.ellentuckTopology
+  intro n a A hne
   exact (full_baire_iff R hc X).mp
-    (((S.isOpen_ellentuck_iff X).mpr (prefixOpen_ellentuck h)).baireMeasurableSet)
+    (((S.isOpen_ellentuck_iff X).mpr (prefixOpen_ellentuck h)).baireMeasurableSet) a A hne
 
 /-- Simultaneously decide a finite family in a *nonempty* literal
 basic neighbourhood, retaining the same approximation. -/

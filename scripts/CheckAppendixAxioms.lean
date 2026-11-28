@@ -36,3 +36,14 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.tableBase_permitted
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.wordBase_realized
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.BlockBoundary.wordBase_zero
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.blockBase
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.markerBase
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.permitted_table
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.word_zero
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.word_new
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.word_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.table_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.table_new_column
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.translate_strict
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.tableAt_permitted

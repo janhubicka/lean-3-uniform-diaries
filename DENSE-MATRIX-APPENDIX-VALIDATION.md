@@ -80,3 +80,15 @@ and identifies the active labels and full leaf/pair type classes
 at each boundary. Extend the realized initial table and pair word
 assignments to raw histories, retaining bit zero even on unrealized
 pair histories. Pending compiler checks.
+
+### Batch 3: projected histories and repair second CI
+
+CI 46193796301 reported only two remaining local wrapper issues in
+FullEllentuck, both involving elaboration of implicit quantifiers in
+Ramsey predicates. Supply explicit R to IsRamsey.compl and eta-expand
+the basic-neighborhood proof. Downstream modules not yet checked.
+Add BlockBoundary and HistoryProjection: the latter implements pi_1
+and pi_2 with the exact physical-to-block length translation, prefix
+commutation, bit zero retention, and the projected column equation.
+The anchored and marker initial bases are separate, and all projected
+tables remain permitted. These are source proofs pending compilation.
