@@ -47,9 +47,8 @@ theorem terminalAsLabel_inj : Function.Injective terminalAsLabel := by
 
 theorem terminalAsLabel_surj : Function.Surjective terminalAsLabel := by
   rintro ⟨n,t,hn,ht⟩
-  obtain ⟨i,hi⟩ := Nat.exists_eq_add_of_le hn
-  have he : n = i+3 := by omega
-  subst n
+  have hex : ∃ i : Nat, n = i+3 := ⟨n-3,by omega⟩
+  obtain ⟨i,rfl⟩ := hex
   exact ⟨⟨i,⟨t,ht⟩⟩,rfl⟩
 
 noncomputable def labelEquiv : TerminalEvents ≃ Label :=
@@ -77,7 +76,7 @@ theorem terminalAsEvent_inj : Function.Injective terminalAsEvent := by
   rcases y with ⟨j,y⟩
   have he : i = j := congrArg Sigma.fst h
   subst j
-  have hh : Event.leaf x = Event.leaf y := sigma_snd_eq h
+  have hh : Event.leaf x = Event.leaf y := sigma_snd_eq (β := fun n => Event (n+3)) (n := i) h
   injection hh with he
   subst y
   rfl
@@ -91,7 +90,7 @@ theorem terminal_vertex_lt_iff (x y : TerminalEvents) :
   rcases x with ⟨i,x⟩
   rcases y with ⟨j,y⟩
   rcases lt_trichotomy i j with h | h | h
-  · exact iff_of_true (vertex_grade_lt h) (Or.inl (by omega))
+  · exact iff_of_true (vertex_grade_lt h) (Or.inl (show i+3 < j+3 by omega))
   · subst j
     rw [show terminalAsEvent ⟨i,x⟩ = ⟨i,.leaf x⟩ from rfl,
       show terminalAsEvent ⟨i,y⟩ = ⟨i,.leaf y⟩ from rfl,vertex_same_block]
@@ -254,7 +253,7 @@ theorem oneIncidence_iff (n : Nat) (k : OneEvent (n+3)) (a : Active (n+3)) :
     have he := vertex_inj hm
     have hn : n = m := congrArg Sigma.fst he
     subst m
-    have hk : Event.one k = Event.one l := sigma_snd_eq he
+    have hk : Event.one k = Event.one l := sigma_snd_eq (β := fun n => Event (n+3)) (n := n) he
     injection hk with hkl
     subst l
     have ha : a = b := Subtype.ext (leafVertex_inj hb)
@@ -271,7 +270,7 @@ theorem pairIncidence_iff (n : Nat) (k : PairEvent (n+3)) (a : ActivePair (n+3))
     have he := vertex_inj hm
     have hn : n = m := congrArg Sigma.fst he
     subst m
-    have hk : Event.pair k = Event.pair l := sigma_snd_eq he
+    have hk : Event.pair k = Event.pair l := sigma_snd_eq (β := fun n => Event (n+3)) (n := n) he
     injection hk with hkl
     subst l
     have ha : a.left = b.left := Subtype.ext (leafVertex_inj hb)

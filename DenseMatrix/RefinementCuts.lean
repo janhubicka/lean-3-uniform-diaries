@@ -128,7 +128,8 @@ include hcode in
 theorem witness_before (k : Key C m) (hk : Present old m feature k) :
     ∃ x y, Before old m feature code (code k) x y ∧
       ¬ Positive old m feature k x ∧ Positive old m feature k y := by
-  obtain ⟨_,⟨x,hx,hb⟩,⟨y,hy,hb'⟩⟩ := hk
+  have hk' := hk
+  obtain ⟨_,⟨x,hx,hb⟩,⟨y,hy,hb'⟩⟩ := hk'
   exact ⟨x,y,same_class_before old m feature code hcode k hk x y hx hy,
     fun he => Bool.false_ne_true (hb.symm.trans he.2),⟨hy,hb'⟩⟩
 

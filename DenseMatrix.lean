@@ -61,3 +61,5 @@ import DenseMatrix.BlockFrontiers
 import DenseMatrix.AbsorptionRealization
 import DenseMatrix.ScheduleSignatures
 import DenseMatrix.BlockPhysicalCuts
+import DenseMatrix.BlockScheduleLocal
+import DenseMatrix.BlockScheduleOrientation

@@ -833,3 +833,25 @@ This module is staged pending CI 46156766733; no active restart.
 The remaining fields use the verified end-class identities,
 the new partial refinement witnesses, and lexicographic
 orientation of the end columns. All staged proofs await CI.
+
+## Batch 23: actual universal block diary endpoint
+
+CI 46156766733 (505f848) compiled BlockEventData, including
+the complete countable vertex enumeration and designated
+pair event. The integrity scan of 124 active files and all
+three regressions passed. Reported failures were one consumed
+witness in RefinementCuts, two local simplifications in
+AbsorptionRealization, and five dependent cast/length issues
+in BlockGraph. Repair those, integrate the staged physical-cut
+interface, and add BlockScheduleLocal and BlockScheduleOrientation.
+
+These modules implement all remaining ScheduleSignatures.Conditions
+for the actual countable block graph, using the end-class and
+partial-refinement lemmas. The lex orientation is proved for
+the terminal and continuing cases separately, independent of
+within-length enumeration. The endpoint blockDiary states the
+actual RoleDiary blockGraph without assumed schedule fields;
+block_one_types and block_pair_types expose its exact physical
+cut classifications. These new endpoints await CI, not claimed
+kernel checked. The final absorption embedding and pullback
+remain. No manuscript edit.

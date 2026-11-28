@@ -613,3 +613,22 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.endClass_partialOne
 #print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.partial_coordinates
 #print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_coordinates
+
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.every_leaf_event
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.codingVertex
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_leaf_isolated
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_leaf_columns
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_leaf_bits
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.partialOne_at_split
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.partialPair_at_split
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_one_positive
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_pair_positive
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_one_witness
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_pair_witness
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.columnLex_at_first
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.endBits_lex
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_orientation
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_conditions
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.blockDiary
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_one_types
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_pair_types

@@ -207,7 +207,8 @@ theorem completed_word_at_code (D : RoleDiary H) (k y : Nat)
     have hc := completed_column H epsilon delta k y hxy j
     change columnBit b.length b.data (k+3) j.val = _ at hc
     rw [hc]
-    simp [column,hn,hx]
+    have hh : k+3 < b.length := by rw [hlb]; exact hxy
+    simp [column,hn,hx,hh]
 
 /-- All earlier active pair words are the corresponding
 restrictions of the actual completed pair word. -/
@@ -242,7 +243,8 @@ theorem completed_normalEdge (D : RoleDiary H) (k l z : Nat)
   have hbc : b.length < c.length := by rw [hb,hc]; omega
   let j : Fin (l+3) := ⟨k+3,by omega⟩
   change normalEdge a b c = _
-  simp only [normalEdge,if_pos (And.intro hab hbc),ha,hb]
+  unfold normalEdge
+  rw [if_pos (And.intro hab hbc),ha,hb]
   have hcol := completed_column H epsilon delta l z hlz j
   change columnBit c.length c.data (l+3) (k+3) = _ at hcol
   rw [hcol]
