@@ -1573,3 +1573,15 @@ compiled leaf-reduct degree endpoints are unchanged.
 The staged reduct adapters have also been reviewed for dependent
 binder scope and exact Finset.map/image identities against pinned
 Mathlib. These are pre-compilation repairs, not verified endpoints.
+
+### Staged finite full-TR equivalence
+
+FiniteFullTREquivalence makes explicit the finite-source version of
+lem:leafdata. The exact finite support recovers the source graph, and
+its checked canonical full-TR inclusion agrees with the original map
+on every bounded source vertex. Consequently bounded leaf-meet maps
+preserve all mixed numerical meets. The converse follows immediately
+from marker-fixed inducedness and full meet preservation. Add literal
+full-TR finite unavoidability and the equivalence of the precise
+finite map domains coloured in diaries_ramsey. These small adapters
+are staged, pending CI, and avoid redoing the mixed-meet case analysis.
