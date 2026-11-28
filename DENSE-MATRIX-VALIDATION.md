@@ -1068,3 +1068,20 @@ Its output is a genuine exact TR self-map of the diary.
 These are complete intended proof implementations, not
 kernel-checked results. The exact degree count, marking fibres,
 BRS and optimal arity assembly remain.
+
+### Staged exact type-degree transfer
+
+ExactTypeDegrees.lean derives the sharp finite palette bound
+from a canonical partition and unavoidability, including the
+empty copy domain and counting only realized types. The lower
+bound uses the literal finite realized-type colour and proves
+every colour must occur in the universal range.
+UnmarkedDegrees.lean instantiates it for any union of the
+actual finite support types (a stronger interface than a
+fixed leaf reduct). The universal-range formulation is used,
+as in the manuscript's lower-bound proof. Still need the
+explicit identification of the fixed-A copy domain with the
+corresponding type union, equivalence with the usual
+self-embedding definition, ordered presentation count and
+marked/automorphism factor, and BRS/optimal arity assembly.
+All staged endpoints await CI; not a verified numerical result.

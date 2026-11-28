@@ -771,3 +771,11 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.CanonicalPartition.tupleLeaves_actual
 #print axioms ThreeUniformDiaries.DenseMatrix.CanonicalPartition.refined_homogeneous
 #print axioms ThreeUniformDiaries.DenseMatrix.CanonicalPartition.canonical
+
+#print axioms ThreeUniformDiaries.DenseMatrix.ExactTypeDegrees.mem_realized
+#print axioms ThreeUniformDiaries.DenseMatrix.ExactTypeDegrees.upper
+#print axioms ThreeUniformDiaries.DenseMatrix.ExactTypeDegrees.lower
+#print axioms ThreeUniformDiaries.DenseMatrix.ExactTypeDegrees.exact_degree_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.UnmarkedDegrees.unavoidable
+#print axioms ThreeUniformDiaries.DenseMatrix.UnmarkedDegrees.canonical
+#print axioms ThreeUniformDiaries.DenseMatrix.UnmarkedDegrees.exact_degree

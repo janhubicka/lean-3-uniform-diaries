@@ -17,7 +17,7 @@ noncomputable def leafShape (H : Ordered3Graph Nat) (m : Nat) (L : LeafSets H m)
     rw [← L.property.1]
     exact support_size_bound H L.val)
 
-def LeafSets.map {H K : Ordered3Graph Nat} {m : Nat} (f : Nat → Nat)
+noncomputable def LeafSets.map {H K : Ordered3Graph Nat} {m : Nat} (f : Nat → Nat)
     (hf : Function.Injective f) (hl : ∀ x, IsLeaf H x → IsLeaf K (f x))
     (L : LeafSets H m) : LeafSets K m := by
   classical
