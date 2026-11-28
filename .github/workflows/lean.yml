@@ -1,12 +1,13 @@
-name: Lean
+name: Lean dense-matrix
 
 on:
   push:
-  pull_request:
+    branches:
+      - validation/dense-matrix
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  group: ${{ github.workflow }}-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -14,9 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-
-      - name: Audit ATR's Milliken dependency surface
-        run: python3 scripts/audit_milliken_imports.py
 
       - name: Cache Lean toolchain
         uses: actions/cache@v5
@@ -28,63 +26,40 @@ jobs:
         uses: actions/cache@v5
         with:
           path: .lake
-          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ github.sha }}
+          key: dense-matrix-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
-            lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+            dense-matrix-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
 
       - name: Install elan
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Resolve dependencies
+      - name: Resolve pinned dependencies
         run: lake update
 
       - name: Download Mathlib cache
         run: lake exe cache get
 
-      - name: Build
-        run: lake build
+      - name: Audit precisely the active local dependency closure
+        run: python3 scripts/audit_dense_matrix.py
 
-      - name: Audit all local Lean sources for admissions and axioms
-        run: python3 scripts/audit_source_integrity.py
+      - name: Build only dense-matrix
+        run: lake build DenseMatrix
 
-      - name: Report non-umbrella proof dependency hygiene (informational)
-        run: python3 scripts/report_proof_dependency_hygiene.py
-
-      - name: Audit complete exported theorem axiom reports
+      - name: Check every new exported endpoint
         run: |
           mkdir -p proof-audit
-          lake env lean scripts/CheckAxioms.lean > proof-audit/axioms.log 2>&1 || {
-            echo "::error::Lean theorem axiom report failed (last 120 lines follow)"
-            tail -n 120 proof-audit/axioms.log
+          lake env lean scripts/CheckDenseMatrixAxioms.lean > proof-audit/dense-matrix-axioms.log 2>&1 || {
+            tail -n 120 proof-audit/dense-matrix-axioms.log
             exit 1
           }
-          python3 scripts/check_axiom_log.py proof-audit/axioms.log scripts/CheckAxioms.lean || {
-            echo "::error::Axiom report audit failed (last 120 lines follow)"
-            tail -n 120 proof-audit/axioms.log
-            exit 1
-          }
+          python3 scripts/check_axiom_log.py proof-audit/dense-matrix-axioms.log scripts/CheckDenseMatrixAxioms.lean
 
-      - name: Audit focused non-appendix circulation theorem endpoints
-        run: |
-          mkdir -p proof-audit
-          lake env lean scripts/CheckCirculationAxioms.lean > proof-audit/circulation-axioms.log 2>&1 || {
-            echo "::error::Narrow circulation theorem audit failed (last 120 lines follow)"
-            tail -n 120 proof-audit/circulation-axioms.log
-            exit 1
-          }
-          python3 scripts/check_axiom_log.py proof-audit/circulation-axioms.log scripts/CheckCirculationAxioms.lean || {
-            echo "::error::Circulation transitive axiom audit failed (last 120 lines follow)"
-            tail -n 120 proof-audit/circulation-axioms.log
-            exit 1
-          }
-
-      - name: Exhaustive finite auxiliary encoding regression
-        run: python3 scripts/check_finite_aux_encoding.py
-
-      - name: Exhaustive finite exact-meet interface regression
-        run: python3 scripts/check_finite_exact_meets.py
-
-      - name: Adversarial finite pre-diary seed V3 regression
-        run: python3 scripts/check_prediary_seed_v3.py
+      - name: Upload axiom report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dense-matrix-axioms
+          path: proof-audit/
+          if-no-files-found: ignore

@@ -1,0 +1,116 @@
+# Dense-matrix validation: scope and reuse audit
+
+Manuscript: janhubicka/3-uniform-diaries, main-dense-matrix.tex
+blob 1b3565241452fe1982c839ed01d4b41a40276248 (read 2026-11-28).
+Legacy base: f71e3a5ddbd9c52004627dc0ce3d51b9e51455f6 (main). This branch does not modify main or the manuscript.
+
+## CI and integrity
+
+The old umbrella had 1,105 distinct import lines. It is retained for
+historical reproducibility, but no longer a default target. Build with
+`lake build DenseMatrix`. The new CI scans the actual recursive local
+import closure (including reused old modules), rejects a legacy umbrella
+import, checks every new file is reachable, builds the new target and
+checks named transitive axioms using the existing strict allowlist.
+Legacy regressions, huge axiom manifest and exploratory modules are not
+run on this branch. No PR is opened at initial setup; one branch push
+per substantial batch. Pins are unchanged for reproducibility.
+The old successor-tree dependency is still declared for optional
+legacy builds; it is not imported by the new history core.
+
+## Reuse decisions (source audit, not new kernel verification)
+
+* Direct reuse now: AuxTypes.lean supplies Ordered3Graph, its
+  increasing induced embeddings and full SameTwoTypeBelow. Do not
+  substitute the old stronger auxiliary-only equivalence for full TR.
+  TwoTypeMeetLevel.lean, ExactTypeMeetLevels.lean and TypeCutTransfer.lean
+  supply literal capped meet definitions and first-disagreement transfer.
+  New MeetBridge connects forward agreement and inducedness to the exact
+  manuscript numerical meet, not merely equality at selected cuts.
+* Reuse generic extension/coding and size-first enumeration interfaces
+  from GenericEnumerated3Graph, SizeFirstEnumeration and
+  SizeFirstFixedPrefix after auditing branch-node assumptions.
+  Old UniversalAuxBranchEmbedding works with an old constrained
+  aux tree, not arbitrary raw full histories: reprove raw K_I geometry
+  and reuse only extension/enumeration utilities.
+* TypeTrees, TypeRepresentation and CanonicalMap use old aux-node
+  successors. Do not import their coding, scalar ATR decoder,
+  inherited-gap recurrence, or successor-tree-specific machinery as
+  the new proof of full TR. Reuse geometric ideas (finite strong
+  completion, exact meets, composition) only if abstracted from the
+  old coordinate types.
+* Upstream pinned lean-milliken:
+  Milliken.GeneralTree.FixedStemUnconditional exports
+  millikenFixedStemFiniteColouring_general and
+  millikenFixedStemMonochromatic_general. Its input is a single
+  AmbientTree with selected-level approximations. Use a three-cone
+  wedge and verify the one-level/stem offset and vector correspondence;
+  do not treat a scalar nodewise product as a strong vector subtree.
+  HeterogeneousUniversalMilliken and UnconditionalHLAPI supply the
+  unbounded-branching HL/Milliken kernel. No additional Ramsey axiom.
+* DiaryFullRoleDefinition.RoleDiary, finite block interfaces, leaf
+  meet/support modules, exact leaf reduct and counting are candidates
+  for direct reuse. Compare S2 capped case (old min a c vs new
+  common first leaf) and marker-two complement with new LexEarlier;
+  prove equivalences, do not silently identify them.
+  DiaryFiniteLeafMeetCompleteReduct proves finite support extraction;
+  extend to arbitrary countable support. Existing finite and countable
+  exact ordered leaf reduct endpoints remain useful independent checks,
+  but do not validate the new universal-block construction.
+* DiaryFiniteCanonicalStrongAbsorption and
+  DiaryFiniteGenericLeafUnavoidability are old *finite-source*
+  endpoints; not proofs of the new every-flip countable U theorem.
+  The new partition schedule, block availability, countable flip
+  absorption and preembedding are on the critical path. Do not bring
+  in the old many competing relative-stage/old-support attempts.
+* The exact labelled and actual-copy unlabelled degree formula already
+  has legacy endpoints:
+  DiaryExactLabelledBigRamseyDegreeNoGeneric.lean and
+  DiaryExactUnlabelledCopySubtypeDegree.lean. Reuse definitions,
+  counting and generic numerical transfer after separating old
+  ATR-dependent proof imports. They are independent cross-checks,
+  not validation of the new derivation or of countable diary Ramsey.
+* Mathlib at the exact existing pin has ModelTheory.Basic
+  (Language.Structure/Embedding/Equiv), Substructures (induced
+  restrictions in relational languages), PartialEquiv, FinitelyGenerated,
+  and Fraisse (age, ultrahomogeneity and uniqueness; existence still TODO
+  in this file). Use these for the standard relational structures and
+  finite arity <=8 expansion. CompleteType/typeOf in ModelTheory.Types
+  is a complete first-order type over a theory, not the manuscript's
+  finite quantifier-free induced type. Keep the explicit history
+  recurrence, with a small standard-language adapter; do not impose
+  quantifier elimination or a saturation assumption.
+
+## New proof obligations (manuscript labels)
+
+- [ ] tr:exact: full history equality and prefix/bit decoding.
+  First Lean batch implements the equality lemmas, literal finite
+  levels and prefix maps. Exact capped meet comparison is separate.
+  Pending exact-head compilation, no verified marker yet.
+- [ ] obs:completion / thm:HL / lem:milliken: vector-tree API and
+  fixed initial-level theorem via checked upstream theorem.
+- [ ] tr:maps / tr:branch: actual canonical successor choices,
+  injectivity, exact meets, hat decoding and skipped-coordinate tests.
+- [ ] tr:universal / cor:tr-universal: raw K_I graph, arbitrary branch,
+  zero outside comparable prefixes, fixed initial segment and avoidance.
+- [ ] tr:converse / tr:composition / thm:tr-ramsey: finite converse,
+  completion inside U, finite colouring and genuine full TR.
+- [ ] defn:diary / lem:transitions / lem:schedule / lem:leafdata /
+  lem:flips / lem:support / cor:count: match definitions and
+  verify partition transition equivalence and countable supports.
+- [ ] lem:block / lem:available / thm:exist: concrete universal diary,
+  finite blocks, availability, exact leaf realization.
+- [ ] thm:absorption: countable every-target-flip property of one
+  fixed U, class assignments and actual pair-word realization.
+- [ ] lem:envelopes / lem:stabilisation / thm:preembedding /
+  lem:pullback / thm:unavoid: three-tail full-type TR, fusion,
+  marker-sign injection, capped meets and countable support pullback.
+- [ ] cor:canonical / thm:degree / thm:allramsey / cor:expansion:
+  genuine canonical colours, unavoidability, finite-language BRS
+  (arity at most 8, not just a degree formula).
+
+The first batch does not import any old upper/lower diary proof.
+It establishes a small dependency surface from which to rebuild.
+The environment used for authoring lacks local Lean/Lake and direct
+GitHub network access; exact-head GitHub Actions is the first kernel
+check. No source-level proof is advertised as verified before that.

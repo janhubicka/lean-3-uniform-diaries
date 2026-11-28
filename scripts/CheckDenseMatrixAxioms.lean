@@ -1,0 +1,20 @@
+import DenseMatrix
+
+#print axioms ThreeUniformDiaries.DenseMatrix.pairFintype
+#print axioms ThreeUniformDiaries.DenseMatrix.oneFintype
+#print axioms ThreeUniformDiaries.DenseMatrix.enumFintype
+#print axioms ThreeUniformDiaries.DenseMatrix.edgeBit_eq_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.pairBit_pairHistory
+#print axioms ThreeUniformDiaries.DenseMatrix.pairPrefix_pairHistory
+#print axioms ThreeUniformDiaries.DenseMatrix.onePrefix_oneHistory
+#print axioms ThreeUniformDiaries.DenseMatrix.enumPrefix_enumHistory
+#print axioms ThreeUniformDiaries.DenseMatrix.sameOne_succ_iff_fixedPair
+#print axioms ThreeUniformDiaries.DenseMatrix.sameTwo_succ_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.pairHistory_eq_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.oneHistory_eq_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.exact_capped_meet
+#print axioms ThreeUniformDiaries.DenseMatrix.oneMeet_of_forward
+#print axioms ThreeUniformDiaries.DenseMatrix.twoMeet_of_forward
+#print axioms ThreeUniformDiaries.DenseMatrix.relationTypeRespecting_exactOneMeet
+#print axioms ThreeUniformDiaries.DenseMatrix.relationTypeRespecting_exactTwoMeet
+#print axioms ThreeUniformDiaries.DenseMatrix.toModelEmbedding

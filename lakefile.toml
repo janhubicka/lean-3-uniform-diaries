@@ -1,6 +1,6 @@
 name = "three-uniform-diaries"
 version = "0.1.0"
-defaultTargets = ["ThreeUniformDiaries"]
+defaultTargets = ["DenseMatrix"]
 
 [[require]]
 name = "mathlib"
@@ -12,6 +12,7 @@ name = "milliken"
 git = "https://github.com/janhubicka/lean-milliken"
 rev = "8694bdbacf923f73a03dd1739d35fd8232dfa3a9"
 
+# Retained for optional legacy builds, not imported by DenseMatrix.
 [[require]]
 name = "successor-tree-lean"
 git = "https://github.com/janhubicka/lean-successors"
@@ -19,3 +20,6 @@ rev = "f073735fb28c998e419128c16d28d212675f8600"
 
 [[lean_lib]]
 name = "ThreeUniformDiaries"
+
+[[lean_lib]]
+name = "DenseMatrix"
