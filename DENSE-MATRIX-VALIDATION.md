@@ -773,3 +773,21 @@ Integrate the staged AbsorptionLabels and AbsorptionInvariant
 implementation in the same build, rather than trigger separate
 CI for each file. Their kernel proofs, the actual graph's
 partition schedule, and final absorption are not yet verified.
+
+## Batch 21 (staged): block-frontier invariant
+
+RefinementCuts.lean proves the local event-order calculus for
+binary refinements: equal preceding tests determine the earlier
+feature prefix; positive sides and both actual witnesses agree
+before the event; a new disagreement is precisely a disagreement
+in the current bit. It only uses the already compiled
+BinaryRefinement machinery and a bit-banded code order.
+
+BlockFrontiers.lean identifies accumulated past split incidences
+with the actual triangular table prefix and the full pair state
+at every block boundary. The induction uses the full end classes,
+terminal deletion and next-block identities; initial pair signs
+are retained explicitly. The coordinate signature consequence
+is a direct corollary. These are actual proof implementations
+awaiting CI. Still need the physical-cut/phase assembly of
+PartitionSchedule for blockGraph and the absorption realization.

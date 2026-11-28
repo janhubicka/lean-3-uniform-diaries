@@ -568,3 +568,18 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.stages_word_step
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.stages_word_markers
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.completedLabel_length
+
+#print axioms ThreeUniformDiaries.DenseMatrix.BinaryRefinement.firstDifference_event
+#print axioms ThreeUniformDiaries.DenseMatrix.BinaryRefinement.key_eq_at_same_bit
+#print axioms ThreeUniformDiaries.DenseMatrix.BinaryRefinement.before_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.BinaryRefinement.same_class_before
+#print axioms ThreeUniformDiaries.DenseMatrix.BinaryRefinement.positive_before
+#print axioms ThreeUniformDiaries.DenseMatrix.BinaryRefinement.witness_before
+#print axioms ThreeUniformDiaries.DenseMatrix.BinaryRefinement.disagree_at_cut
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.fullOne_iff_end
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.fullPair_iff_end
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.pastOne_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.word_three_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.oldPair_three_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.pastPair_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.pastPair_coordinates

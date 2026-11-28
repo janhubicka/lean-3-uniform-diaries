@@ -56,3 +56,5 @@ import DenseMatrix.RoleEdgeTable
 import DenseMatrix.BlockGraph
 import DenseMatrix.AbsorptionLabels
 import DenseMatrix.AbsorptionInvariant
+import DenseMatrix.RefinementCuts
+import DenseMatrix.BlockFrontiers
