@@ -89,13 +89,25 @@ theorem sameFrontiers_of_stem
   refine ⟨?_,?_,?_⟩
   · intro i hi
     ext p
-    rw [ofWedge_pair_source U hu i p,ofWedge_pair_source V hv i p,hs i hi]
+    exact (ofWedge_pair_source U hu i p).trans
+      ((show WedgeNode.embed historyFactors 0 p ∈ U.sourceLevel (i+1) ↔
+        WedgeNode.embed historyFactors 0 p ∈ V.sourceLevel (i+1) from
+          Iff.of_eq (congrArg (fun X => WedgeNode.embed historyFactors 0 p ∈ X) (hs i hi))).trans
+        (ofWedge_pair_source V hv i p).symm)
   · intro i hi
     ext p
-    rw [ofWedge_one_source U hu i p,ofWedge_one_source V hv i p,hs i hi]
+    exact (ofWedge_one_source U hu i p).trans
+      ((show WedgeNode.embed historyFactors 1 p ∈ U.sourceLevel (i+1) ↔
+        WedgeNode.embed historyFactors 1 p ∈ V.sourceLevel (i+1) from
+          Iff.of_eq (congrArg (fun X => WedgeNode.embed historyFactors 1 p ∈ X) (hs i hi))).trans
+        (ofWedge_one_source V hv i p).symm)
   · intro i hi
     ext p
-    rw [ofWedge_enum_source U hu i p,ofWedge_enum_source V hv i p,hs i hi]
+    exact (ofWedge_enum_source U hu i p).trans
+      ((show WedgeNode.embed historyFactors 2 p ∈ U.sourceLevel (i+1) ↔
+        WedgeNode.embed historyFactors 2 p ∈ V.sourceLevel (i+1) from
+          Iff.of_eq (congrArg (fun X => WedgeNode.embed historyFactors 2 p ∈ X) (hs i hi))).trans
+        (ofWedge_enum_source V hv i p).symm)
 
 theorem finite_hat_independent
     (U V : StrongSubtree (wedge3 historyFactors)) (hu : U.root = ⊥) (hv : V.root = ⊥)

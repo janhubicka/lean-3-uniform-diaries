@@ -104,7 +104,17 @@ theorem zigzag_opposite (D : RoleDiary H)
   have heq : H.edge 0 m x ↔ H.edge 0 m z :=
     H.oneMeetLevel_agree x z (by have hh := hm.1; omega) h3
   have hdiff := D.oneSplit_witness_opposite_marker m x y hm hx hy hp.1 hp.2 h1
-  tauto
+  constructor
+  · intro h ht
+    have hybit := hsign1.mp h
+    have hxbit := heq.mpr (hsign2.mp ht)
+    exact hdiff (iff_of_true hxbit hybit)
+  · intro h
+    by_contra hn
+    have hybit : ¬ H.edge 0 m y := fun hh => hn (hsign1.mpr hh)
+    have hzbit : ¬ H.edge 0 m z := fun hh => h (hsign2.mpr hh)
+    have hxbit : ¬ H.edge 0 m x := fun hh => hzbit (heq.mp hh)
+    exact hdiff (iff_of_false hxbit hybit)
 
 structure LeafPair (H : Ordered3Graph Nat) where
   left : Nat
@@ -113,6 +123,10 @@ structure LeafPair (H : Ordered3Graph Nat) where
   left_leaf : IsLeaf H left
   right_leaf : IsLeaf H right
 
+/-- Two binary predicates whose equal classes map to equal classes
+and which have one opposite pair in both predicates have identical
+partitions. Prove this using their truth tables, not reduction of
+the (potentially expensive) diary meet definitions. -/
 theorem reflect_two_classes {ι : Type*} (s t : ι → Prop) (p q : ι)
     (hclass : ∀ x y, (s x ↔ s y) → (t x ↔ t y))
     (hs : s p ↔ ¬ s q) (ht : t p ↔ ¬ t q) :
@@ -121,22 +135,47 @@ theorem reflect_two_classes {ι : Type*} (s t : ι → Prop) (p q : ι)
   intro x y
   refine ⟨hclass x y,?_⟩
   intro h
-  by_cases hxp : s x ↔ s p
-  · have htxp := hclass x p hxp
-    by_cases hyp : s y ↔ s p
-    · exact hxp.trans hyp.symm
-    · have hyq : s y ↔ s q := by tauto
-      have htyq := hclass y q hyq
-      have hh := htxp.symm.trans (h.trans htyq)
-      tauto
-  · have hxq : s x ↔ s q := by tauto
-    have htxq := hclass x q hxq
-    by_cases hyq : s y ↔ s q
-    · exact hxq.trans hyq.symm
-    · have hyp : s y ↔ s p := by tauto
-      have htyp := hclass y p hyp
-      have hh := htxq.symm.trans (h.trans htyp)
-      tauto
+  by_cases hx : s x
+  · by_cases hy : s y
+    · exact iff_of_true hx hy
+    · exfalso
+      by_cases hp : s p
+      · have hq : ¬ s q := hs.mp hp
+        have hxp := hclass x p (iff_of_true hx hp)
+        have hyq := hclass y q (iff_of_false hy hq)
+        have hh := hxp.symm.trans (h.trans hyq)
+        by_cases hp' : t p
+        · exact (ht.mp hp') (hh.mp hp')
+        · exact hp' (ht.mpr (fun hq' => hp' (hh.mpr hq')))
+      · have hq : s q := by
+          by_contra hn
+          exact hp (hs.mpr hn)
+        have hxp := hclass x q (iff_of_true hx hq)
+        have hyq := hclass y p (iff_of_false hy hp)
+        have hh := hyq.symm.trans (h.symm.trans hxp)
+        by_cases hp' : t p
+        · exact (ht.mp hp') (hh.mp hp')
+        · exact hp' (ht.mpr (fun hq' => hp' (hh.mpr hq')))
+  · by_cases hy : s y
+    · exfalso
+      by_cases hp : s p
+      · have hq : ¬ s q := hs.mp hp
+        have hxp := hclass x q (iff_of_false hx hq)
+        have hyq := hclass y p (iff_of_true hy hp)
+        have hh := hyq.symm.trans (h.symm.trans hxp)
+        by_cases hp' : t p
+        · exact (ht.mp hp') (hh.mp hp')
+        · exact hp' (ht.mpr (fun hq' => hp' (hh.mpr hq')))
+      · have hq : s q := by
+          by_contra hn
+          exact hp (hs.mpr hn)
+        have hxp := hclass x p (iff_of_false hx hp)
+        have hyq := hclass y q (iff_of_true hy hq)
+        have hh := hxp.symm.trans (h.trans hyq)
+        by_cases hp' : t p
+        · exact (ht.mp hp') (hh.mp hp')
+        · exact hp' (ht.mpr (fun hq' => hp' (hh.mpr hq')))
+    · exact iff_of_false hx hy
 
 theorem sign_class (D : RoleDiary H) (E : RoleDiary K)
     (a : H.Embedding K) (L : Nat → Nat) (C : DiaryCutData H K a L)
@@ -150,7 +189,9 @@ theorem sign_class (D : RoleDiary H) (E : RoleDiary K)
   have ht := C.two 3 p.left p.right q.left q.right (le_refl 3)
     p.left_leaf.1 p.ordered q.left_leaf.1 q.ordered
     p.left_leaf p.right_leaf q.left_leaf q.right_leaf hh
-  have he := ht.2.2 (a := 1) (by have h := C.marker_bound 3 (le_refl 3); omega)
+  have haux : K.SameAuxTypeBelow (L 3) (a p.left) (a p.right) (a q.left) (a q.right) := ht.2.2
+  have he : K.edge 1 (a p.left) (a p.right) ↔ K.edge 1 (a q.left) (a q.right) :=
+    haux (a := 1) (by have h := C.marker_bound 3 (le_refl 3); omega)
   exact (E.leaf_marker_one _ _ (a.strictMono p.ordered) (hLeaf _) (hLeaf _)).symm.trans
     (he.trans (E.leaf_marker_one _ _ (a.strictMono q.ordered) (hLeaf _) (hLeaf _)))
 

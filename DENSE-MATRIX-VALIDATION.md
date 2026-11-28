@@ -611,3 +611,30 @@ endpoint PartitionSchedule.roleDiary is independent of all TR
 Ramsey/stabilization modules. It remains to construct the actual
 countable block schedule and prove that it satisfies these
 explicit hypotheses. New code is staged pending CI.
+
+## Batch 17: block labels and finite refinement events
+
+CI 46153669706 (02d446a) compiled CompositionAssembly,
+DiaryCutData, and SplitImages. This verifies the complete
+composition and the pre-embedding split-image construction
+from J1--J3, including capped pair meets. All 111 active local
+files passed the integrity audit and both numerical regressions
+passed. FiniteStemMaps failed on three dependent coordinate
+rewrites; MarkerOrientation failed on propositional tactics
+and a shadowed implicit index. These are addressed here.
+The downstream full TR endpoint has not yet been reached.
+
+Integrate the staged PartitionSchedule proof. BlockLabels.lean
+implements the literal triangular finite table recurrence,
+prefix/column calculus, initial marker bits, permitted prefixes,
+and constructive availability of designated pair splits with
+either continuation bit. The normal leaf-edge/deletion-bit
+identity is also implemented. BinaryRefinement.lean constructs
+a finite set of nonempty-side binary split events for any
+finite class and feature alphabets, including when the active
+set is infinite; its positive incidences identify the full
+refined partition. These modules are independent of TR.
+The actual block-by-block concatenation and terminal class
+compatibility are still open, as is the full absorption induction.
+All new endpoints pending kernel checking. No manuscript edits
+in this batch.

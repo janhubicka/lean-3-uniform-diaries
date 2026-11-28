@@ -47,3 +47,5 @@ import DenseMatrix.DiaryCutData
 import DenseMatrix.SplitImages
 import DenseMatrix.MarkerOrientation
 import DenseMatrix.PartitionSchedule
+import DenseMatrix.BlockLabels
+import DenseMatrix.BinaryRefinement
