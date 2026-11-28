@@ -105,3 +105,16 @@ Souslin field and does not assume intrinsic A.3(2). The theorem
 intrinsic_local_of_relative is explicitly conditional on the
 anchored RelativeSelfRamsey endpoint, which remains to be proved.
 Staged pending CI; no additional kernel validation claimed.
+
+### Staged projected-leaf factorization
+
+ProjectedLeafAction reads actual one-history nodes through a fixed
+projection base. The projected future leaves are genuine block leaves,
+strictly ordered by their translated lengths. Finite-stem dependence
+uses the existing same_one lemma. The infinite converse reservoir and
+composite picture give factorization on the candidate leaf actions;
+once these have exact diary lifts, diary_embedding_unique upgrades
+leaf equality to full equality. The remaining geometric obligation
+is extension of the projected leaf actions to genuine exact TR diary
+maps, including incidences and capped meets across the fixed prefix.
+Staged pending CI; this does not yet establish the anchored theorem.

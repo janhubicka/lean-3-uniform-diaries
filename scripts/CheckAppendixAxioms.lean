@@ -55,3 +55,10 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.factor_fixes_prefix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.comp_preimage_open
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.intrinsic_local_of_relative
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.projectNode_isLeaf
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.leafAction_fixed
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.leafAction_tail_order
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.leafAction_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.leafAction_factorization
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.lift_factorization

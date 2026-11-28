@@ -6,3 +6,4 @@ import DenseMatrixAppendix.IntrinsicFrontier
 import DenseMatrixAppendix.BlockBoundary
 import DenseMatrixAppendix.HistoryProjection
 import DenseMatrixAppendix.IntrinsicLocal
+import DenseMatrixAppendix.ProjectedLeafAction
