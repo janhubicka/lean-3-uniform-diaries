@@ -276,3 +276,29 @@ edge bits and passed [34,7,6,7,6,34] (sum 94).
 CI now saves partial Lake build caches even after elaboration
 failures, avoiding repeated upstream builds. No admissions
 or change of axiom policy. No main Lean branch changes.
+
+## Batch 7: actual length-first prefix cone
+
+The active CI 46149442322 passed the source-integrity and three-leaf
+partition regression steps, and was still building when this batch
+was prepared. No new kernel successes are claimed at this point.
+
+RawPrefixCone.lean defines the exact raw cone (prefixes of the
+fixed history and its extensions), proves its closure under shorter
+prefixes, assigns disjoint finite numeric intervals to all raw
+history levels, enumerates the infinite occupied code range in
+increasing order, and derives the fixed-prefix and predecessor
+schedule laws. This adapts the verified method of the old
+SizeFirstNumericCode/SizeFirstEnumeration to the new raw histories,
+without assuming the old canonical enumeration code.
+
+UniversalPrefix.lean uses that actual enumeration with the
+previously developed inherited-gap transport to state/prove the
+single fixed-prefix universal branch map for all compatible raw
+branches, including the empty-prefix case (unique first raw node).
+These are new implementations awaiting compilation. The arbitrary
+avoidance bound is still open in Lean, as are finite-height
+factorization and the genuine scalar/vector strong subtree transport.
+
+No new manuscript edits in this batch: the previous predecessor-gap
+repair is retained, with no mathematical weakening.

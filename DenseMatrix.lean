@@ -16,3 +16,5 @@ import DenseMatrix.DiaryEmbedding
 import DenseMatrix.TowerSelectors
 import DenseMatrix.RawBranchGraph
 import DenseMatrix.UniversalGap
+import DenseMatrix.RawPrefixCone
+import DenseMatrix.UniversalPrefix
