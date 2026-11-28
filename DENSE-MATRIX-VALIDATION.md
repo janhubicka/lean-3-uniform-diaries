@@ -1526,3 +1526,14 @@ This coverage is implemented but not yet compiled. Manuscript commit
 77ae525 clarifies infinite enumeration and capped meet retention.
 The full BRS module compiled in batch 40; the final optimal arity
 endpoint and fresh integrated axiom/dependency audit remain pending.
+
+### Staged explicit isomorphism invariance of the degree domains
+
+ReductTransfer defines the ordinary labelled induced copies and the
+unlabelled image-copy domain of a symmetric ternary relation. It
+transports arbitrary self-embeddings by conjugation, including
+reflection of exact copy-range membership, and derives the palette
+bound invariance for both domains. The new exact leaf-reduct existence
+theorem gives the required relation isomorphism. These endpoints are
+staged and not yet compiled; their remaining connection to the existing
+leaf-specific copy interfaces is a small separate adapter.

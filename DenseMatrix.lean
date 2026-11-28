@@ -110,3 +110,4 @@ import DenseMatrix.OptimalArityTheorem
 import DenseMatrix.CountableSupportCore
 import DenseMatrix.CountableSupportClosure
 import DenseMatrix.FiniteLeafReductExistence
+import DenseMatrix.ReductTransfer

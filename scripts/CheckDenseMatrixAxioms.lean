@@ -1045,3 +1045,9 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.countable_support
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_countable_diary
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_finite_diary
+
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.RelIso.conjugate_range
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.good_conjugate
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.labelled_bound_invariant
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.unlabelled_bound_invariant
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.exists_leaf_iso
