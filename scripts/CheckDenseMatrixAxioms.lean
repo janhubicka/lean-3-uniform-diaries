@@ -477,3 +477,23 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.GradedCode.index_lt_iff
 #print axioms ThreeUniformDiaries.DenseMatrix.GradedCode.index_lt_of_grade
 #print axioms ThreeUniformDiaries.DenseMatrix.GradedCode.index_same_grade
+
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.pairFeature_first
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.pairFeature_left
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.pairFeature_right
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.pairFeature_eq_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.endPair_eq_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.keyCode_lt_cap
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.keyCode_bit_lt
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.keyCode_inj
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.eventCode_below
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.eventCode_pair_before_one
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.eventCode_pair_before_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.eventCode_one_before_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.eventCode_inj
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.vertex_inj
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.eventAt_vertex
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.vertex_eventAt
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.vertex_grade_lt
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.vertex_same_block
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.designated_present

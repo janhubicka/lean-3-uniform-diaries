@@ -686,3 +686,25 @@ occupied-code order isomorphism as the verified raw prefix cone.
 These new modules are pending CI. They are the interface for
 the actual indexed block events, not yet a claim of the
 full block diary or flip-absorption theorem.
+
+### Staged actual event indexing
+
+BlockEventData.lean defines actual pair and singleton feature
+functions, present binary split keys (both sides nonempty), the
+terminal coding events and their single countable enumeration
+starting after the three markers. Pair and singleton phase
+ordering and increasing-bit ordering are built into the numeric
+event code. The designated first pair-split key is proved present
+from the explicit availability lemma. This is the actual vertex
+set and event ordering of the block diary, not an assumed
+abstract schedule. The edge table and the PartitionSchedule
+instance remain to be assembled. Staged while CI 46154614359 runs.
+
+An independent JS regression this turn verified all finite
+partition/deletion conditions through height 5 with both forward
+and reverse enumeration within each length (137 leaves, 9316
+pairs each). With reverse order, pair split counts in blocks
+3 and 4 were 142 and 9044 (forward 134 and 9052); the same
+9314 total pair splits, two initial sign classes, and all
+transition checks passed. This corroborates the harmless
+within-length ordering simplification, not the infinite theorem.

@@ -51,3 +51,4 @@ import DenseMatrix.BlockLabels
 import DenseMatrix.BinaryRefinement
 import DenseMatrix.BlockEndClasses
 import DenseMatrix.GradedEnumeration
+import DenseMatrix.BlockEventData
