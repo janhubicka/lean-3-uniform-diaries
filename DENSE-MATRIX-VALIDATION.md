@@ -1543,3 +1543,16 @@ labelled and unlabelled copy palette invariance under isomorphism
 explicit. It is not necessary for this CI repair and is not integrated
 until its leaf-interface adapters are ready. The three-leaf numerical
 example remains a computational regression, not a new kernel count.
+
+
+## Batch 44: actual witness realization and support-meet core compiled
+
+CI 46179617924 compiled OptimalArityRealization, in particular
+actual_witness_pair, and CountableSupportCore, including exact_one and
+exact_two for arbitrary infinite selected leaf sets. The 372-file
+integrity scan and all three regressions passed. The only reported
+failures were two elaboration issues in OptimalArityCanonical
+(explicit range and Fin coercion), and the local let-bound meet
+in the simp proof of CountableSupportClosure.lex_pullback. Supply
+explicit types. This is a targeted repair with no change of theorem
+statements. The final axiom and dependency audits remain pending.

@@ -22,7 +22,8 @@ theorem postcompose_range_eq {K : Ordered3Graph Nat} {g : Nat → Nat}
   ext a
   constructor
   · rintro ⟨b,rfl⟩
-    exact postcompose_in_range g hg _ (fun x hx => ⟨⟨x,hx⟩,rfl⟩) b
+    exact postcompose_in_range g hg (exactLeafSelf hg).range
+      (fun x hx => ⟨(⟨x,hx⟩ : Leaves K),rfl⟩) b
   · intro ha
     have hex (i : Fin m) : ∃ x : Leaves K, g x.val = a.val i :=
       ha (a.val i) (Finset.mem_image.mpr ⟨i,Finset.mem_univ _,rfl⟩)
@@ -61,7 +62,7 @@ theorem canonical_step {K : Ordered3Graph Nat} (D : RoleDiary K)
   have henc : Function.Injective enc := by
     intro x y he
     apply (Fintype.equivFin C).injective
-    exact Fin.ext (congrArg Fin.val he)
+    exact Fin.ext (congrArg (fun z : Fin (Fintype.card C+1) => z.val) he)
   let χ : EmptyCopies K m → Fin (Fintype.card C+1) :=
     fun a => enc (σ (postcompose g hg a))
   obtain ⟨Y,hY,hmono⟩ := atomic_canonical D m (emptyPresentation m) hu _ (by omega) χ
