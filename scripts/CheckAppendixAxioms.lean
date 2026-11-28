@@ -1,0 +1,18 @@
+import DenseMatrixAppendix
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.generalRamsey
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.full_baire_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.full_meagre_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.basic_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.basic_iUnion
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.finite_colouring
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.general_full_ellentuck
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.SouslinGenerated.preimage
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.generated_ramsey
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.metric_souslin_ramsey
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ellentuck_souslin_baire
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.generated_trace
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.historyAction_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.historyAction_preimage_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.action_factorization_infinite
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.countable_TR_souslin

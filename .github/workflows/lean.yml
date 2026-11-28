@@ -1,9 +1,9 @@
-name: Lean dense-matrix
+name: Lean dense-matrix appendix
 
 on:
   push:
     branches:
-      - validation/dense-matrix
+      - validation/dense-matrix-appendix
   workflow_dispatch:
 
 concurrency:
@@ -42,21 +42,9 @@ jobs:
       - name: Download Mathlib cache
         run: lake exe cache get
 
-      - name: Audit precisely the active local dependency closure
-        run: python3 scripts/audit_dense_matrix.py
-
-      - name: Three-leaf partition count regression
-        run: python3 scripts/check_three_leaf_counts.py
-
-      - name: Optimal arity finite witness regression
-        run: python3 scripts/check_optimal_arity.py
-
-      - name: Finite universal block schedule regression
-        run: python3 scripts/check_block_schedule.py
-
-      - name: Build only dense-matrix
+      - name: Build appendix and its dependencies only
         id: dense-build
-        run: lake build DenseMatrix
+        run: lake build DenseMatrixAppendix
 
       - name: Save dependency and partial build cache
         if: ${{ !cancelled() && steps.dense-build.outcome != 'skipped' && steps.dense-build.outcome != '' && steps.lake-cache.outputs.cache-hit != 'true' }}
@@ -68,25 +56,16 @@ jobs:
       - name: Check every new exported endpoint
         run: |
           mkdir -p proof-audit
-          lake env lean scripts/CheckDenseMatrixAxioms.lean > proof-audit/dense-matrix-axioms.log 2>&1 || {
-            tail -n 120 proof-audit/dense-matrix-axioms.log
+          lake env lean scripts/CheckAppendixAxioms.lean > proof-audit/appendix-axioms.log 2>&1 || {
+            tail -n 120 proof-audit/appendix-axioms.log
             exit 1
           }
-          python3 scripts/check_axiom_log.py proof-audit/dense-matrix-axioms.log scripts/CheckDenseMatrixAxioms.lean
-
-      - name: Audit actual proof-term dependencies
-        run: |
-          mkdir -p proof-audit
-          lake env lean scripts/CheckDenseMatrixDependencies.lean > proof-audit/dense-matrix-dependencies.log 2>&1 || {
-            tail -n 100 proof-audit/dense-matrix-dependencies.log
-            exit 1
-          }
-          cat proof-audit/dense-matrix-dependencies.log
+          python3 scripts/check_axiom_log.py proof-audit/appendix-axioms.log scripts/CheckAppendixAxioms.lean
 
       - name: Upload axiom report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dense-matrix-axioms
+          name: appendix-axioms
           path: proof-audit/
           if-no-files-found: ignore
