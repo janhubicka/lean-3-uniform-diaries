@@ -894,3 +894,19 @@ The remaining step is inducedness into the specified flip: derive
 the flip orientation interface, instantiate delta using the actual
 designated target event, undo orientations, and apply the compiled
 leaf-meet embedding lemma. No manuscript edit.
+
+### Staged actual flip orientation characterization
+
+FlipPartitions.lean derives role and full partition equivalence
+from the literal identity preembedding definition of a flip,
+then obtains the common sign orientation and equality of split
+bit partitions at the next cut. FlipOrientations.lean uses the
+actual witnesses to prove that both flipped and original
+positive incidences belong to the same split class, determines
+the orientation of every singleton split from the global sign,
+and selects an independent orientation for each pair split.
+The resulting Orientations record is derived from actual diary
+axioms and exact meets, not a stronger hypothesis on the target.
+These proofs await CI. The final oriented-map inducedness and
+pullback construction remain. Staged to avoid restarting CI
+46167310403.

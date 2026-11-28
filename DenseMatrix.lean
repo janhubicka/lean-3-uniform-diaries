@@ -68,3 +68,5 @@ import DenseMatrix.AbsorptionActiveStates
 import DenseMatrix.AbsorptionSelectedSplits
 import DenseMatrix.AbsorptionMap
 import DenseMatrix.AbsorptionMeets
+import DenseMatrix.FlipPartitions
+import DenseMatrix.FlipOrientations

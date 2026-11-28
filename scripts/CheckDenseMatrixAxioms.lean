@@ -670,3 +670,23 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_capped_meet
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_pair_meets
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_preembedding
+
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.leaf_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.one_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.two_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.sameOne
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.sameTwo
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.edgeBit_true
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.bool_eq_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.orient_at_anchor
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.orientation_exists
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.common_sign
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.one_bit_partition
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.pair_bit_partition
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.oneClass_of_meet
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.ordered_one_witness
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.one_orientation
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.pair_bits_differ
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.pairClass_of_meet
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.pair_orientation
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.exists_orientations
