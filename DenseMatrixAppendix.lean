@@ -16,3 +16,4 @@ import DenseMatrixAppendix.AnchoredPast
 import DenseMatrixAppendix.AnchoredLift
 import DenseMatrixAppendix.AnchoredRamsey
 import DenseMatrixAppendix.SpectatorObstruction
+import DenseMatrixAppendix.VectorWedge
