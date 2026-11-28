@@ -136,3 +136,11 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PastData.pair_agreement
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PastData.early_one
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PastData.early_two
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.exists_tailChoice
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.fullAction_mono
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.fullAction_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.fullAction_data
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.fullAction_one_meets
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.fullAction_two_meets
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.fullAction_exact

@@ -268,3 +268,15 @@ singleton type of the later endpoint. The marker anchor is handled
 separately for arbitrary diaries. A generic PastData interface
 preserves all early leaf meets, including caps, with no assumption
 that all compared endpoints are beyond the anchor. Pending Lean.
+
+### Staged anchored lift
+
+AnchoredLift assembles an actual full map by choosing a tail event in
+the selected block, with the verified designated-state geometry and
+exact first-difference conditions. Old vertices are fixed. Strict
+order follows from the block grades, including across the old/new
+boundary. The incidence Data theorem handles mixed cases using
+PastData, and the exact leaf meets use early/capped/split cases.
+The fullAction_exact endpoint upgrades the leaf meets to all full
+meets via the checked diary_embedding_of_leaf_meets lemma. This is
+a source implementation of the main geometric lemma, pending CI.
