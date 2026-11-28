@@ -305,9 +305,9 @@ theorem edge_iff (D : RoleDiary H) (E : RoleDiary K)
       · exact Or.inr (Or.inr ⟨targetLeaf w h.2.1,targetLeaf z h.2.2⟩)
     exact (small_edge C v w z h).mpr he
 
+include C in
 /-- An actual local test-preserving leaf correspondence gives
 equal cardinality and equal increasing induced support frames. -/
-include C in
 theorem support_graph_eq (D : RoleDiary H) (E : RoleDiary K)
     (hX : ∀ x∈X, IsLeaf H x) (hY : ∀ y∈Y, IsLeaf K y) :
     let S := finiteLeafMeetSupport H X

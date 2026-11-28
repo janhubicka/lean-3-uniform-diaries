@@ -76,14 +76,18 @@ noncomputable def actualPresentation {K : Ordered3Graph Nat} {m : Nat}
   exact fun i j k => decide (symmetricEdge K (finiteSupportIndex L.val i.val)
     (finiteSupportIndex L.val j.val) (finiteSupportIndex L.val k.val))
 
-theorem shapePresentation_actual {K : Ordered3Graph Nat} (D : RoleDiary K)
+/-- The increasing enumeration of the frame leaves followed by
+the support inclusion is exactly the original leaf enumeration. -/
+theorem support_leaf_index {K : Ordered3Graph Nat} (D : RoleDiary K)
     (m : Nat) (L : LeafSets K m) :
-    shapePresentation m (leafShape K m L) = actualPresentation L := by
+    let S := finiteLeafMeetSupport K L.val
+    let A := frameLeaves (finiteSupportGraph K S) S.card
+    ∀ i : Fin m, finiteSupportIndex A i.val < S.card ∧
+      finiteSupportIndexTotal S (finiteSupportIndex A i.val) = finiteSupportIndex L.val i.val := by
   classical
   let S := finiteLeafMeetSupport K L.val
   let G := finiteSupportGraph K S
   let A := frameLeaves G S.card
-  have hG : boundedShapeGraph (leafShape K m L) = G := shapeGraph_support K L.val _ _
   have him : A.image (finiteSupportIndexTotal S) = L.val :=
     frameLeaves_image_support D L.val L.property.2
   have hcard : A.card = m := by
@@ -94,7 +98,8 @@ theorem shapePresentation_actual {K : Ordered3Graph Nat} (D : RoleDiary K)
     (finiteSupportIndexTotal_strictMono S).comp (finiteSupportIndexTotal_strictMono A)
   have hfr : (Finset.range m).image f = L.val := by
     change (Finset.range m).image (finiteSupportIndexTotal S ∘ finiteSupportIndexTotal A) = _
-    rw [← hcard,← Finset.image_image,total_index_range,him]
+    rw [show Finset.range m = Finset.range A.card from congrArg Finset.range hcard.symm,
+      ← Finset.image_image,total_index_range,him]
   have henum := (support_enum_of_range L.val m f hf hfr).2
   have hi (i : Fin m) : finiteSupportIndex A i.val < S.card := by
     have hmem := finiteSupportIndex_mem A i.val (by rw [hcard]; exact i.isLt)
@@ -107,6 +112,22 @@ theorem shapePresentation_actual {K : Ordered3Graph Nat} (D : RoleDiary K)
       finiteSupportIndexTotal S (finiteSupportIndexTotal A i.val) at he
     rw [finiteSupportIndexTotal_inside A i.val (by rw [hcard]; exact i.isLt)] at he
     exact he.symm
+  exact fun i => ⟨hi i,hindex i⟩
+
+theorem shapePresentation_actual {K : Ordered3Graph Nat} (D : RoleDiary K)
+    (m : Nat) (L : LeafSets K m) :
+    shapePresentation m (leafShape K m L) = actualPresentation L := by
+  classical
+  let S := finiteLeafMeetSupport K L.val
+  let G := finiteSupportGraph K S
+  let A := frameLeaves G S.card
+  have hG : boundedShapeGraph (leafShape K m L) = G := shapeGraph_support K L.val _ _
+  have hi (i : Fin m) : finiteSupportIndex A i.val < S.card :=
+    (support_leaf_index D m L i).1
+  have hindex (i : Fin m) :
+      finiteSupportIndexTotal S (finiteSupportIndex A i.val) =
+        finiteSupportIndex L.val i.val :=
+    (support_leaf_index D m L i).2
   funext i j k
   unfold shapePresentation actualPresentation
   have hs : (leafShape K m L).1.val = S.card := rfl

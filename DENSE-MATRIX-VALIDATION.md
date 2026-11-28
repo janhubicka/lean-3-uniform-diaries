@@ -1305,3 +1305,19 @@ active build. This adds the finite relational language and forward
 finite atomic-type reconstruction, not yet the reverse direction
 or the integrated BRS theorem. The overall axiom audit and actual
 proof-term dependency audit still need the complete build to pass.
+
+## Batch 36: genuine degree endpoints and finite language compiled; converse marked type classification
+CI 46173372310 (3e90e30) compiled UnmarkedDegrees,
+GenuineDiaryShapes, and SupportLanguage. All three regressions
+passed, and the pruned integrity audit covered 357 files.
+The only reported failures were the misplaced include in
+FiniteLocalSupport and a dependent cardinality rewrite in
+ActualLeafPresentations. Repair both; extract the useful
+support_leaf_index identity from the leaf-presentation proof.
+FiniteTRTests transports actual language relations along
+bounded full TR maps; term evaluations never escape the
+finite bound. MarkedAtomicClassification uses the common
+finite support frame and the leaf-index identity to prove
+both directions of equality between marked codes and atomic
+diagrams of actual labelled tuples. New endpoints await CI.
+No completed BRS or optimal arity claim yet.

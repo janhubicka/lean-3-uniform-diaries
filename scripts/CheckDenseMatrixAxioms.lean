@@ -900,3 +900,14 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.sameType_local
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.sameType_support
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteAtomicTypes.sameType_order
+
+#print axioms ThreeUniformDiaries.DenseMatrix.support_leaf_index
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteTR.term_bound
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteTR.term_eval
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteTR.relation_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedAtomicClassification.decode_apply
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedAtomicClassification.leafEnum_lt
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedAtomicClassification.marking_eq_of_order
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedAtomicClassification.code_of_sameType
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedAtomicClassification.sameType_of_code
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedAtomicClassification.sameType_iff_code
