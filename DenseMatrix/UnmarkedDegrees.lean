@@ -31,7 +31,7 @@ def good (Y : Set (Copies (K := K) m P)) : Prop :=
     Y = {L | ∀ x ∈ L.val.val, x ∈ R}
 
 theorem unavoidable (D : RoleDiary K) :
-    ExactTypeDegrees.Unavoidable (typeOf m P) (good m P) := by
+    ExactTypeDegrees.Unavoidable (typeOf (K := K) m P) (good (K := K) m P) := by
   intro Y hY L
   obtain ⟨R,hR,hu,rfl⟩ := hY
   obtain ⟨M,hM,he⟩ := leafShape_unavoidable D m L.val R hR hu
@@ -39,7 +39,7 @@ theorem unavoidable (D : RoleDiary K) :
   exact ⟨⟨M,hp⟩,hM,he⟩
 
 theorem canonical (D : RoleDiary K) (hu : UniversalRange K {x | IsLeaf K x}) :
-    ExactTypeDegrees.Canonical (typeOf m P) (good m P) := by
+    ExactTypeDegrees.Canonical (typeOf (K := K) m P) (good (K := K) m P) := by
   classical
   intro colors hcolors χ
   letI : NeZero colors := ⟨ne_of_gt hcolors⟩
@@ -69,9 +69,9 @@ prescribed collection of them. The count has no upper-bound
 overcount from the padded Boolean code universe. -/
 theorem exact_degree (D : RoleDiary K) (hu : UniversalRange K {x | IsLeaf K x})
     (d : Nat) :
-    ExactTypeDegrees.IsBound (good m P) d ↔
+    ExactTypeDegrees.IsBound (good (K := K) m P) d ↔
       (ExactTypeDegrees.realized (typeOf (K := K) m P)).card ≤ d :=
-  ExactTypeDegrees.exact_degree_iff (typeOf m P) (good m P)
+  ExactTypeDegrees.exact_degree_iff (typeOf (K := K) m P) (good (K := K) m P)
     (canonical m P D hu) (unavoidable m P D) d
 
 end UnmarkedDegrees

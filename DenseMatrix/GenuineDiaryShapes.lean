@@ -183,7 +183,8 @@ theorem realized_copyTypes {K : Ordered3Graph Nat} (E : RoleDiary K)
   constructor
   · rintro ⟨L,hL⟩
     change leafShape K m L.val = c at hL
-    exact ⟨hL ▸ leafShape_genuine E m L.val,hL ▸ L.property⟩
+    rw [← hL]
+    exact ⟨leafShape_genuine E m L.val,L.property⟩
   · rintro ⟨hc,hp⟩
     obtain ⟨L,_,he⟩ := genuineShape_realized E m c hc {x | IsLeaf K x} (fun _ h => h) hu
     have hL : copyPredicate m A (leafShape K m L) := he.symm ▸ hp

@@ -1293,3 +1293,15 @@ This is the forward direction of marked expansion type
 classification. The converse via bounded full-TR support
 inclusions and the final marked-type/BRS cardinal equality
 still need assembly. New declarations await CI.
+
+## Batch 35: canonical partition and finite diary Ramsey compiled
+CI 46172897307 (2f7c6d8) rechecked the 354-file pruned closure,
+passed all three finite regressions, and compiled CanonicalPartition,
+SupportTestLift and FiniteDiaryRamsey. The only reported errors
+were missing explicit ambient graph arguments in UnmarkedDegrees
+headers. Supply K explicitly. Integrate the staged SupportLanguage,
+FiniteLocalSupport and FiniteAtomicTypes implementations into one
+active build. This adds the finite relational language and forward
+finite atomic-type reconstruction, not yet the reverse direction
+or the integrated BRS theorem. The overall axiom audit and actual
+proof-term dependency audit still need the complete build to pass.
