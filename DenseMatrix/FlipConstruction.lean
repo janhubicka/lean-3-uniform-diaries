@@ -27,8 +27,7 @@ theorem raw_one (x : Nat) : (table H e d).one x ↔ IsOneSplit H x := by
     if IsTwoSplit H x then .two else .leaf) = .one) ↔ IsOneSplit H x
   by_cases h : IsOneSplit H x
   · simp [h,h.1]
-  · simp [h]
-    split_ifs <;> simp
+  · by_cases ht : IsTwoSplit H x <;> simp [h,ht]
 
 theorem raw_two (x : Nat) : (table H e d).two x ↔ IsTwoSplit H x := by
   classical
@@ -97,8 +96,8 @@ theorem normal_edge (x y z : Nat) (hx : IsLeaf H x) (hy : IsLeaf H y)
 
 theorem orient_equal (e a b : Bool) :
     (orient e a = true ↔ orient e b = true) ↔ (a = true ↔ b = true) := by
-  rw [← FlipPartitions.bool_eq_iff,← FlipPartitions.bool_eq_iff]
-  exact (orient_injective e).eq_iff
+  exact (FlipPartitions.bool_eq_iff _ _).symm.trans
+    ((orient_injective e).eq_iff.trans (FlipPartitions.bool_eq_iff _ _))
 
 include D in
 theorem one_compare (i x y : Nat) (hi : IsOneSplit H i) (hx : IsLeaf H x)

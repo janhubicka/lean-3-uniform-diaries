@@ -1650,3 +1650,23 @@ axioms including leaf events and split witnesses. The resulting
 RoleDiary has exactly the original leaf meets and the prescribed
 orientations. This is an independent non-Ramsey proof of the converse
 of lem:flips, staged off the green build and not yet checked by Lean.
+
+
+## Batch 48: GREEN integrated baseline
+
+Exact-head GitHub Actions run 46183952950 for
+8c909d76af10f457f0c94614d34426d584e1ff60 completed successfully.
+The entire DenseMatrix library compiled, including ReductCopyAdapters,
+relative_TR_universality_avoiding and finite_flip_absorption. All
+1,016 declared axiom endpoints were checked; the only axioms were
+Classical.choice, Quot.sound and propext. All 27 proof-term roots
+passed the strict archived-module exclusion, including fullTR_Ramsey,
+countable_unavoidability, universal_hypergraph_degrees, bigRamsey and
+no_arity_seven_bigRamsey. The 375-file integrity scan and all three
+regressions passed. This is the first complete green baseline for
+all principal main-text endpoints, not merely individual modules.
+The manuscript coverage map has been updated with this exact evidence.
+Further auxiliary coverage is staged on validation/dense-matrix-supplements
+rather than overwriting the green active branch. Converse flip construction
+is implemented there, pending validation. The precise sharp split counts,
+three-leaf enumeration certificate and full TeX build remain separate.
