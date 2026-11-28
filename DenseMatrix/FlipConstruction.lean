@@ -142,9 +142,9 @@ theorem sign_compare (x y z w : Nat) (hx : IsLeaf H x) (hy : IsLeaf H y)
   rw [sign_edge D e d x y hx hy hxy,sign_edge D e d z w hz hw hzw,
     orient_equal,FlipPartitions.edgeBit_true,FlipPartitions.edgeBit_true]
 
+include D in
 /-- The original actual types supply the schedule of the
 reoriented edge table; no partitions are modified. -/
-include D in
 noncomputable def schedule : PartitionSchedule (table H e d).graph := by
   let R := table H e d
   let K := R.graph
@@ -360,14 +360,18 @@ theorem exact_two (x y z w : Nat) (hxy : x < y) (hzw : z < w)
       · exact (h0 h.1).elim
     have he1 : K.twoMeetLevel x y z w = 1 := by
       rcases hh1 with h | h | h
-      · omega
+      · exfalso
+        apply h1
+        change K.twoMeetLevel x y z w = min x z at h
+        rw [h]
+        exact hcap3
       · exact h
       · exact (h1 h.1).elim
     exact he1.trans he0.symm
 
+include D in
 /-- Every global singleton orientation and every independent pair
 orientation yields a genuine flip, with the prescribed edge table. -/
-include D in
 theorem flip : FlipPartitions.Flip H (table H e d).graph := by
   refine ⟨roleDiary D e d,⟨strictMono_id,fun _ _ => rfl,?_,?_,?_,?_,?_,?_⟩⟩
   · intro x h

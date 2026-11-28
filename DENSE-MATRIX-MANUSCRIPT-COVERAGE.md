@@ -49,8 +49,10 @@ isomorphic to an arbitrary countable ordered universal hypergraph by
 the compiled existence theorem and ReductTransfer.exists_leaf_iso.
 The transport of relational expansions along an isomorphism is
 elementary; the lower endpoint itself is stated on the leaf subtype.
-The displayed three-leaf counts 94 and 564 are checked by
-`scripts/check_three_leaf_counts.py`, not by a kernel enumeration
+The displayed three-leaf counts 94 and 564 are checked both by
+`scripts/check_three_leaf_counts.py` and the independent direct V/E/S
+exhaustion `scripts/check_three_leaf_diaries.py` (6124 candidates for
+each edge bit, 94 accepted). Neither is yet a kernel enumeration
 of genuineDiaryTypes. The exact general degree formula does not use
 those example counts. The sharp split-count bound, the converse flip
 construction, and the independent numerical count certificate should

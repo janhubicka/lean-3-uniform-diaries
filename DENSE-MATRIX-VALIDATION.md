@@ -1741,3 +1741,25 @@ certificate rather than trusting a partition-program count. Staged
 pending CI. The enumerator and cardinal equivalence are not yet
 implemented; the general degree theorem remains fully verified at
 8c909d7 independently of these additions.
+
+
+## Supplement batch 49: partition accounting compiled
+
+CI 46185002245 completed a clean rebuild (the supplement branch needed
+its own cache). PartitionCount compiled, including the exact binary
+split increment and frozen-class transition. All original regressions
+and the integrity scan passed. Only FlipConstruction failed: doc comments
+before include directives and one local let-bound arithmetic inference.
+Repair all three. Integrate the staged SharpSplitCounts,
+SharpFiniteFrameCounts, ThreeLeafRecursion and FiniteDiaryCheck modules
+in one new run. The actual finite diary checker reflects the bounded
+V/E/S axioms using computed full meets, pending Lean.
+
+The independent Python regression check_three_leaf_diaries.py was run
+locally: 6124 distinct candidate tables for each leaf edge bit, 94
+actual V/E/S diaries in each case, counts 34,7,6,7,6,34. This is an
+exhaustive direct check of bounded actual tables using the sharp split
+bounds and sign determination, not just a second implementation of the
+partition recursion. It does not itself certify the Lean cardinal
+statement. The compression/finite enumeration proof remains separate.
+The main branch remains at fully green 8c909d7; no manuscript changes.
