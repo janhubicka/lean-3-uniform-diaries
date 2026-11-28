@@ -47,3 +47,11 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.table_new_column
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.translate_strict
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.tableAt_permitted
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.exactTR_of_prefix_realizable
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.finite_one_witnesses
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.finite_two_witnesses
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.finite_frontier_dependence
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.factor_fixes_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.comp_preimage_open
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.intrinsic_local_of_relative

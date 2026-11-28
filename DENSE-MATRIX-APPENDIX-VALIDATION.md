@@ -92,3 +92,16 @@ and pi_2 with the exact physical-to-block length translation, prefix
 commutation, bit zero retention, and the projected column equation.
 The anchored and marker initial bases are separate, and all projected
 tables remain permitted. These are source proofs pending compilation.
+
+### Staged intrinsic topology and local reduction
+
+IntrinsicLocal proves finite-prefix closedness of actual exact TR
+maps, finite witnesses for the realized 1-/2-types at each source
+cut, and a uniform finite-prefix bound that determines both actual
+ambient frontiers. The local theorem is reduced to the anchored
+self-embedding Souslin theorem via range factorization and
+prefix-fixing composition. The reduction handles the full relative
+Souslin field and does not assume intrinsic A.3(2). The theorem
+intrinsic_local_of_relative is explicitly conditional on the
+anchored RelativeSelfRamsey endpoint, which remains to be proved.
+Staged pending CI; no additional kernel validation claimed.
