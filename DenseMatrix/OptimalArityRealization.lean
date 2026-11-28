@@ -118,7 +118,8 @@ theorem witness_embedding_type {K : Ordered3Graph Nat} (D : RoleDiary K)
   finiteMeet_sameType E (by decide) (fun a b c e =>
     let h := ordered reverse a b c e
     ⟨h.1,h.2.1⟩) D.edge_ordered _ (fun i =>
-    ⟨by have h := (eightLeaves_bound (u i)).1; omega,(eightLeaves_bound (u i)).2⟩)
+    ⟨(by change 3 ≤ eightLeaves (u i); exact (by decide : 3 ≤ 37).trans (eightLeaves_bound (u i)).1),
+      (eightLeaves_bound (u i)).2⟩)
 
 noncomputable def witnessCopy {K : Ordered3Graph Nat} (D : RoleDiary K)
     (reverse : Bool) {f : Nat → Nat} (E : FiniteMeetEmbedding (graph reverse) K 45 f) :
@@ -135,8 +136,9 @@ noncomputable def witnessCopy {K : Ordered3Graph Nat} (D : RoleDiary K)
       symmetricEdge K (f (eightLeaves i)) (f (eightLeaves j)) (f (eightLeaves k)) at he
     have hn := no_symmetric_leaf_edge reverse _ _ _ (eightLeaves_bound i).1
       (eightLeaves_bound j).1 (eightLeaves_bound k).1
-    have hn' := fun h => hn (he.mpr h)
-    simp [emptyPresentation,Function.comp_def,hn']
+    have hn' : ¬ symmetricEdge K (f (eightLeaves i)) (f (eightLeaves j)) (f (eightLeaves k)) :=
+      fun h => hn (he.mpr h)
+    simp [emptyPresentation,Function.comp_apply,hn']
 
 /-- Both distinct marked eight-leaf types occur in every universal
 range, and their corresponding proper labelled subtuples have the

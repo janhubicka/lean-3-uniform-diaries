@@ -1051,3 +1051,15 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.labelled_bound_invariant
 #print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.unlabelled_bound_invariant
 #print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.exists_leaf_iso
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.copyAdapter_vertices
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.forgetLabel_vertices
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.forgetLabel_surjective
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.toUnmarked_vertices
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.imageAdapter_vertices
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.range_leaf_projection
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.projected_membership
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.good_projected
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.leaf_labelled_bound
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.leaf_unlabelled_bound
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.leaf_universal_of_iso
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.universal_hypergraph_degrees

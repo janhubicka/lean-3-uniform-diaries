@@ -83,7 +83,8 @@ run_cmd do
     `ThreeUniformDiaries.DenseMatrix.OptimalArity.no_arity_seven_bigRamsey,
     `ThreeUniformDiaries.DenseMatrix.CountableSupport.countable_support,
     `ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_countable_diary,
-    `ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_finite_diary
+    `ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_finite_diary,
+    `ThreeUniformDiaries.DenseMatrix.ReductTransfer.universal_hypergraph_degrees
   ]
   for n in roots do
     unless (env.find? n).isSome do

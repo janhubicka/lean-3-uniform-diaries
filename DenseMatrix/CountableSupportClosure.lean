@@ -138,8 +138,8 @@ theorem lex_pullback (a b : Nat) (hab : a < b)
   have hsplit := D.singleton_meets (f a) (f b) ha' hb' (ne_of_lt (P.mono hab))
   rw [hm] at hsplit
   have hbefore := SplitImages.one_split_before hsplit ha' hb' hm
-  have hma := P.mono.lt_iff_lt.mp hbefore.1
-  have hmb := P.mono.lt_iff_lt.mp hbefore.2
+  have hma : m < a := P.mono.lt_iff_lt.mp hbefore.1
+  have hmb : m < b := P.mono.lt_iff_lt.mp hbefore.2
   have hdiff := D.oneSplit_witness_opposite_marker (f m) (f a) (f b) hsplit ha' hb'
     hbefore.1 hbefore.2 hm
   have hzero : G.twoMeetLevel m a m b = 0 := by
@@ -158,7 +158,7 @@ theorem lex_pullback (a b : Nat) (hab : a < b)
     unfold LexEarlier
     change ((a < b ∧ m = a) ∨ (m < min a b ∧ G.edge (G.twoMeetLevel m a m b) m b)) ↔ _
     rw [hzero]
-    simp [ne_of_lt hma,lt_min hma hmb]
+    simp only [ne_of_lt hma,lt_min hma hmb,false_and,true_and,false_or]
   have hlex' := D.lexEarlier_iff_right_split_marker (f m) (f a) (f b) hsplit ha' hb'
     (P.mono hab) hbefore.1 hm
   have hE : G.edge 0 m b ↔ K.edge 0 (f m) (f b) := by

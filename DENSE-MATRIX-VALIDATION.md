@@ -1527,13 +1527,45 @@ This coverage is implemented but not yet compiled. Manuscript commit
 The full BRS module compiled in batch 40; the final optimal arity
 endpoint and fresh integrated axiom/dependency audit remain pending.
 
-### Staged explicit isomorphism invariance of the degree domains
 
-ReductTransfer defines the ordinary labelled induced copies and the
-unlabelled image-copy domain of a symmetric ternary relation. It
-transports arbitrary self-embeddings by conjugation, including
-reflection of exact copy-range membership, and derives the palette
-bound invariance for both domains. The new exact leaf-reduct existence
-theorem gives the required relation isomorphism. These endpoints are
-staged and not yet compiled; their remaining connection to the existing
-leaf-specific copy interfaces is a small separate adapter.
+## Batch 43: proper-subtuple equivalence compiled
+
+CI 46179178307 compiled OptimalArityProperTypes, hence actual
+proper-subtuple atomic equivalence, including repeated arguments.
+All three regressions and the 372-file source integrity audit passed.
+Only four failures were reported: two elementary marker-rank arithmetic
+obligations in CountableSupportCore, and a composition/coercion and
+negation simplification in OptimalArityRealization. Repair all four.
+The countable support assembly and final optimal-arity theorem remain
+pending kernel checks; the full axiom/dependency audit is still pending.
+Separately stage ReductTransfer on the next branch, to make the ordinary
+labelled and unlabelled copy palette invariance under isomorphism
+explicit. It is not necessary for this CI repair and is not integrated
+until its leaf-interface adapters are ready. The three-leaf numerical
+example remains a computational regression, not a new kernel count.
+
+
+## Batch 44: actual witness realization and support-meet core compiled
+
+CI 46179617924 compiled OptimalArityRealization, in particular
+actual_witness_pair, and CountableSupportCore, including exact_one and
+exact_two for arbitrary infinite selected leaf sets. The 372-file
+integrity scan and all three regressions passed. The only reported
+failures were two elaboration issues in OptimalArityCanonical
+(explicit range and Fin coercion), and the local let-bound meet
+in the simp proof of CountableSupportClosure.lex_pullback. Supply
+explicit types. This is a targeted repair with no change of theorem
+statements. The final axiom and dependency audits remain pending.
+
+### Staged arbitrary universal hypergraph degree theorem
+
+ReductTransfer and ReductCopyAdapters make the final manuscript
+scope explicit. The actual finite copy domains over the leaf subtype
+are equivalent to the existing validated labelled copy and unmarked
+finite leaf-set domains. The projection to Nat gives the exact
+membership condition in a self-embedding range. Transport along the
+leaf-reduct isomorphism by conjugation, and use the exact degree
+formulas. The endpoint universal_hypergraph_degrees concerns ordinary
+induced embeddings and image copies of arbitrary universal unordered
+countable hypergraphs. This stage is not yet compiled. The already
+compiled leaf-reduct degree endpoints are unchanged.

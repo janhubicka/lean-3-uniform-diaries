@@ -91,6 +91,8 @@ theorem exists_enumeration (K : Ordered3Graph Nat) (X : Set Nat) (hX : X.Infinit
       rw [← hr] at h
       obtain ⟨k,hk⟩ := h
       have hle := hm.id_le k
+      change k ≤ f k at hle
+      rw [hk] at hle
       have he : k = 1 := by
         by_contra hn
         have hk0 : k = 0 := by omega
@@ -102,12 +104,16 @@ theorem exists_enumeration (K : Ordered3Graph Nat) (X : Set Nat) (hX : X.Infinit
       rw [← hr] at h
       obtain ⟨k,hk⟩ := h
       have hle := hm.id_le k
+      change k ≤ f k at hle
+      rw [hk] at hle
       have he : k = 2 := by
         by_contra hn
         have hk' : k = 0 ∨ k = 1 := by omega
         rcases hk' with rfl | rfl
-        · omega
-        · omega
+        · rw [h0] at hk
+          omega
+        · rw [h1] at hk
+          omega
       simpa [he] using hk
     have he : i = 0 ∨ i = 1 ∨ i = 2 := by omega
     rcases he with rfl | rfl | rfl <;> assumption
