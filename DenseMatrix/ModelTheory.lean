@@ -36,8 +36,11 @@ def toModelEmbedding {α β : Type*} [LinearOrder α] [LinearOrder β]
     @FirstOrder.Language.Embedding orderedLanguage α β (orderedModel H) (orderedModel K) := by
   letI : orderedLanguage.Structure α := orderedModel H
   letI : orderedLanguage.Structure β := orderedModel K
-  refine { toFun := f.toFun, inj' := f.strictMono.injective,
-    map_fun' := ?_, map_rel' := ?_ }
+  refine {
+    toFun := f.toFun
+    inj' := f.strictMono.injective
+    map_fun' := ?_
+    map_rel' := ?_ }
   · intro n r
     exact Empty.elim r
   · intro n r x

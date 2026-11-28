@@ -66,4 +66,20 @@ theorem sign_map_from_witness (f : Bool → Bool) (a b : Bool)
   · exact fun he => h he.symm
   · exact (h rfl).elim
 
+/-- The same-first-leaf cap in the preembedding proof follows from
+agreement of the second coordinates one cut after that leaf. -/
+theorem pair_cap_from_later_oneType (K : Ordered3Graph Nat) (a x y : Nat)
+    (hax : a < x) (hay : a < y) (h : K.SameOneTypeBelow (a+1) x y) :
+    K.twoMeetLevel a x a y = a := by
+  classical
+  have hh : K.SameTwoTypeBelow a a x a y := by
+    refine ⟨?_, ?_, ?_⟩
+    · intro u v huv hv; rfl
+    · intro u v huv hv; exact h huv (by omega)
+    · intro u hu; exact h hu (by omega)
+  have hl : a ≤ K.twoMeetLevel a x a y :=
+    Nat.le_findGreatest (by simp) hh
+  have hu := K.twoMeetLevel_le_min a x a y
+  omega
+
 end ThreeUniformDiaries.DenseMatrix

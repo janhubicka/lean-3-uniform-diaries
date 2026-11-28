@@ -6,3 +6,6 @@ import DenseMatrix.WedgeRamsey
 import DenseMatrix.DiaryTransitions
 import DenseMatrix.PreembeddingCore
 import DenseMatrix.SupportArity
+import DenseMatrix.HistoryRestriction
+import DenseMatrix.BranchAction
+import DenseMatrix.DiarySupport

@@ -104,4 +104,29 @@ theorem pair_stable_at_nonsplit {H : Ordered3Graph Nat} (D : RoleDiary H)
   · rw [he] at hh
     exact hrole hh
 
+/-- At a leaf event no other active leaf can have its type:
+the capped meet would have the role of a leaf rather than a split. -/
+theorem leaf_event_singleton {H : Ordered3Graph Nat} (D : RoleDiary H)
+    {i x : Nat} (hi : IsLeaf H i) (hx : IsLeaf H x) (hix : i < x) :
+    ¬ H.SameOneTypeBelow i i x := by
+  classical
+  intro h
+  have hl : i ≤ H.oneMeetLevel i x :=
+    Nat.le_findGreatest (by omega : i ≤ min i x) h
+  have hu := H.oneMeetLevel_le_min i x
+  have he : H.oneMeetLevel i x = i := by omega
+  have hs := D.singleton_meets i x hi hx (ne_of_lt hix)
+  rw [he] at hs
+  exact hi.2.1 hs.2.1
+
+/-- At a coding leaf, pair classes containing that leaf in the first
+coordinate cannot contain any pair with a different first coordinate. -/
+theorem leaf_event_pair_first {H : Ordered3Graph Nat} (D : RoleDiary H)
+    {i x y z : Nat} (hi : IsLeaf H i) (hy : IsLeaf H y)
+    (hix : i < x) (hiy : i ≤ y) (hyz : y < z)
+    (h : H.SameTwoTypeBelow i i x y z) : y = i := by
+  by_contra hn
+  have hlt : i < y := by omega
+  exact leaf_event_singleton D hi hy hlt h.1
+
 end ThreeUniformDiaries.DenseMatrix
