@@ -89,3 +89,5 @@ import DenseMatrix.FiniteMarkingTorsor
 import DenseMatrix.GenuineDiaryShapes
 import DenseMatrix.SupportTestLift
 import DenseMatrix.ActualLeafPresentations
+import DenseMatrix.ActualLabelledCopies
+import DenseMatrix.ActualDegreeRanges

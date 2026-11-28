@@ -832,3 +832,21 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.shapePresentation_actual
 #print axioms ThreeUniformDiaries.DenseMatrix.actual_copyPredicate
 #print axioms ThreeUniformDiaries.DenseMatrix.genuineDiaryTypes_ordered_sum
+
+#print axioms ThreeUniformDiaries.DenseMatrix.leafEnum_mem
+#print axioms ThreeUniformDiaries.DenseMatrix.leafEnum_injective
+#print axioms ThreeUniformDiaries.DenseMatrix.leafEnum_surjective_on
+#print axioms ThreeUniformDiaries.DenseMatrix.decodeMarking_range
+#print axioms ThreeUniformDiaries.DenseMatrix.decodeMarking_injective
+#print axioms ThreeUniformDiaries.DenseMatrix.decodeMarking_surjective
+#print axioms ThreeUniformDiaries.DenseMatrix.actualMarkedEquiv
+#print axioms ThreeUniformDiaries.DenseMatrix.decodeMarking_in_range
+#print axioms ThreeUniformDiaries.DenseMatrix.leaf_self_range_leaves
+#print axioms ThreeUniformDiaries.DenseMatrix.leaf_self_range_universal
+#print axioms ThreeUniformDiaries.DenseMatrix.universal_range_contains_self
+#print axioms ThreeUniformDiaries.DenseMatrix.bound_cofinal
+#print axioms ThreeUniformDiaries.DenseMatrix.universal_self_bound_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.bound_equiv
+#print axioms ThreeUniformDiaries.DenseMatrix.marked_good_equiv
+#print axioms ThreeUniformDiaries.DenseMatrix.actual_labelled_degree
+#print axioms ThreeUniformDiaries.DenseMatrix.actual_unlabelled_degree

@@ -1184,3 +1184,17 @@ The proof uses Mathlib's checked fibrewise cardinality identity.
 The module awaits CI; next identify actual labelled embeddings
 with markings over the leaf sets, and the usual self-embedding
 range formulation. Staged while the active batch builds.
+
+### Staged actual labelled/unlabelled degree endpoints
+ActualLabelledCopies.lean uses the increasing enumeration of
+the selected leaf set and an actual finite permutation to
+identify marked fibres bijectively with ordinary induced
+labelled embeddings. The equivalence preserves all image-range
+membership. ActualDegreeRanges.lean proves cofinality of
+universal leaf ranges and ordinary unordered self-embedding
+ranges using countable unavoidability; the ambient leaf reduct
+need not be homogeneous. The final endpoints state the exact
+least palette bounds for actual labelled and unlabelled copies
+on self-embedding ranges. These are pending kernel checking.
+The ordered-presentation sum is in ActualLeafPresentations.
+No numerical count or BRS theorem inferred from uncompiled code.
