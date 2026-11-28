@@ -84,3 +84,5 @@ import DenseMatrix.CanonicalLeafSets
 import DenseMatrix.CanonicalPartition
 import DenseMatrix.ExactTypeDegrees
 import DenseMatrix.UnmarkedDegrees
+import DenseMatrix.MarkedTypeTransfer
+import DenseMatrix.FiniteMarkingTorsor

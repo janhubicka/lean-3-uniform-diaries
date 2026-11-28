@@ -1085,3 +1085,16 @@ corresponding type union, equivalence with the usual
 self-embedding definition, ordered presentation count and
 marked/automorphism factor, and BRS/optimal arity assembly.
 All staged endpoints await CI; not a verified numerical result.
+
+## Batch 30 (staged): marked degree and finite automorphism torsor
+MarkedTypeTransfer.lean proves canonicality for marked copies by
+finite vector colours, unavoidability, and exact cardinal
+multiplication over realized unmarked types. FiniteMarkingTorsor
+defines the finite Boolean ternary relation, actual markings as
+isomorphism permutations, and the automorphism torsor explicitly.
+The presentation-partition statement sums distinct ordered
+presentations without double counting. No archived ATR colour
+or degree theorem is imported. The concrete link between finite
+support shape and its leaf presentation is still needed.
+Also replaced an unavailable marker-index helper with the actual
+finite support marker theorem. All new declarations await CI.

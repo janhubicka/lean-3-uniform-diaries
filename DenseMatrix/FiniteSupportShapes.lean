@@ -88,7 +88,11 @@ theorem frameLeaves_image_support {H : Ordered3Graph Nat} (D : RoleDiary H)
     obtain ⟨i,hi,he⟩ := finiteSupportIndex_surjective_on S v
       (mem_finiteLeafMeetSupport_leaf H L v hv)
     have h3 : 3 ≤ finiteSupportIndex S i := by rw [he]; exact (hL v hv).1
-    have hi3 := finiteSupportIndex_ge_three_of_image S i h0 h1 h2 hi h3
+    obtain ⟨_,hz,ho,ht⟩ := finiteSupportIndex_initial_markers S h0 h1 h2
+    have hi3 : 3 ≤ i := by
+      by_contra hn
+      have hh : i=0 ∨ i=1 ∨ i=2 := by omega
+      rcases hh with rfl | rfl | rfl <;> omega
     have hr : IsLeaf G i := (finiteSupportGraph_leaf_iff (G := H) h0 h1 h2 i hi3 hi).mpr
       (by rw [he]; exact hL v hv)
     exact Finset.mem_image.mpr ⟨i,(mem_frameLeaves G S.card i).mpr ⟨hi3,hi,hr⟩,

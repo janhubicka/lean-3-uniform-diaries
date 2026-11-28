@@ -779,3 +779,13 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.UnmarkedDegrees.unavoidable
 #print axioms ThreeUniformDiaries.DenseMatrix.UnmarkedDegrees.canonical
 #print axioms ThreeUniformDiaries.DenseMatrix.UnmarkedDegrees.exact_degree
+
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedTypeTransfer.unavoidable
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedTypeTransfer.canonical
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedTypeTransfer.realized_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedTypeTransfer.realizedEquiv
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedTypeTransfer.card_realized
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkedTypeTransfer.exact_degree
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteMarkingTorsor.torsor
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteMarkingTorsor.card_markings
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteMarkingTorsor.presentation_partition

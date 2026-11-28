@@ -88,7 +88,8 @@ theorem finite_countable_completion {H : Ordered3Graph Nat} {n : Nat}
     ∃ K : Ordered3Graph Nat, RoleDiary K ∧ ∃ f : Nat → Nat, FiniteMeetEmbedding H K n f := by
   let d : FiniteDiaryInput := ⟨H,n,D⟩
   obtain ⟨K,hK,hmaps⟩ := exists_countableDiary_for_finiteFamily [d]
-  exact ⟨K,hK,hmaps d (by simp)⟩
+  obtain ⟨f,hf⟩ := hmaps d (by simp)
+  exact ⟨K,hK,f,hf⟩
 
 /-- The finite case of the unavoidability theorem follows from
 the new countable theorem, not from the former finite absorption
