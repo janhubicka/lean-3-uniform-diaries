@@ -138,10 +138,10 @@ theorem mu_strict {i j : Nat} (hi : c ≤ i) (hij : i < j) :
     mu (c := c) (n := n) S i < mu (c := c) (n := n) S j :=
   translate_strict (hi.trans (S.level_ge_index i)) (S.increasing hij)
 
-def selectedTable (i x : Nat) (hi : c ≤ i) : Table (mu (c := c) (n := n) S i) :=
+noncomputable def selectedTable (i x : Nat) (hi : c ≤ i) : Table (mu (c := c) (n := n) S i) :=
   tableAt B (S.level i) (hi.trans (S.level_ge_index i)) (S.mapOne i (oneHistory H i x))
 
-def selectedWord (i x y : Nat) (hi : c ≤ i) : Fin (mu (c := c) (n := n) S i) → Bool :=
+noncomputable def selectedWord (i x y : Nat) (hi : c ≤ i) : Fin (mu (c := c) (n := n) S i) → Bool :=
   wordAt B (S.level i) (hi.trans (S.level_ge_index i)) (S.mapPair i (pairHistory H i x y))
 
 theorem selectedTable_restrict (hs : S.Extends) (i j x : Nat) (hi : c ≤ i) (hij : i ≤ j) :

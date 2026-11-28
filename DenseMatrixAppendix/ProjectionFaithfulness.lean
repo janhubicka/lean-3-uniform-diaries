@@ -20,8 +20,8 @@ namespace Projection
 
 variable {c n : Nat} (B : Base c n) (H : Ordered3Graph Nat)
 
-def initialTable (x : Nat) : Table n := B.table (oneHistory H c x)
-def initialWord (x y : Nat) : Fin n → Bool := B.word (pairHistory H c x y)
+noncomputable def initialTable (x : Nat) : Table n := B.table (oneHistory H c x)
+noncomputable def initialWord (x y : Nat) : Fin n → Bool := B.word (pairHistory H c x y)
 
 /-- Exact faithfulness of the initial projection on realized
 future leaf and pair types, together with the lexicographic

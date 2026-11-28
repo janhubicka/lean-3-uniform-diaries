@@ -182,3 +182,15 @@ reflection direction of the selected state invariant, complementing
 the easy forward direction in ProjectionReadout. The actual sign and
 normalized pair-word identities, split images, and capped-meet cases
 remain to be linked. Staged source, pending compiler checks.
+
+## Batch 7: projection recursion compiled
+
+CI 46196081160 compiled HistoryProjection in full, including the
+permitted table, zero and selected bits, prefix commutation and
+column identities. The 24 core axiom reports passed again. The
+only reported error is a local rewrite in projectNode_tailLabel:
+unfold the rank/data of nodeAt when simplifying the dependent if.
+Integrate ProjectionFaithfulness and mark the history-dependent
+readout definitions noncomputable as appropriate. This checks the
+entire actual projected-state reflection proof in the next batch.
+The numerical supplements and finite-proof baseline are untouched.

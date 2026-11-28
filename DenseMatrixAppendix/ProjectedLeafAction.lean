@@ -43,9 +43,7 @@ theorem projectNode_tailLabel (S : HistorySelection) (H : Ordered3Graph Nat) (x 
     (hx : c ≤ S.level x) :
     projectNode B (S.oneNode x (oneHistory H x x)) = leafVertex (tailLabel B S H x hx) := by
   classical
-  unfold projectNode tailLabel HistorySelection.oneNode
-  rw [dif_pos hx]
-  rfl
+  simp [projectNode,tailLabel,HistorySelection.oneNode,HistoryTower.nodeAt,hx]
 
 noncomputable def leafAction (S : HistorySelection) (H : Ordered3Graph Nat) (x : Nat) : Nat :=
   if x < c then x else projectNode B (S.oneNode x (oneHistory H x x))
