@@ -104,7 +104,7 @@ theorem no_early_edge {H : Ordered3Graph Nat} (D : RoleDiary H)
   rcases D.permitted_edge a b x he with h | h | h | h | h
   · omega
   · have hh := h.2.2.1; omega
-  · have hh := h.2.2.2.1; omega
+  · have hh := h.2.2.1; omega
   · have hh := h.2.2.1; omega
   · have hh := h.2.2.1; omega
 

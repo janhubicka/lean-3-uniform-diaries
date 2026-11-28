@@ -160,6 +160,7 @@ theorem totalAction_factorization (E : Anchor B blockGraph)
   intro x hx
   have hax : IsLeaf blockGraph (a x) :=
     (leaf_role_iff ha.embedding (fun i hi => ha.2.1 i (hi.trans_le B.c_ge)) hx.1).mp hx
+  change totalAction A V x = totalAction E U (a x)
   rw [totalAction_stem A V hstem,totalAction_stem E U hu,
     onStem_leaf A V hstem x hx,onStem_leaf E U hu (a x) hax]
   exact congrFun hfactor x

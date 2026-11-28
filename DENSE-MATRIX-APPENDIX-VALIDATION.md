@@ -300,3 +300,13 @@ Batch policy: accumulate the projection fixes, physical event
 geometry, mixed-pair/old-prefix proof, full map and topological
 transfer on appendix-next. Advance appendix once to the consolidated
 commit. Do not start a job for every helper or partial proof.
+
+## Consolidated validation submission
+
+Independent audit now includes 84 endpoints through the compiled
+ProjectionFaithfulness and IntrinsicLocal modules; later geometry and
+Ramsey endpoints remain in the full 141-endpoint manifest.
+Only one CI launch for this accumulated batch. Full abstract Ellentuck
+and arbitrary Souslin closure remain covered by the previously passed
+24-endpoint audit. The main finite proof and numerical supplement branch
+are unchanged. No manuscript change in this batch.
