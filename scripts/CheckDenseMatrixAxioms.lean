@@ -632,3 +632,21 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.blockDiary
 #print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_one_types
 #print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.block_pair_types
+
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.designatedOne_present
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.designatedOne_positive
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.active_prefix_permitted
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.label_sign_true_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.designatedPair_present_of_active
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.designatedPair_positive
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.active_oldClass
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.active_endBit
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.active_word
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.active_oldPair
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.active_nextBit
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.exists_positive_one
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.exists_positive_pair
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.oneClass_of_positive
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.pairClass_of_positive
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.select_one
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.select_pair

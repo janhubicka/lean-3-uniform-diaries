@@ -855,3 +855,18 @@ block_one_types and block_pair_types expose its exact physical
 cut classifications. These new endpoints await CI, not claimed
 kernel checked. The final absorption embedding and pullback
 remain. No manuscript edit.
+
+### Staged selection of the absorption split images
+
+DesignatedSplits.lean supplies the designated first singleton
+key, and obtains the designated pair key directly from an actual
+active full state. AbsorptionActiveStates.lean identifies the
+old state and the next feature bit of each completed active
+label/pair with the recursive data. AbsorptionSelectedSplits.lean
+selects the actual designated key for each source split by a
+positive witness, establishes membership equivalence with the
+source split class, and proves the exact oriented incidence.
+No assumption of availability remains in these statements.
+The final increasing map, exact meet preservation and arbitrary
+flip characterization/pullback still need assembly. New endpoints
+await CI. Staged separately from the active blockDiary batch.

@@ -63,3 +63,6 @@ import DenseMatrix.ScheduleSignatures
 import DenseMatrix.BlockPhysicalCuts
 import DenseMatrix.BlockScheduleLocal
 import DenseMatrix.BlockScheduleOrientation
+import DenseMatrix.DesignatedSplits
+import DenseMatrix.AbsorptionActiveStates
+import DenseMatrix.AbsorptionSelectedSplits
