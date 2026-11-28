@@ -1372,3 +1372,18 @@ equations; its full finite diary axioms and proper-support
 comparison, and the general arity lower-bound transfer,
 are still outstanding. The integrated axiom/proof-term
 audits must run after successful compilation. No TeX edit.
+
+
+## Batch 38: exact degree compilation and finite witness assembly
+
+Exact-head CI 46177048606 (87ef71f) compiled ActualLabelledCopies,
+ActualDegreeRanges, FiniteTRTests, and OptimalArityPairCertificate.
+The 362-file integrity check and all three finite regressions passed.
+The proof of LocalAgreement had a precedence error (the iff needs
+parentheses after the membership hypothesis); also use equality in Fin 2
+rather than a coercion for the local tuple. Repair these and the
+unspaced comparison tokens / arithmetic coercions in OptimalArityDiary.
+Add OptimalArityFiniteBlock, assembling V/E/S for both actual 45-vertex
+frames and the strict opposite order of the two distinguished meets.
+The new declarations are pending CI, not an axiom-audited result.
+The proper-support isomorphism and arity lower-bound transfer remain.

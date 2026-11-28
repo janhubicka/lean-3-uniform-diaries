@@ -100,3 +100,4 @@ import DenseMatrix.MarkedAtomicClassification
 import DenseMatrix.OptimalArityPairCertificate
 import DenseMatrix.OptimalArityDiary
 import DenseMatrix.BigRamseyStructure
+import DenseMatrix.OptimalArityFiniteBlock

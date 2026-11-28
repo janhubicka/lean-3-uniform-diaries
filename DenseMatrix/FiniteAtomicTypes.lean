@@ -22,15 +22,15 @@ def SameType {m : Nat} (H K : Ordered3Graph Nat) (a b : Fin m → Nat) : Prop :=
 
 def LocalAgreement (H K : Ordered3Graph Nat) (X : Finset Nat) (f : Nat → Nat) : Prop :=
   ∀ n (r : Rel n) (v : Fin n → Nat), (∀ i, v i ∈ X) →
-    relation H r v ↔ relation K r (f ∘ v)
+    (relation H r v ↔ relation K r (f ∘ v))
 
 theorem local_order {H K : Ordered3Graph Nat} {X : Finset Nat} {f : Nat → Nat}
     (h : LocalAgreement H K X f) (a b : Nat) (ha : a ∈ X) (hb : b ∈ X) :
     a < b ↔ f a < f b := by
-  let v : Fin 2 → Nat := fun i => if i.val = 0 then a else b
+  let v : Fin 2 → Nat := fun i => if i = 0 then a else b
   have hv : ∀ i, v i ∈ X := by
     intro i
-    by_cases hi : i.val = 0 <;> simp [v,hi,ha,hb]
+    by_cases hi : i = 0 <;> simp [v,hi,ha,hb]
   let p : Pattern 2 := .inr (.inl 0)
   let q : Pattern 2 := .inr (.inl 1)
   have he := h 2 (comparison 2 (by decide) p q) v hv
