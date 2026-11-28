@@ -1639,3 +1639,14 @@ pending whole-library axiom/proof-term audit. Make a detected legacy
 proof dependency a CI failure, not just a warning. No manuscript
 statement or TeX source changed. Current manuscript blob
 f03855911f5bd7158f53740b21450d2838132d91.
+
+### Staged converse of the flip orientation lemma
+
+FlipConstruction constructs an actual role edge table for any global
+singleton reversal and independent pair reversal. Use the original
+actual partitions as a schedule, prove that the modified incidences
+have the same equality tests on each class, and verify all schedule
+axioms including leaf events and split witnesses. The resulting
+RoleDiary has exactly the original leaf meets and the prescribed
+orientations. This is an independent non-Ramsey proof of the converse
+of lem:flips, staged off the green build and not yet checked by Lean.

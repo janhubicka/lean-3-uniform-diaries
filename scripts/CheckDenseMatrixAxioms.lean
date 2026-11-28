@@ -1072,3 +1072,22 @@ import DenseMatrix
 
 #print axioms ThreeUniformDiaries.DenseMatrix.relative_TR_universality_avoiding
 #print axioms ThreeUniformDiaries.DenseMatrix.finite_flip_absorption
+
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.raw_one
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.raw_two
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.raw_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.leaf_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.one_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.two_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.one_edge
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.two_edge
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.sign_edge
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.normal_edge
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.orient_equal
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.one_compare
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.two_compare
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.sign_compare
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.roleDiary
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.exact_one
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.exact_two
+#print axioms ThreeUniformDiaries.DenseMatrix.FlipConstruction.flip

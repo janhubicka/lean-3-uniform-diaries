@@ -88,7 +88,8 @@ run_cmd do
     `ThreeUniformDiaries.DenseMatrix.finite_embedding_iff_fullTR,
     `ThreeUniformDiaries.DenseMatrix.finite_unavoidability_fullTR,
     `ThreeUniformDiaries.DenseMatrix.relative_TR_universality_avoiding,
-    `ThreeUniformDiaries.DenseMatrix.finite_flip_absorption
+    `ThreeUniformDiaries.DenseMatrix.finite_flip_absorption,
+    `ThreeUniformDiaries.DenseMatrix.FlipConstruction.flip
   ]
   for n in roots do
     unless (env.find? n).isSome do

@@ -113,3 +113,4 @@ import DenseMatrix.FiniteLeafReductExistence
 import DenseMatrix.ReductTransfer
 import DenseMatrix.ReductCopyAdapters
 import DenseMatrix.FiniteFullTREquivalence
+import DenseMatrix.FlipConstruction
