@@ -1170,3 +1170,7 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafCandidates.candidate_counts
 #print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafCandidates.candidate_total
 #print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafCandidates.accepted_sound
+
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_role_count_le
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_sharp_size_bound_strong
+#print axioms ThreeUniformDiaries.DenseMatrix.CompactDiaryCodes.genuine_shape_size_bound

@@ -18,6 +18,9 @@ open Ordered3Graph DiaryLeafPriority FiniteMarkingTorsor
 namespace CompactDiaryCodes
 open FiniteDiaryCheck
 
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
+
 abbrev Frame (B : Nat) := Σ n : Fin (B+1), Table n.val
 
 def Normalized {n : Nat} (t : Table n) : Prop :=
@@ -143,50 +146,24 @@ theorem compact_card {B m : Nat} (A : Presentation m) (hB : B ≤ supportBound m
   rw [Nat.card_congr (compactEquiv A hB hsmall),Nat.card_eq_fintype_card]
   simp
 
+/-- Use the general sharp finite-frame bound without unfolding the
+large padded Boolean shape space at a concrete value of m. -/
+theorem genuine_shape_size_bound {m : Nat} (A : Presentation m)
+    (c : BoundedShape (supportBound m)) (hc : c ∈ genuineDiaryTypes m A) :
+    c.1.val ≤ 3 + m + (m-1) + (m.choose 2 - 1) := by
+  obtain ⟨hG,_⟩ := (mem_genuineDiaryTypes m A c).mp hc
+  have h := SharpSplitCounts.finite_sharp_size_bound_strong hG.2.1 hG.1
+  rw [hG.2.2] at h
+  exact h
+
 /-- Three leaves, two singleton splits and at most two pair splits
 give at most ten vertices including the three initial markers. -/
+set_option maxRecDepth 10000 in
 theorem three_leaf_bound (A : Presentation 3) (c : BoundedShape (supportBound 3))
     (hc : c ∈ genuineDiaryTypes 3 A) : c.1.val ≤ 10 := by
-  obtain ⟨hG,_⟩ := (mem_genuineDiaryTypes 3 A c).mp hc
-  let H := boundedShapeGraph c
-  let n := c.1.val
-  have D : FiniteRoleDiaryBlock H n := hG.2.1
-  have hn : 3 ≤ n := hG.1
-  have hm : (frameLeaves H n).card = 3 := hG.2.2
-  have he : Finset.range n =
-      ((Finset.range 3 ∪ frameLeaves H n) ∪ SharpSplitCounts.frameOneSplits H n) ∪
-        SharpSplitCounts.frameTwoSplits H n := by
-    ext x
-    simp only [Finset.mem_range,Finset.mem_union,mem_frameLeaves,
-      SharpSplitCounts.mem_frameOneSplits,SharpSplitCounts.mem_frameTwoSplits]
-    constructor
-    · intro hx
-      by_cases h : x < 3
-      · exact Or.inl (Or.inl (Or.inl h))
-      · rcases D.prediary.role_valid x (by omega) hx with hL | h1 | h2
-        · exact Or.inl (Or.inl (Or.inr ⟨hL.1,hx,hL⟩))
-        · exact Or.inl (Or.inr ⟨h1.1,hx,h1⟩)
-        · exact Or.inr ⟨h2.1,hx,h2⟩
-    · rintro (((h | h) | h) | h)
-      · omega
-      · exact h.2.1
-      · exact h.2.1
-      · exact h.2.1
-  have h1 := Finset.card_union_le (Finset.range 3) (frameLeaves H n)
-  have h2 := Finset.card_union_le (Finset.range 3 ∪ frameLeaves H n)
-    (SharpSplitCounts.frameOneSplits H n)
-  have h3 := Finset.card_union_le
-    ((Finset.range 3 ∪ frameLeaves H n) ∪ SharpSplitCounts.frameOneSplits H n)
-    (SharpSplitCounts.frameTwoSplits H n)
-  rw [← he,Finset.card_range] at h3
-  rw [Finset.card_range] at h1
-  have hs := (SharpSplitCounts.finite_sharp_split_counts D hn).1
-  have ht := SharpSplitCounts.finite_pair_split_bound_strong D hn
-  rw [hm] at hs ht h1
-  have hb : (3 : Nat).choose 2 - 1 = 2 := by decide
-  rw [hb] at ht
-  change n ≤ 10
-  omega
+  have h := genuine_shape_size_bound A c hc
+  change c.1.val ≤ 10 at h
+  exact h
 
 theorem three_leaf_compact_card (A : Presentation 3) :
     Nat.card {c : Frame 10 // Good A (by decide : 10 ≤ supportBound 3) c} =

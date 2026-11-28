@@ -11,7 +11,7 @@ from collections import deque
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = re.compile(r"\b(sorry|sorryAx|admit)\b|\b(axiom|constant)\s+[\w'.]+")
+TARGET = re.compile(r"\b(sorry|sorryAx|admit|native_decide)\b|\b(axiom|constant)\s+[\w'.]+")
 problems = []
 
 

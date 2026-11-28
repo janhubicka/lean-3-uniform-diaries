@@ -124,11 +124,12 @@ theorem finite_sharp_split_counts {H : Ordered3Graph Nat} {n : Nat}
   rw [← h2,Finset.card_image_of_injective _ F.strictMono.injective,hcard] at hc2
   exact ⟨hc1,hc2⟩
 
-/-- The corresponding improved finite carrier bound. -/
-theorem finite_sharp_size_bound {H : Ordered3Graph Nat} {n : Nat}
+/-- Account for every vertex by its marker or one of the three
+finite role sets. This bound is shared by both size estimates. -/
+theorem finite_role_count_le {H : Ordered3Graph Nat} {n : Nat}
     (D : FiniteRoleDiaryBlock H n) (hn : 3 ≤ n) :
-    n ≤ 3 + (frameLeaves H n).card + ((frameLeaves H n).card - 1) +
-      (frameLeaves H n).card.choose 2 := by
+    n ≤ 3 + (frameLeaves H n).card + (frameOneSplits H n).card +
+      (frameTwoSplits H n).card := by
   classical
   have he : Finset.range n =
       ((Finset.range 3 ∪ frameLeaves H n) ∪ frameOneSplits H n) ∪ frameTwoSplits H n := by
@@ -153,6 +154,13 @@ theorem finite_sharp_size_bound {H : Ordered3Graph Nat} {n : Nat}
     (frameTwoSplits H n)
   rw [← he,Finset.card_range] at h3
   rw [Finset.card_range] at h1
+  omega
+
+theorem finite_sharp_size_bound {H : Ordered3Graph Nat} {n : Nat}
+    (D : FiniteRoleDiaryBlock H n) (hn : 3 ≤ n) :
+    n ≤ 3 + (frameLeaves H n).card + ((frameLeaves H n).card - 1) +
+      (frameLeaves H n).card.choose 2 := by
+  have h := finite_role_count_le D hn
   obtain ⟨hc1,hc2⟩ := finite_sharp_split_counts D hn
   omega
 
@@ -175,6 +183,16 @@ theorem finite_pair_split_bound_strong {H : Ordered3Graph Nat} {n : Nat}
   have hc := pair_split_bound_strong E L hL
   rw [← h2,Finset.card_image_of_injective _ F.strictMono.injective,hcard] at hc
   exact hc
+
+/-- Sharp size bound used for the compact numerical enumeration. -/
+theorem finite_sharp_size_bound_strong {H : Ordered3Graph Nat} {n : Nat}
+    (D : FiniteRoleDiaryBlock H n) (hn : 3 ≤ n) :
+    n ≤ 3 + (frameLeaves H n).card + ((frameLeaves H n).card - 1) +
+      ((frameLeaves H n).card.choose 2 - 1) := by
+  have h := finite_role_count_le D hn
+  have h1 := (finite_sharp_split_counts D hn).1
+  have h2 := finite_pair_split_bound_strong D hn
+  omega
 
 end SharpSplitCounts
 end ThreeUniformDiaries.DenseMatrix

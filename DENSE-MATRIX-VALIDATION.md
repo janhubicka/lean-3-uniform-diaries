@@ -1833,3 +1833,28 @@ Integrate staged CompactDiaryCodes, FiniteEnumerationConditions,
 and ThreeLeafCandidates. Their precise cardinal correspondence and
 actual generator coverage/computation still need compiler checks.
 The verified principal theorem baseline is unchanged.
+
+
+## Supplement batch 52: manuscript/statement audit
+
+CI 46187033284 compiled FiniteDiaryCheck, including the exact bounded
+V/E/S reflection and computable check. CompactDiaryCodes failed only at
+the concrete three-leaf specialization due to maximum recursion depth;
+its general packing, injectivity, surjectivity and compact cardinal
+arguments reported no errors. Avoid unfolding the large padded Boolean
+universe at a numeral: factor the finite role-count bound once, use it
+for the stronger carrier bound, and specialize the generic theorem.
+This also removes duplicated proof code. Remaining candidate modules
+must be checked after that repair.
+
+The adversarial manuscript audit is recorded in
+DENSE-MATRIX-MANUSCRIPT-COVERAGE.md and DENSE-MATRIX-ADVERSARIAL-AUDIT.md.
+Strengthen provenance checks: reject any imported SuccessorTree module,
+inventory all actual reachable local/external boundary modules, audit
+all new theorem/definition/opaque declarations for the strict axiom
+allowlist in addition to the named manifest, and reject native_decide
+in the source scan. Share visited dependencies across roots instead of
+repeating thousands of common proof dependencies at every endpoint.
+These additional CI checks await execution. The previously green
+8c909d7 baseline remains unchanged, as do all principal theorem
+statements. Manuscript revised separately.
