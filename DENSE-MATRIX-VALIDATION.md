@@ -870,3 +870,27 @@ No assumption of availability remains in these statements.
 The final increasing map, exact meet preservation and arbitrary
 flip characterization/pullback still need assembly. New endpoints
 await CI. Staged separately from the active blockDiary batch.
+
+## Batch 24: actual selected absorption map and all leaf meets
+
+CI 46166817958 (2be7211) compiled ScheduleSignatures, RefinementCuts,
+BlockGraph, AbsorptionRealization, BlockFrontiers, BlockPhysicalCuts,
+and BlockScheduleLocal. All three finite regressions passed and
+the integrity scan covered 128 active local Lean files. The only
+reported failure was the finite-index equality at the terminal flag
+in BlockScheduleOrientation (explicit Fin.val equality added here).
+The actual blockDiary endpoint still awaits successful module
+compilation. Integrate the staged designated split/active-state
+selection batch.
+
+AbsorptionMap.lean selects a genuine event in every source block,
+defines the increasing map, identifies its completed leaf labels,
+and proves roles, ordinary leaf edges and oriented marker signs.
+AbsorptionMeets.lean implements exact ambient singleton and full
+pair meets, including the first-bit split, marker-one and capped
+common-first-leaf cases. It packages the resulting Preembedding
+for every recursive orientation. All new modules await CI.
+The remaining step is inducedness into the specified flip: derive
+the flip orientation interface, instantiate delta using the actual
+designated target event, undo orientations, and apply the compiled
+leaf-meet embedding lemma. No manuscript edit.

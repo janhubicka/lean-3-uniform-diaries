@@ -650,3 +650,23 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.pairClass_of_positive
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.select_one
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.select_pair
+
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.exists_selected
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_marker
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_event
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_mono
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_one
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_two
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_leaf_role
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_one_role
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_two_role
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_leaf_edges
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_sign
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.singleton_meet_at_image
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_one_meets
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.pair_meet_at_image
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_marker_meet
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_capped_meet
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_pair_meets
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.image_preembedding

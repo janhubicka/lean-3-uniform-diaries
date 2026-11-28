@@ -68,7 +68,7 @@ theorem endBits_lex (n : Nat) (a b : Active n) (hab : Earlier a.val b.val)
     have hbl := hal.trans_le hab.length_le
     have hj : j.val < n := by
       by_contra hn
-      have hje : j = ⟨n,Nat.lt_succ_self n⟩ := Fin.ext (by have hh := j.isLt; omega)
+      have hje : j = ⟨n,Nat.lt_succ_self n⟩ := Fin.ext (show j.val = n from by have hh := j.isLt; omega)
       rw [hje,endBits_flag,endBits_flag,if_neg ha,if_neg (ne_of_gt hbl)] at hne
       exact hne rfl
     let k : Fin n := ⟨j.val,hj⟩

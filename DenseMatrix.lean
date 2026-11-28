@@ -66,3 +66,5 @@ import DenseMatrix.BlockScheduleOrientation
 import DenseMatrix.DesignatedSplits
 import DenseMatrix.AbsorptionActiveStates
 import DenseMatrix.AbsorptionSelectedSplits
+import DenseMatrix.AbsorptionMap
+import DenseMatrix.AbsorptionMeets
