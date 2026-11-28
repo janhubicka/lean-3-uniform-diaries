@@ -1044,3 +1044,4 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exactTR
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.countable_support
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_countable_diary
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_finite_diary

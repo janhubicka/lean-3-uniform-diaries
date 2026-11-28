@@ -1501,3 +1501,12 @@ and exact selected leaves. exists_countable_diary instantiates it on
 the new universal block embedding, giving a surjective ordered
 leaf-reduct embedding for every countable input. Both await CI;
 the finite existence endpoint via the new block remains separate.
+
+### Staged finite exact leaf reduct
+
+FiniteLeafReductExistence reuses the earlier finite rank compression
+argument with the new BlockLabels.universalLeaf_embedding and blockDiary
+in place of the old shifted-seed existence theorem. This now covers the
+finite part of thm:exist by precisely the manuscript's universal-block
+plus support restriction route. No older Ramsey, absorption, or exact
+leaf-reduct existence theorem is imported. Pending CI.
