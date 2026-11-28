@@ -63,11 +63,10 @@ theorem edge_cases (D : RoleDiary H) (x y z : Nat) (hxy : x < y) (hyz : y < z) :
     · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2,he⟩)))
     · rcases h.1 with h1 | h2
       · subst x
-        exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl,h.2.1,h.2.2,he⟩)))))
+        exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl,h.2.1,h.2.2,he⟩))))
       · subst x
-        exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl,h.2.1,h.2.2,
-          (marker_complement D y z hyz h.2.1 h.2.2).mp he⟩))))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨h.1,h.2.1,h.2.2,he⟩))))))
+        exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl,h.2.1,h.2.2,(marker_complement D y z hyz h.2.1 h.2.2).mp he⟩)))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (⟨h.1,h.2.1,h.2.2,he⟩))))))
   · rintro (⟨rfl,rfl,h⟩ | ⟨rfl,rfl,h⟩ | ⟨rfl,_,_,h⟩ |
       ⟨_,_,_,h⟩ | ⟨rfl,_,_,h⟩ | ⟨rfl,ha,hb,h⟩ | ⟨_,_,_,h⟩)
     · exact h.2.1
@@ -135,7 +134,8 @@ theorem induced (D : RoleDiary H) (E : RoleDiary K) (f : Nat → Nat) (C : Data 
     constructor
     · intro he
       exact C.strictMono.injective (he.trans (C.markers j hj).symm)
-    · rintro rfl
+    · intro he
+      subst i
       exact C.markers j hj
   rw [edge_cases D x y z hxy hyz,edge_cases E (f x) (f y) (f z) (C.strictMono hxy) (C.strictMono hyz)]
   simp only [hmark _ 0 (by decide),hmark _ 1 (by decide),hmark _ 2 (by decide),
@@ -146,27 +146,19 @@ theorem induced (D : RoleDiary H) (E : RoleDiary K) (f : Nat → Nat) (C : Data 
     · exact Or.inr (Or.inl h)
     · rcases h with ⟨rfl,hi,hz,he⟩
       exact Or.inr (Or.inr (Or.inl ⟨rfl,hi,hz,(C.one_bit y z hyz hi hz).mp he⟩))
-    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,
-        (C.two_bit x y z hxy hyz h.1 h.2.1 h.2.2.1).mp h.2.2.2⟩)))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,
-        (C.sign y z hyz h.2.1 h.2.2.1).mp h.2.2.2⟩)))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,
-        fun he => h.2.2.2 ((C.sign y z hyz h.2.1 h.2.2.1).mpr he)⟩))))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨h.1,h.2.1,h.2.2.1,
-        (C.normal x y z hxy hyz h.1 h.2.1 h.2.2.1).mp h.2.2.2⟩))))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,(C.two_bit x y z hxy hyz h.1 h.2.1 h.2.2.1).mp h.2.2.2⟩)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,(C.sign y z hyz h.2.1 h.2.2.1).mp h.2.2.2⟩))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,fun he => h.2.2.2 ((C.sign y z hyz h.2.1 h.2.2.1).mpr he)⟩)))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (⟨h.1,h.2.1,h.2.2.1,(C.normal x y z hxy hyz h.1 h.2.1 h.2.2.1).mp h.2.2.2⟩))))))
   · rintro (h | h | h | h | h | h | h)
     · exact Or.inl h
     · exact Or.inr (Or.inl h)
     · rcases h with ⟨rfl,hi,hz,he⟩
       exact Or.inr (Or.inr (Or.inl ⟨rfl,hi,hz,(C.one_bit y z hyz hi hz).mpr he⟩))
-    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,
-        (C.two_bit x y z hxy hyz h.1 h.2.1 h.2.2.1).mpr h.2.2.2⟩)))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,
-        (C.sign y z hyz h.2.1 h.2.2.1).mpr h.2.2.2⟩)))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,
-        fun he => h.2.2.2 ((C.sign y z hyz h.2.1 h.2.2.1).mp he)⟩))))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨h.1,h.2.1,h.2.2.1,
-        (C.normal x y z hxy hyz h.1 h.2.1 h.2.2.1).mpr h.2.2.2⟩))))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,(C.two_bit x y z hxy hyz h.1 h.2.1 h.2.2.1).mpr h.2.2.2⟩)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,(C.sign y z hyz h.2.1 h.2.2.1).mpr h.2.2.2⟩))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,h.2.1,h.2.2.1,fun he => h.2.2.2 ((C.sign y z hyz h.2.1 h.2.2.1).mp he)⟩)))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (⟨h.1,h.2.1,h.2.2.1,(C.normal x y z hxy hyz h.1 h.2.1 h.2.2.1).mpr h.2.2.2⟩))))))
 
 end DiaryIncidenceEmbedding
 end ThreeUniformDiaries.DenseMatrix

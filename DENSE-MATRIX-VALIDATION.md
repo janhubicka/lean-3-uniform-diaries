@@ -945,3 +945,15 @@ The full countable flip absorption statement is implemented
 but awaits CI. The finite source extension/absorption and the
 preembedding pullback and BRD/BRS assembly remain. No TeX
 changes.
+
+## Batch 26: repair actual absorption map and incidence assembly
+
+CI 46167620757 (c89a8bc) compiled BlockSplitClasses,
+AbsorptionSelectedSplits, FlipPartitions, and FlipOrientations.
+Thus the arbitrary-flip orientation theorem and exact selected
+split incidence certificates are now kernel checked. All three
+regressions and the 138-file integrity audit passed. The only
+reported failures are redundant simp calls and a shadowed lemma
+in AbsorptionMap, and extra parentheses / a substituted marker
+index in DiaryIncidenceEmbedding. Both repaired. AbsorptionMeets
+and AbsorptionIntoFlip were blocked, not verified.

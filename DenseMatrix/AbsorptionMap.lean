@@ -42,9 +42,6 @@ theorem exists_selected (k : Nat) : Nonempty (Selected (H := H) epsilon delta k)
   · let t : Terminal (k+3) := ⟨(stages H epsilon delta k).tableAt (k+3),
       stages_permitted H epsilon delta k (k+3)⟩
     have he : terminalAsLabel ⟨k,t⟩ = completedLabel H epsilon delta (k+3) := by
-      unfold completedLabel
-      have hsub : k+3-3 = k := by omega
-      simp only [hsub]
       rfl
     exact ⟨⟨.leaf t,fun _ => ⟨t,rfl,he⟩,
       fun h => (hl.2.1 h.2.1).elim,fun h => (hl.2.2 h.2.2).elim⟩⟩
@@ -68,8 +65,7 @@ theorem image_event (k : Nat) :
     image D epsilon delta (k+3) = vertex ⟨k,(selected D epsilon delta k).event⟩ := by
   unfold image
   rw [if_neg (by omega : ¬ k+3 < 3)]
-  have h : k+3-3 = k := by omega
-  simp only [h]
+  rfl
 
 theorem image_mono : StrictMono (image D epsilon delta) := by
   intro i j hij
@@ -172,7 +168,7 @@ theorem image_sign (x y : Nat) (hxy : x < y) (hx : IsLeaf H x) (hy : IsLeaf H y)
   rw [image_leaf D epsilon delta x hx,image_leaf D epsilon delta y hy]
   have hab : Earlier (completedLabel H epsilon delta x) (completedLabel H epsilon delta y) :=
     Or.inl (by rw [completedLabel_length H epsilon delta x hx,completedLabel_length H epsilon delta y hy]; exact hxy)
-  exact (marker_edge_iff _ _ hab).trans ((label_sign_true_iff _ _).symm.trans
+  exact (BlockLabels.marker_edge_iff _ _ hab).trans ((label_sign_true_iff _ _).symm.trans
     (by rw [completed_sign H epsilon delta D x y hxy hx hy]))
 
 end AbsorptionLabels
