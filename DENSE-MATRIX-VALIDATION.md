@@ -561,3 +561,18 @@ and exact preservation of singleton, 2-split and capped leaf meets.
 The marker-one sign transfer remains separate. This is an actual
 conditional-on-J1--J3 proof, not a claimed full preembedding or
 countable unavoidability theorem. Pending CI on the staging branch.
+
+### Complete local pre-embedding endpoint
+
+MarkerOrientation.lean proves the two marker sign classes directly
+from V/E/S (reuses the dependency-light local marker reduction).
+A zigzag of singleton meets forces opposite orientations in both
+source and target. Same-class constancy from J3, plus these two
+opposite anchors, proves relative sign reflection. The final
+preembedding_of_cuts_and_zigzag packages the actual strict map,
+markers, roles, leaf edges, singleton and every pair meet; it
+requires J1--J3 and an actual source zigzag, as in the paper.
+It does not assume a target orientation correspondence. The zigzag
+must still be realized by the universal block diary and its full
+construction/absorption must still be proved. All staged code is
+pending CI. Explicit section-proof inclusion added to SplitImages.

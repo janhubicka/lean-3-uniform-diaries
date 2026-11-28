@@ -60,6 +60,7 @@ theorem two_split_before {m x y z w : Nat} (hm : IsTwoSplit H m)
     have hs : IsTwoSplit H z := hh ▸ hm
     exact hz.2.2 hs.2.2
 
+include C in
 theorem one_placement (m x y : Nat) (hm : IsOneSplit H m)
     (hx : IsLeaf H x) (hy : IsLeaf H y) (he : H.oneMeetLevel x y = m) :
     L m ≤ K.oneMeetLevel (a x) (a y) ∧ K.oneMeetLevel (a x) (a y) ≤ a m := by
@@ -77,6 +78,7 @@ theorem one_placement (m x y : Nat) (hm : IsOneSplit H m)
     (oneSplit_target_placement a m x y (by have hh := hm.1; omega) hb.1 hb.2 he
       (one_agreement_down hpred htarget)).2⟩
 
+include C in
 theorem two_placement (m x y z w : Nat) (hm : IsTwoSplit H m)
     (hxy : x < y) (hzw : z < w)
     (hx : IsLeaf H x) (hy : IsLeaf H y) (hz : IsLeaf H z) (hw : IsLeaf H w)
@@ -97,6 +99,7 @@ theorem two_placement (m x y z w : Nat) (hm : IsTwoSplit H m)
     (twoSplit_target_placement a m x y z w (by have hh := hm.1; omega)
       hb.1 hxy hb.2 hzw he (two_agreement_down hpred htarget)).2⟩
 
+include D C in
 theorem one_witness_independent (m x y x' y' : Nat) (hm : IsOneSplit H m)
     (hx : IsLeaf H x) (hy : IsLeaf H y) (hx' : IsLeaf H x') (hy' : IsLeaf H y')
     (he : H.oneMeetLevel x y = m) (he' : H.oneMeetLevel x' y' = m) :
@@ -112,6 +115,7 @@ theorem one_witness_independent (m x y x' y' : Nat) (hm : IsOneSplit H m)
   exact D.oneSplit_target_witness_independent_of_I2 a m x y x' y' hm hx hy hx' hy'
     hb.1 hb.2 hb'.1 hb'.2 he he' hI2 (one_placement a L C m x y hm hx hy he).2
 
+include D C in
 theorem two_witness_independent (m x y z w x' y' z' w' : Nat)
     (hm : IsTwoSplit H m)
     (hxy : x < y) (hzw : z < w) (hxy' : x' < y') (hzw' : z' < w')
@@ -134,9 +138,9 @@ theorem two_witness_independent (m x y z w x' y' z' w' : Nat)
     hb.1 hb.2 hb'.1 hb'.2 hxy hzw hxy' hzw' hx hy hz hw hx' hy' hz' hw' he he'
     hI3 (two_placement a L C m x y z w hm hxy hzw hx hy hz hw he).2
 
+include E hLeaf in
 /-- The actual target roles of the chosen split images. The
 interval bound excludes the cap and marker in the 2-split case. -/
-include hLeaf in
 theorem one_image_role (m x y : Nat) (hm : IsOneSplit H m)
     (hx : IsLeaf H x) (hy : IsLeaf H y) (he : H.oneMeetLevel x y = m) :
     IsOneSplit K (K.oneMeetLevel (a x) (a y)) := by
@@ -148,7 +152,7 @@ theorem one_image_role (m x y : Nat) (hm : IsOneSplit H m)
     omega
   exact E.singleton_meets _ _ (hLeaf x) (hLeaf y) (fun hh => hne (a.strictMono.injective hh))
 
-include hLeaf in
+include E C hLeaf in
 theorem two_image_role (m x y z w : Nat) (hm : IsTwoSplit H m)
     (hxy : x < y) (hzw : z < w)
     (hx : IsLeaf H x) (hy : IsLeaf H y) (hz : IsLeaf H z) (hw : IsLeaf H w)
@@ -167,6 +171,7 @@ theorem two_image_role (m x y z w : Nat) (hm : IsTwoSplit H m)
   · omega
   · exact htwo
 
+include D E C hLeaf in
 /-- All split and leaf constraints for a single source vertex.
 The full marker-one case is intentionally not a field. -/
 structure ImageAt (i t : Nat) : Prop where
@@ -180,7 +185,7 @@ structure ImageAt (i t : Nat) : Prop where
     ∀ x y z w, x < y → z < w → IsLeaf H x → IsLeaf H y → IsLeaf H z → IsLeaf H w →
       H.twoMeetLevel x y z w = i → K.twoMeetLevel (a x) (a y) (a z) (a w) = t
 
-include hLeaf in
+include D E C hLeaf in
 theorem exists_imageAt (i : Nat) : ∃ t, ImageAt a L i t := by
   by_cases hi : i < 3
   · refine ⟨i,⟨fun _ => rfl,?_,?_,?_,?_⟩⟩
@@ -223,7 +228,6 @@ theorem exists_imageAt (i : Nat) : ∃ t, ImageAt a L i t := by
 
 /-- Choose the images simultaneously, then verify strict increase
 using the separated cut intervals. -/
-include hLeaf in
 theorem exists_map :
     ∃ θ : Nat → Nat, StrictMono θ ∧ ∀ i, ImageAt a L i (θ i) := by
   classical
@@ -243,6 +247,7 @@ theorem exists_map :
     · have hi3 := Nat.le_of_not_gt hi
       exact (((hθ i).inside hi3).2).trans_lt ((C.separation i j hij hj3).trans_le hlow)
 
+include D in
 theorem leaf_one_meet (θ : Nat → Nat) (hθ : ∀ i, ImageAt a L i (θ i))
     (x y : Nat) (hx : IsLeaf H x) (hy : IsLeaf H y) :
     K.oneMeetLevel (θ x) (θ y) = θ (H.oneMeetLevel x y) := by
@@ -261,6 +266,7 @@ theorem leaf_two_meet_at_split (θ : Nat → Nat) (hθ : ∀ i, ImageAt a L i (�
   rw [(hθ x).leaf hx,(hθ y).leaf hy,(hθ z).leaf hz,(hθ w).leaf hw]
   exact ((hθ (H.twoMeetLevel x y z w)).two hs).2 x y z w hxy hzw hx hy hz hw rfl
 
+include D C in
 theorem leaf_two_meet_at_cap (θ : Nat → Nat) (hθ : ∀ i, ImageAt a L i (θ i))
     (x y z w : Nat) (hxy : x < y) (hzw : z < w)
     (hx : IsLeaf H x) (hy : IsLeaf H y) (hz : IsLeaf H z) (hw : IsLeaf H w)

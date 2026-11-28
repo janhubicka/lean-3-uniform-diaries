@@ -388,3 +388,12 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.leaf_one_meet
 #print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.leaf_two_meet_at_split
 #print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.leaf_two_meet_at_cap
+
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkerOrientation.leaf_no_early_edge
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkerOrientation.leaf_sameOneTypeBelow_three
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkerOrientation.leaf_sameTwoTypeBelow_three_iff_lex
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkerOrientation.zigzag_opposite
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkerOrientation.reflect_two_classes
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkerOrientation.sign_class
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkerOrientation.relative_sign_of_zigzag
+#print axioms ThreeUniformDiaries.DenseMatrix.MarkerOrientation.preembedding_of_cuts_and_zigzag
