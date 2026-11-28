@@ -62,3 +62,27 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.leafAction_prefix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.leafAction_factorization
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.lift_factorization
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.translate_mono
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.wordAt_zero
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.wordAt_new
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.wordAt_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.tableAt_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.tableAt_column
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.tableAt_initial
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.wordAt_initial
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.pair_initial_node
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.one_initial_node
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.pair_initial_restrict
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.one_initial_restrict
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.mu_mono
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.mu_strict
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedTable_restrict
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedWord_restrict
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedTable_initial
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedWord_initial
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedColumn
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedWord_zero
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedWord_bit
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedTable_same
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.selectedWord_same

@@ -145,3 +145,16 @@ syntax, induction argument and dependent rewrite-shape errors.
 Repair these using explicit change at successor lengths and the
 actual induction hypotheses. The projected-leaf action remains
 to be compiled. No change to the verified finite-proof baseline.
+
+### Staged exact selected-history readout
+
+ProjectionReadout removes physical-to-block arithmetic from the
+remaining geometry. It lifts all offset-index projection lemmas to
+absolute cuts, proves the fixed raw history of length c even when
+the next selected level skips c, and gives the exact projected table
+and word equations at selected indices. Both projected objects
+preserve type equalities, read the initial anchor and selected bits,
+and commute with restriction. The first singleton-split column reads
+the unchanged source marker bit. These are the prerequisites for
+sign preservation, old state reflection and the designated-split
+extension. Pending Lean; no new integrated success claimed.
