@@ -101,3 +101,5 @@ import DenseMatrix.OptimalArityPairCertificate
 import DenseMatrix.OptimalArityDiary
 import DenseMatrix.BigRamseyStructure
 import DenseMatrix.OptimalArityFiniteBlock
+import DenseMatrix.OptimalAritySupportSwap
+import DenseMatrix.OptimalArityPalette

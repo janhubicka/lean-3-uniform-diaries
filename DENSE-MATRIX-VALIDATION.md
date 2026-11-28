@@ -1387,3 +1387,15 @@ Add OptimalArityFiniteBlock, assembling V/E/S for both actual 45-vertex
 frames and the strict opposite order of the two distinguished meets.
 The new declarations are pending CI, not an axiom-audited result.
 The proper-support isomorphism and arity lower-bound transfer remain.
+
+### Staged proper-support order and sharp-palette reduction
+
+OptimalAritySupportSwap implements the actual term-value transposition,
+its support bijection, and the missing-event argument showing that
+it is order-preserving on every proper support. The edge reflection
+and finite-support/atomic-diagram transport still need assembly.
+OptimalArityPalette proves the finite realised-fibre bijection from
+canonicality, both unavoidability assumptions and equal realized
+cardinality. This is the general pigeonhole step in optimal arity;
+simultaneous stabilization and relational locality must still be
+connected to the actual candidate expansion. Staged only, not compiled.
