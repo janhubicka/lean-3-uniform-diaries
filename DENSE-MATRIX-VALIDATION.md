@@ -114,3 +114,33 @@ It establishes a small dependency surface from which to rebuild.
 The environment used for authoring lacks local Lean/Lake and direct
 GitHub network access; exact-head GitHub Actions is the first kernel
 check. No source-level proof is advertised as verified before that.
+
+## Batch 2 (2026-11-28)
+
+Current manuscript blob: 0e3778ebaa190de9eedb9e80a3bbec4f96a2327f.
+The additional theorem thm:optimal-arity is now in scope (eight-leaf
+swapped-split witness, plus canonical-colour reduction and relational
+locality). No manuscript marker changes.
+
+First CI (46134466235, cffaa6d): active source closure 10 files, integrity
+passed. MeetBridge and its old dependencies compiled successfully.
+Histories failed on reducible product equality simplification; ModelTheory
+failed on missing local typeclass instances. Axiom audit was skipped.
+Batch 2 fixes these and adds the following, all pending a new kernel check:
+
+* A: raw branch decoding, canonical graph recovery, history selector
+  recursion and injectivity. Actual strong-subtree selector construction
+  and skipped-coordinate agreement still open.
+* B: actual upstream fixed-stem scalar theorem on the three-cone wedge
+  and exact rank offset. Full vector transport, finite converse and
+  composition still open; the scalar theorem alone is not full TR.
+* C: strengthen S2 cap to common-first-leaf, prove first-difference
+  meet formulas and no-refinement transitions. Universal block schedule
+  and countable flip absorption still open.
+* D: intervals locating the first disagreement, strict increase
+  and Boolean sign injection. Actual stabilized colouring and
+  construction of the alternating-sign witness remain open.
+* E: support terms and bounds 4/8/6, comparison locality, arity-seven
+  relational tuple locality (including repetitions and nullary).
+  The actual support isomorphisms, two eight-leaf diaries, and
+  canonical-colour reduction are still required.

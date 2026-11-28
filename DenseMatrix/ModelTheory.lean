@@ -33,14 +33,14 @@ embedding in the relational language. The order guards ensure that
 arbitrary non-increasing triples in the old predicate are irrelevant. -/
 def toModelEmbedding {α β : Type*} [LinearOrder α] [LinearOrder β]
     {H : Ordered3Graph α} {K : Ordered3Graph β} (f : H.Embedding K) :
-    @FirstOrder.Language.Embedding orderedLanguage α β (orderedModel H) (orderedModel K) where
-  toFun := f.toFun
-  inj' := f.strictMono.injective
-  map_fun' := by
-    intro n r
+    @FirstOrder.Language.Embedding orderedLanguage α β (orderedModel H) (orderedModel K) := by
+  letI : orderedLanguage.Structure α := orderedModel H
+  letI : orderedLanguage.Structure β := orderedModel K
+  refine { toFun := f.toFun, inj' := f.strictMono.injective,
+    map_fun' := ?_, map_rel' := ?_ }
+  · intro n r
     exact Empty.elim r
-  map_rel' := by
-    intro n r x
+  · intro n r x
     cases r with
     | lt =>
       change f (x 0) < f (x 1) ↔ x 0 < x 1

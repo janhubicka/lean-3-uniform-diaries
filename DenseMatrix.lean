@@ -1,3 +1,8 @@
 import DenseMatrix.Histories
 import DenseMatrix.MeetBridge
 import DenseMatrix.ModelTheory
+import DenseMatrix.CanonicalHistory
+import DenseMatrix.WedgeRamsey
+import DenseMatrix.DiaryTransitions
+import DenseMatrix.PreembeddingCore
+import DenseMatrix.SupportArity

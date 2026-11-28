@@ -172,18 +172,33 @@ theorem pairHistory_eq_iff (H : Ordered3Graph Nat) (n x y z w : Nat) :
     pairHistory H n x y = pairHistory H n z w ↔ H.SameTwoTypeBelow n x y z w := by
   induction n generalizing x y z w with
   | zero =>
-    simp [pairHistory, Ordered3Graph.SameTwoTypeBelow,
-      Ordered3Graph.SameOneTypeBelow, Ordered3Graph.SameAuxTypeBelow]
+    constructor
+    · intro _
+      refine ⟨?_, ?_, ?_⟩
+      · intro a b hab hb; omega
+      · intro a b hab hb; omega
+      · intro a ha; omega
+    · intro _
+      rfl
   | succ n ih =>
-    simp only [pairHistory, Prod.mk.injEq, ih, edgeBit_eq_iff, sameTwo_succ_iff]
+    change ((pairHistory H n x y, pairHistory H n n x, pairHistory H n n y,
+      edgeBit H n x y) : PairHistory n × PairHistory n × PairHistory n × Bool) =
+      (pairHistory H n z w, pairHistory H n n z, pairHistory H n n w,
+      edgeBit H n z w) ↔ _
+    simp only [Prod.mk.injEq, ih, edgeBit_eq_iff, sameTwo_succ_iff]
 
 /-- tr:exact, singleton assertion. -/
 theorem oneHistory_eq_iff (H : Ordered3Graph Nat) (n x z : Nat) :
     oneHistory H n x = oneHistory H n z ↔ H.SameOneTypeBelow n x z := by
   induction n generalizing x z with
-  | zero => simp [oneHistory, Ordered3Graph.SameOneTypeBelow]
+  | zero =>
+    constructor
+    · intro _ a b hab hb; omega
+    · intro _; rfl
   | succ n ih =>
-    simp only [oneHistory, Prod.mk.injEq, ih, pairHistory_eq_iff]
+    change ((oneHistory H n x, pairHistory H n n x) : OneHistory n × PairHistory n) =
+      (oneHistory H n z, pairHistory H n n z) ↔ _
+    simp only [Prod.mk.injEq, ih, pairHistory_eq_iff]
     rw [sameOne_succ_iff_fixedPair]
     exact ⟨fun h => h.2, fun h => ⟨h.2.1, h⟩⟩
 
