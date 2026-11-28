@@ -158,7 +158,12 @@ theorem lex_pullback (a b : Nat) (hab : a < b)
     unfold LexEarlier
     change ((a < b ∧ m = a) ∨ (m < min a b ∧ G.edge (G.twoMeetLevel m a m b) m b)) ↔ _
     rw [hzero]
-    simp only [ne_of_lt hma,lt_min hma hmb,false_and,true_and,false_or]
+    constructor
+    · rintro (⟨_,he⟩ | ⟨_,he⟩)
+      · exact (ne_of_lt hma he).elim
+      · exact he
+    · intro he
+      exact Or.inr ⟨lt_min hma hmb,he⟩
   have hlex' := D.lexEarlier_iff_right_split_marker (f m) (f a) (f b) hsplit ha' hb'
     (P.mono hab) hbefore.1 hm
   have hE : G.edge 0 m b ↔ K.edge 0 (f m) (f b) := by

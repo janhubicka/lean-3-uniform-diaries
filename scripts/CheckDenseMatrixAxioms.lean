@@ -1045,3 +1045,27 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.countable_support
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_countable_diary
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_finite_diary
+
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.RelIso.conjugate_range
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.good_conjugate
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.labelled_bound_invariant
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.unlabelled_bound_invariant
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.exists_leaf_iso
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.copyAdapter_vertices
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.forgetLabel_vertices
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.forgetLabel_surjective
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.toUnmarked_vertices
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.imageAdapter_vertices
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.range_leaf_projection
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.projected_membership
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.good_projected
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.leaf_labelled_bound
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.leaf_unlabelled_bound
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.leaf_universal_of_iso
+#print axioms ThreeUniformDiaries.DenseMatrix.ReductTransfer.universal_hypergraph_degrees
+
+#print axioms ThreeUniformDiaries.DenseMatrix.finiteMeet_fullTR
+#print axioms ThreeUniformDiaries.DenseMatrix.fullTR_finiteMeet
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_embedding_iff_fullTR
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_unavoidability_fullTR
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_diary_maps_iff_fullTR

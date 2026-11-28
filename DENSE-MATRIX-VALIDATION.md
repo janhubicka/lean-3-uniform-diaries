@@ -1556,3 +1556,51 @@ failures were two elaboration issues in OptimalArityCanonical
 in the simp proof of CountableSupportClosure.lex_pullback. Supply
 explicit types. This is a targeted repair with no change of theorem
 statements. The final axiom and dependency audits remain pending.
+
+### Staged arbitrary universal hypergraph degree theorem
+
+ReductTransfer and ReductCopyAdapters make the final manuscript
+scope explicit. The actual finite copy domains over the leaf subtype
+are equivalent to the existing validated labelled copy and unmarked
+finite leaf-set domains. The projection to Nat gives the exact
+membership condition in a self-embedding range. Transport along the
+leaf-reduct isomorphism by conjugation, and use the exact degree
+formulas. The endpoint universal_hypergraph_degrees concerns ordinary
+induced embeddings and image copies of arbitrary universal unordered
+countable hypergraphs. This stage is not yet compiled. The already
+compiled leaf-reduct degree endpoints are unchanged.
+
+The staged reduct adapters have also been reviewed for dependent
+binder scope and exact Finset.map/image identities against pinned
+Mathlib. These are pre-compilation repairs, not verified endpoints.
+
+### Staged finite full-TR equivalence
+
+FiniteFullTREquivalence makes explicit the finite-source version of
+lem:leafdata. The exact finite support recovers the source graph, and
+its checked canonical full-TR inclusion agrees with the original map
+on every bounded source vertex. Consequently bounded leaf-meet maps
+preserve all mixed numerical meets. The converse follows immediately
+from marker-fixed inducedness and full meet preservation. Add literal
+full-TR finite unavoidability and the equivalence of the precise
+finite map domains coloured in diaries_ramsey. These small adapters
+are staged, pending CI, and avoid redoing the mixed-meet case analysis.
+
+
+## Batch 45: simultaneous canonization compiled; statement-coverage adapters
+
+CI 46179967341 compiled OptimalArityCanonical, including simultaneous
+canonization, exact self-map copy ranges, and no_local_sharp_palette.
+The only reported failures were the remaining simplification of the
+false capped branch in CountableSupportClosure.lex_pullback, and
+unfolding the candidateType projection in OptimalArityTheorem.
+Replace the former by an explicit iff proof and expose the target
+relation maps in the latter. No new combinatorial premise is added.
+All three regressions and the 372-file integrity scan passed.
+Integrate the staged ReductTransfer, ReductCopyAdapters and
+FiniteFullTREquivalence modules (with strict axiom and dependency roots).
+The former make the arbitrary universal hypergraph scope explicit;
+the latter identifies the finite leaf-meet map domain exactly with
+bounded full TR maps, including mixed meets. New adapters await CI.
+No claim of a completed whole-library audit until the integrated
+build and both audits pass. Manuscript unchanged in this batch.

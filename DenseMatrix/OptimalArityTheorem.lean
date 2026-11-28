@@ -59,7 +59,9 @@ theorem candidate_locality {K : Ordered3Graph Nat} {L : FirstOrder.Language}
   have hv := congrFun (congrFun (congrFun hh n) r) v
   change M.RelMap r (fun i => ⟨a.val (u (v i)),a.property.2.1 _⟩) =
     M.RelMap r (fun i => ⟨b.val (u (v i)),b.property.2.1 _⟩) at hv
-  simpa only [candidateDiagram,he] using hv
+  change M.RelMap r (fun i => ⟨a.val (w i),a.property.2.1 _⟩) =
+    M.RelMap r (fun i => ⟨b.val (w i),b.property.2.1 _⟩)
+  simpa only [he] using hv
 
 /-- No relational expansion of arity <= 7 can realize the exact
 unavoidable labelled big Ramsey palette, even just on the finite
