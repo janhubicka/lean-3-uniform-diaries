@@ -40,3 +40,6 @@ import DenseMatrix.UniformTRRamsey
 import DenseMatrix.TRFusion
 import DenseMatrix.OnePointAvoidance
 import DenseMatrix.TypeStabilization
+import DenseMatrix.CanonicalPrefix
+import DenseMatrix.DiaryEnvelopes
+import DenseMatrix.StabilizedDiaryCuts

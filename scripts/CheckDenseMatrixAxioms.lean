@@ -361,3 +361,15 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.chooseStep_good
 #print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.coherent
 #print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.exists_stabilised
+
+#print axioms ThreeUniformDiaries.DenseMatrix.generic_exactTR
+#print axioms ThreeUniformDiaries.DenseMatrix.finiteTR_of_aux_meets
+#print axioms ThreeUniformDiaries.DenseMatrix.singletonEnvelope_finiteTR
+#print axioms ThreeUniformDiaries.DenseMatrix.pointedEnvelope_finiteTR
+#print axioms ThreeUniformDiaries.DenseMatrix.common_one_envelope
+#print axioms ThreeUniformDiaries.DenseMatrix.common_pair_envelope
+#print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.one_from_common
+#print axioms ThreeUniformDiaries.DenseMatrix.TypeStabilization.two_from_common
+#print axioms ThreeUniformDiaries.DenseMatrix.one_agreement_down
+#print axioms ThreeUniformDiaries.DenseMatrix.two_agreement_down
+#print axioms ThreeUniformDiaries.DenseMatrix.diaryCutData_of_profiles

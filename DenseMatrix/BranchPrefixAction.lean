@@ -1,6 +1,6 @@
 import DenseMatrix.FiniteStemMaps
 import DenseMatrix.MappedBranch
-import DenseMatrix.UniversalPrefix
+import DenseMatrix.CanonicalPrefix
 
 /-!
 # Raw vertex action and finite prefix compatibility
@@ -119,50 +119,6 @@ theorem mappedBranch_fixed_prefix (S : HistorySelection) (hs : S.Extends)
     exact enumTower.nodeAt_injective (n+1) (by simpa only [he] using hfinal)
 
 end HistorySelection
-
-/-- Equality of the canonical initial history of two graphs follows
-from equality of increasing triples on the prescribed prefix. -/
-theorem pairHistory_prefix_agree (H K : Ordered3Graph Nat) (n : Nat)
-    (he : ∀ i x y, i < x → x < y → y < n → (H.edge i x y ↔ K.edge i x y))
-    (i x y : Nat) (hi : i ≤ x) (hxy : x < y) (hy : y < n) :
-    pairHistory H i x y = pairHistory K i x y := by
-  induction i generalizing x y with
-  | zero => rfl
-  | succ i ih =>
-    have hix : i < x := by omega
-    have hiy : i < y := hix.trans hxy
-    have hb : edgeBit H i x y = edgeBit K i x y := by
-      classical
-      simp [edgeBit,he i x y hix hxy hy]
-    change (pairHistory H i x y,pairHistory H i i x,pairHistory H i i y,edgeBit H i x y) =
-      (pairHistory K i x y,pairHistory K i i x,pairHistory K i i y,edgeBit K i x y)
-    rw [ih x y hix.le hxy hy,ih i x (le_refl _) hix (hxy.trans hy),
-      ih i y (le_refl _) hiy hy,hb]
-
-theorem oneHistory_prefix_agree (H K : Ordered3Graph Nat) (n : Nat)
-    (he : ∀ i x y, i < x → x < y → y < n → (H.edge i x y ↔ K.edge i x y))
-    (i x : Nat) (hi : i ≤ x) (hx : x < n) :
-    oneHistory H i x = oneHistory K i x := by
-  induction i with
-  | zero => rfl
-  | succ i ih =>
-    have hix : i < x := by omega
-    change (oneHistory H i x,pairHistory H i i x) =
-      (oneHistory K i x,pairHistory K i i x)
-    rw [ih hix.le,pairHistory_prefix_agree H K n he i i x (le_refl _) hix hx]
-
-theorem enumHistory_prefix_agree (H K : Ordered3Graph Nat) (n : Nat)
-    (he : ∀ i x y, i < x → x < y → y < n → (H.edge i x y ↔ K.edge i x y)) :
-    enumHistory H n = enumHistory K n := by
-  have h : ∀ i ≤ n, enumHistory H i = enumHistory K i := by
-    intro i
-    induction i with
-    | zero => intro _; rfl
-    | succ i ih =>
-      intro hi
-      change (enumHistory H i,oneHistory H i i) = (enumHistory K i,oneHistory K i i)
-      rw [ih (by omega),oneHistory_prefix_agree H K n he i i (le_refl _) (by omega)]
-  exact h n (le_refl _)
 
 namespace RawPrefixCone
 

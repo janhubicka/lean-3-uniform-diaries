@@ -520,3 +520,33 @@ lemma, subject to CI and the remaining finite-envelope application.
 No dependency on the archived ATR stabilization. The stage is
 a descendant of ad9d9cb, kept off the active branch while
 CI 46152674546 runs. New endpoint proofs are not yet kernel verified.
+
+## Batch 14: genuine finite envelopes and diary cuts
+
+Exact-head CI 46152674546 (ad9d9cb) compiled ConverseRecursion
+and WedgePicture; all 69 active source files passed the integrity
+scan and both numerical regressions passed. TRAlgebra failed
+on one implicit embedding argument and missing Histories import;
+ConverseAssembly failed only on three wedge-rank rewrites through
+dependent coordinates. This batch repairs those failures, integrates
+the staged bceb585 stabilization work, and adds:
+
+* CanonicalPrefix.lean: move prefix agreement out of the downstream
+  finite-stem geometry module and obtain generic full TR universality
+  with a fixed prefix directly from the compiled UniversalPrefix.
+* DiaryEnvelopes.lean: reuse the local finite singleton/two/three-tail
+  envelope certificates. Their singleton and auxiliary meets imply
+  the exact full meets using the compiled twoMeetLevel_eq_min. The
+  actual equal finite envelope shapes give a common source with two
+  genuine finite TR maps. No old ATR Ramsey conclusion is invoked.
+* StabilizedDiaryCuts.lean: apply the new uniform-profile theorem
+  to those common envelopes, deriving the precise J1--J3 at
+  L_i = F(g(psi(i)-1))+1, including the strict marker bound.
+
+All new declarations await kernel checking. The old envelope lemma
+import closure will be visible in the CI integrity report; an
+interactive exhaustive import traversal hit the tool-call limit.
+No full TR theorem or countable unavoidability claimed verified yet.
+The manuscript's absorption invariant now correctly says that
+full pair states (coordinate prefixes AND word), not words alone,
+classify full pair types (commit 913dfd9). No change to the construction.

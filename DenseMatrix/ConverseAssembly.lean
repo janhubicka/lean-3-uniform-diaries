@@ -94,23 +94,29 @@ theorem converse_reservoir (H K : Ordered3Graph Nat) (a : Nat → Nat)
       refine ⟨hcontain (WedgePicture.pair_mem T (show p ∈ P from
         ⟨i,x,y,hi,hx,hy,hix,hxy,rfl⟩)),?_⟩
       change (wedge3 T).level (WedgeNode.embed T 0 p) = V.levels (i+1)
-      rw [wedge3_rank,hlevel]
-      exact congrArg (fun k : Nat => k+1) (pairTower.nodeAt_ambient_rank _ _)
+      exact (wedge3_rank T 0 p).trans
+        ((congrArg (fun k : Nat => k+1)
+          (show (T 0).level p = a i from pairTower.nodeAt_ambient_rank _ _)).trans
+          (hlevel (i+1)).symm)
     · intro i x hi hx hix
       let p := oneTower.nodeAt (a i) (oneHistory K (a i) (a x))
       apply (ofWedge_one_source V hroot i p).mpr
       refine ⟨hcontain (WedgePicture.one_mem T (show p ∈ Q from
         ⟨i,x,hi,hx,hix,rfl⟩)),?_⟩
       change (wedge3 T).level (WedgeNode.embed T 1 p) = V.levels (i+1)
-      rw [wedge3_rank,hlevel]
-      exact congrArg (fun k : Nat => k+1) (oneTower.nodeAt_ambient_rank _ _)
+      exact (wedge3_rank T 1 p).trans
+        ((congrArg (fun k : Nat => k+1)
+          (show (T 1).level p = a i from oneTower.nodeAt_ambient_rank _ _)).trans
+          (hlevel (i+1)).symm)
     · intro i hi
       let p := enumTower.nodeAt (a i) (enumHistory K (a i))
       apply (ofWedge_enum_source V hroot i p).mpr
       refine ⟨hcontain (WedgePicture.enum_mem T (show p ∈ B from ⟨i,hi,rfl⟩)),?_⟩
       change (wedge3 T).level (WedgeNode.embed T 2 p) = V.levels (i+1)
-      rw [wedge3_rank,hlevel]
-      exact congrArg (fun k : Nat => k+1) (enumTower.nodeAt_ambient_rank _ _)
+      exact (wedge3_rank T 2 p).trans
+        ((congrArg (fun k : Nat => k+1)
+          (show (T 2).level p = a i from enumTower.nodeAt_ambient_rank _ _)).trans
+          (hlevel (i+1)).symm)
 
 /-- The actual finite/infinite converse: no completion or
 prescribed-membership hypothesis remains. -/

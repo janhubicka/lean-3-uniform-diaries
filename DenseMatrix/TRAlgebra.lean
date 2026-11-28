@@ -1,4 +1,5 @@
 import DenseMatrix.DiaryEmbedding
+import DenseMatrix.Histories
 
 /-!
 # Exact full-type-respecting maps and finite restriction algebra
@@ -57,7 +58,7 @@ theorem weaken {H K : Ordered3Graph Nat} {f : Nat → Nat} {n m : Nat}
 
 def embedding {H K : Ordered3Graph Nat} {n : Nat} {f : Nat → Nat}
     (h : ExactTR H K n f) : H.Embedding K :=
-  ⟨f,h.1,fun hab hbc => h.2.2.1 _ _ _ hab hbc⟩
+  ⟨f,h.1,by intro a b c hab hbc; exact h.2.2.1 a b c hab hbc⟩
 
 theorem typeRespecting {H K : Ordered3Graph Nat} {n : Nat} {f : Nat → Nat}
     (h : ExactTR H K n f) : h.embedding.TypeRespecting := by
