@@ -709,3 +709,18 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.flipImage_data
 #print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.flipImage_exactTR
 #print axioms ThreeUniformDiaries.DenseMatrix.countable_flip_absorption
+
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.ge_three
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.leaf_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.one_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.two_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.source_roles
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.one_reflect
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.two_reflect
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.one_meet
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.two_meet
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.lex_marker
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.permitted
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.roleDiary
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.is_flip
+#print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.exactTR

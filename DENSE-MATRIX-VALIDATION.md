@@ -957,3 +957,17 @@ reported failures are redundant simp calls and a shadowed lemma
 in AbsorptionMap, and extra parentheses / a substituted marker
 index in DiaryIncidenceEmbedding. Both repaired. AbsorptionMeets
 and AbsorptionIntoFlip were blocked, not verified.
+
+### Staged countable preembedding pullback
+
+PreembeddingPullback.lean proves the literal pullback graph is a
+RoleDiary and a flip of the source. The proof does not import
+the old support-completion construction. Each proper ambient
+leaf meet has a retained first differing test (selected split
+and marker zero, selected pair split, or marker one); capped
+meets use the bound. Exact pullback leaf meets then prove the
+role axioms and lex-marker formulas, and the verified leaf-meet
+embedding lemma gives exact full TR. Both is_flip and exactTR
+are implemented with the actual preembedding hypotheses.
+Awaiting kernel checking. This is a staged descendant, not an
+additional active CI trigger.

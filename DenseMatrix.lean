@@ -73,3 +73,4 @@ import DenseMatrix.FlipOrientations
 import DenseMatrix.BlockSplitClasses
 import DenseMatrix.DiaryIncidenceEmbedding
 import DenseMatrix.AbsorptionIntoFlip
+import DenseMatrix.PreembeddingPullback
