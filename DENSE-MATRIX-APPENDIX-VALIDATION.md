@@ -222,3 +222,17 @@ reducible and include the geometric hypothesis. Integrate the new
 ProjectedLabels module (sign preservation, normalized marker words,
 actual pair word at every selected cut, continuation and ordinary
 edge bits). These later proofs remain pending compilation.
+
+### Staged actual selected split events and capped end states
+
+ProjectedSplits identifies the oldClass and oldPair of each actual
+projected active label/pair with its selected state. It transfers
+faithfulness to actual block states, uses the existing designated
+first-bit event availability lemmas to choose both kinds of splits,
+and checks exact incidence on every active leaf or pair. For capped
+meets, the common first terminal has continuation bit zero, and the
+equal projected column of the second endpoints gives equal end states.
+This removes the additional capped-refinement obligation at the
+abstract state level. These proofs await Lean and still require
+transport from the selected block length to the actual event index,
+the anchored past-prefix cases and assembly of the full map.
