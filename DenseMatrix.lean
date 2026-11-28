@@ -108,3 +108,4 @@ import DenseMatrix.OptimalArityRealization
 import DenseMatrix.OptimalArityCanonical
 import DenseMatrix.OptimalArityTheorem
 import DenseMatrix.CountableSupportCore
+import DenseMatrix.CountableSupportClosure

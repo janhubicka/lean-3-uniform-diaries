@@ -80,7 +80,9 @@ run_cmd do
     `ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.bigRamsey,
     `ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.expanded_ramsey,
     `ThreeUniformDiaries.DenseMatrix.OptimalArity.actual_witness_pair,
-    `ThreeUniformDiaries.DenseMatrix.OptimalArity.no_arity_seven_bigRamsey
+    `ThreeUniformDiaries.DenseMatrix.OptimalArity.no_arity_seven_bigRamsey,
+    `ThreeUniformDiaries.DenseMatrix.CountableSupport.countable_support,
+    `ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_countable_diary
   ]
   for n in roots do
     unless (env.find? n).isSome do

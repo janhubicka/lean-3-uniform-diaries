@@ -1488,3 +1488,16 @@ under the induced pullback. The RoleDiary assembly and resulting exact
 leaf-reduct existence statement remain to be added. This is staged off
 the active validation branch and awaits CI. No reuse of old countable
 Ramsey or degree endpoints.
+
+### Staged countable support closure and exact leaf reduct
+
+CountableSupportClosure now assembles all V/E/S clauses. A retained
+split has a term witness of the correct arity; the other term shapes
+are excluded by the ambient roles and S1/S2. Both witnesses lift to
+the increasing enumeration and the actual exact meets. Lexicographic
+marker orientation follows from the retained singleton split bit.
+The endpoint countable_support includes the exact full TR inclusion
+and exact selected leaves. exists_countable_diary instantiates it on
+the new universal block embedding, giving a surjective ordered
+leaf-reduct embedding for every countable input. Both await CI;
+the finite existence endpoint via the new block remains separate.

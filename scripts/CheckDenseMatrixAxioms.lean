@@ -1032,3 +1032,15 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.two_reflect
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exact_one
 #print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exact_two
+
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.one_witness_in
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.two_witness_in
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.leaf_preimage
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.one_witness_pullback
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.two_witness_pullback
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.lex_pullback
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.permitted_pullback
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.roleDiary
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exactTR
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.countable_support
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_countable_diary
