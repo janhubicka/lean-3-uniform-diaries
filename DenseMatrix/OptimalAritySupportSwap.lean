@@ -59,7 +59,7 @@ theorem singleton_formula (reverse : Bool) (a b : Nat)
   · rw [if_neg (ne_of_lt h),min_eq_left h.le]
     exact singleton_meet reverse a b ha h hb'
   · subst b
-    simp only [if_pos rfl,singleton_meet_self]
+    simp [singleton_meet_self]
   · rw [if_neg (ne_of_gt h),min_eq_right h.le,singleton_meet_symm (graph reverse) a b]
     exact singleton_meet reverse b a hb h ha'
 

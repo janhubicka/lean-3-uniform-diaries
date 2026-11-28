@@ -1462,3 +1462,16 @@ actual witness and final no_arity_seven_bigRamsey endpoints to the
 proof-term dependency audit. No new endpoint claimed verified until
 CI succeeds. Manuscript commit 7366b14 clarifies that the candidate
 language may be infinite and handles repeated-position tuples.
+
+
+## Batch 41: BRS and genuine finite optimal-arity witnesses compiled
+
+CI 46178420253 compiled BigRamseyStructure (including bigRamsey,
+expansion_count_exact and expanded_ramsey), OptimalArityFiniteBlock,
+and the shared FiniteTRTests transport. All three finite regressions
+and the 369-file integrity audit passed. The only reported compiler
+failure was the self-case of singleton_formula in
+OptimalAritySupportSwap: simplification left an if True expression.
+Close it with simp. Downstream proper-type, realization and final
+candidate-language modules were blocked; no final optimal-arity
+claim or integrated axiom-audit claim yet.
