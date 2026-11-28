@@ -1,4 +1,5 @@
 import DenseMatrix.FiniteLocalSupport
+import ThreeUniformDiaries.DiaryFiniteLeafMeetOnlySelectedLeaves
 import DenseMatrix.PreembeddingPullback
 import Mathlib.Data.Nat.Nth
 

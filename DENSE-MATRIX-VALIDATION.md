@@ -1510,3 +1510,19 @@ in place of the old shifted-seed existence theorem. This now covers the
 finite part of thm:exist by precisely the manuscript's universal-block
 plus support restriction route. No older Ramsey, absorption, or exact
 leaf-reduct existence theorem is imported. Pending CI.
+
+
+## Batch 42: integrate arbitrary support closure and exact existence
+
+CI 46178772887 compiled OptimalAritySupportSwap, including all
+support-term comparisons and the proper-support order theorem. The
+only reported errors in OptimalArityProperTypes were substitution of
+the wrong variable by rintro rfl, removing k. Use subst x explicitly.
+Integrate the staged CountableSupportCore, CountableSupportClosure and
+FiniteLeafReductExistence modules. These fill the statement-audit gap
+for the arbitrary countable support part of lem:support and the exact
+finite/countable leaf reduct in thm:exist by the new block construction.
+This coverage is implemented but not yet compiled. Manuscript commit
+77ae525 clarifies infinite enumeration and capped meet retention.
+The full BRS module compiled in batch 40; the final optimal arity
+endpoint and fresh integrated axiom/dependency audit remain pending.

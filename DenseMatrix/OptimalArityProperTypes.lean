@@ -15,7 +15,8 @@ theorem swap_small_eq (x k : Nat) (hk : k < 28) :
     have he := congrArg swapVertex h
     rw [swap_involutive,swap_fixed k (Or.inl hk)] at he
     exact he
-  · rintro rfl
+  · intro he
+    subst x
     exact swap_fixed k (Or.inl hk)
 
 theorem swap_leaf_eq (x k : Nat) (hk : 29 < k) :
@@ -25,7 +26,8 @@ theorem swap_leaf_eq (x k : Nat) (hk : 29 < k) :
     have he := congrArg swapVertex h
     rw [swap_involutive,swap_fixed k (Or.inr hk)] at he
     exact he
-  · rintro rfl
+  · intro he
+    subst x
     exact swap_fixed k (Or.inr hk)
 
 theorem swap_one_role (x : Nat) :
