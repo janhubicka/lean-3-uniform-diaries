@@ -70,3 +70,6 @@ import DenseMatrix.AbsorptionMap
 import DenseMatrix.AbsorptionMeets
 import DenseMatrix.FlipPartitions
 import DenseMatrix.FlipOrientations
+import DenseMatrix.BlockSplitClasses
+import DenseMatrix.DiaryIncidenceEmbedding
+import DenseMatrix.AbsorptionIntoFlip

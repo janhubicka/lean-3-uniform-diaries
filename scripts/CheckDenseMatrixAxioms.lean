@@ -690,3 +690,22 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.pairClass_of_meet
 #print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.pair_orientation
 #print axioms ThreeUniformDiaries.DenseMatrix.FlipPartitions.exists_orientations
+
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.oneClass_at_event
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.pairClass_at_event
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.oneClass_at_designated
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.pairClass_at_designated
+#print axioms ThreeUniformDiaries.DenseMatrix.DiaryIncidenceEmbedding.marker_role_one
+#print axioms ThreeUniformDiaries.DenseMatrix.DiaryIncidenceEmbedding.marker_role_two
+#print axioms ThreeUniformDiaries.DenseMatrix.DiaryIncidenceEmbedding.marker_complement
+#print axioms ThreeUniformDiaries.DenseMatrix.DiaryIncidenceEmbedding.edge_cases
+#print axioms ThreeUniformDiaries.DenseMatrix.DiaryIncidenceEmbedding.role_iff_of_forward
+#print axioms ThreeUniformDiaries.DenseMatrix.DiaryIncidenceEmbedding.induced
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.stateOrientation_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.undo_incidence
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.flipImage_one
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.flipImage_two
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.flipImage_sign
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.flipImage_data
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.flipImage_exactTR
+#print axioms ThreeUniformDiaries.DenseMatrix.countable_flip_absorption

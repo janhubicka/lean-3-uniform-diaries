@@ -910,3 +910,19 @@ axioms and exact meets, not a stronger hypothesis on the target.
 These proofs await CI. The final oriented-map inducedness and
 pullback construction remain. Staged to avoid restarting CI
 46167310403.
+
+### Staged final countable flip absorption endpoint
+
+BlockSplitClasses.lean identifies the affected class of every
+real split with its prefix key. DiaryIncidenceEmbedding.lean
+derives inducedness from the exact V/E permitted-edge cases.
+AbsorptionIntoFlip.lean chooses the state orientation by the
+orientation of the actual designated target pair event, undoes
+both split orientations and the common marker orientation,
+proves inducedness into the specified flip, and uses the leaf
+meet lemma to obtain the full ExactTR embedding. The endpoint
+countable_flip_absorption has only the literal diary and flip
+hypotheses. This is the complete intended countable proof
+implementation, not a kernel-verified result. The finite
+absorption interface and preembedding pullback still need
+implementation, as do the final BRD/BRS applications.
