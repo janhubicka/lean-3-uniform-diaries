@@ -77,3 +77,4 @@ import DenseMatrix.PreembeddingPullback
 import DenseMatrix.BlockUniversality
 import DenseMatrix.UnorderedCore
 import DenseMatrix.CountableUnavoidability
+import DenseMatrix.FiniteDiaryBridge

@@ -1004,3 +1004,18 @@ countable unavoidability proof implementation is complete,
 subject to kernel checking. Finite-source extension, finite
 support classification, exact BRDs and BRS still need the
 new proof-path assembly. No manuscript edits.
+
+### Staged finite diary bridge
+
+FiniteDiaryBridge.lean reuses the bounded finite V/E/S interface,
+local finite support extraction, exact local singleton/auxiliary
+meet certificates, and previously established finite-to-countable
+completion. It converts the local finite certificate to actual
+full TR via exact numerical meets, then proves finite unavoidability
+from the NEW countable endpoint. The canonical finite support
+inclusion is full TR, not only a leaf-preembedding. These adapters
+are pending CI. The imported finite completion/support closure
+is intentionally reused instead of duplicating the prior local
+proofs; the expanded dependency closure must be checked before
+crediting these results as verified on the new branch. No old
+BRD endpoint or old Ramsey theorem is imported directly.

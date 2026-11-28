@@ -740,3 +740,10 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.preembedding_in_universal_range
 #print axioms ThreeUniformDiaries.DenseMatrix.countable_unavoidability
 #print axioms ThreeUniformDiaries.DenseMatrix.block_universal_range
+
+#print axioms ThreeUniformDiaries.DenseMatrix.finiteAux_to_fullTR
+#print axioms ThreeUniformDiaries.DenseMatrix.exactTR_roles
+#print axioms ThreeUniformDiaries.DenseMatrix.finiteMeet_postcomp
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_countable_completion
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_unavoidability
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_support_fullTR
