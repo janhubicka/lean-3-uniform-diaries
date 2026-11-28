@@ -250,9 +250,9 @@ theorem pair_step {H : Ordered3Graph Nat} (D : RoleDiary H)
 
 /-- The number of genuine pair splits of a selected support is at
 most the number of unordered pairs of its leaves. -/
-theorem pair_split_bound {H : Ordered3Graph Nat} (D : RoleDiary H)
+theorem pair_split_bound_strong {H : Ordered3Graph Nat} (D : RoleDiary H)
     (L : Finset Nat) (hL : ∀ x ∈ L, IsLeaf H x) :
-    (twoEvents H L).card ≤ L.card.choose 2 := by
+    (twoEvents H L).card ≤ L.card.choose 2 - 1 := by
   classical
   let P := finiteOrderedLeafPairs L
   let rank := fun p : Nat × Nat => Nat.pair p.1 p.2
@@ -309,7 +309,20 @@ theorem pair_split_bound {H : Ordered3Graph Nat} (D : RoleDiary H)
   have hp : P.card = L.card.choose 2 := by
     exact Finset.card_product_filter_lt L
   rw [hp] at hc
-  omega
+  change (reps P rank (R (endCut L))).card =
+    (reps P rank (R 3)).card + (twoEvents H L).card at h
+  by_cases hP : P.Nonempty
+  · obtain ⟨p,hp'⟩ := hP
+    obtain ⟨r,hr,_⟩ := representative P rank (R 3) (heq 3) p hp'
+    have hpos := Finset.card_pos.mpr (show (reps P rank (R 3)).Nonempty from ⟨r,hr⟩)
+    omega
+  · have hzero : P.card = 0 := Finset.card_eq_zero.mpr (Finset.not_nonempty_iff_eq_empty.mp hP)
+    omega
+
+theorem pair_split_bound {H : Ordered3Graph Nat} (D : RoleDiary H)
+    (L : Finset Nat) (hL : ∀ x ∈ L, IsLeaf H x) :
+    (twoEvents H L).card ≤ L.card.choose 2 :=
+  (pair_split_bound_strong D L hL).trans (Nat.sub_le _ _)
 
 end SharpSplitCounts
 end ThreeUniformDiaries.DenseMatrix

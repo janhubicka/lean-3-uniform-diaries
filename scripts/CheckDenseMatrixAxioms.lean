@@ -1130,3 +1130,6 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafRecursion.counts_at_seven
 #print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafRecursion.count_total
 #print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafRecursion.labelled_total
+
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.pair_split_bound_strong
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_pair_split_bound_strong

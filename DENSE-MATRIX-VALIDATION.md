@@ -1722,3 +1722,8 @@ multiplication by 6. The computation has not yet passed Lean, and
 its equivalence to genuineDiaryTypes still needs a formal bijection.
 Do not claim that the numerical BRD example itself is certified
 from these computation lemmas alone.
+
+The pair bound is sharpened further to binomial(m,2)-1 with truncated
+subtraction: a nonempty pair set already has an initial class. This
+supports the seven-event bound used by the three-leaf recursion.
+The manuscript's weaker bound follows immediately. Pending CI.

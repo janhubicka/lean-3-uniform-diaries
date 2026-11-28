@@ -156,5 +156,25 @@ theorem finite_sharp_size_bound {H : Ordered3Graph Nat} {n : Nat}
   obtain ⟨hc1,hc2⟩ := finite_sharp_split_counts D hn
   omega
 
+/-- The initial pair partition already has at least one class
+whenever there is a pair, so one may subtract one from the
+general binomial bound (truncated at zero). -/
+theorem finite_pair_split_bound_strong {H : Ordered3Graph Nat} {n : Nat}
+    (D : FiniteRoleDiaryBlock H n) (hn : 3 ≤ n) :
+    (frameTwoSplits H n).card ≤ (frameLeaves H n).card.choose 2 - 1 := by
+  classical
+  obtain ⟨K,E,f,F⟩ := finite_countable_completion D
+  let L := (frameLeaves H n).image f
+  have hL (x : Nat) (hx : x ∈ L) : IsLeaf K x := by
+    obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp hx
+    have hh := (mem_frameLeaves H n u).mp hu
+    exact (F.leaf_iff u hh.1 hh.2.1).mpr hh.2.2
+  have hcard : L.card = (frameLeaves H n).card :=
+    Finset.card_image_of_injective _ F.strictMono.injective
+  have h2 := (finite_event_images D hn E F).2
+  have hc := pair_split_bound_strong E L hL
+  rw [← h2,Finset.card_image_of_injective _ F.strictMono.injective,hcard] at hc
+  exact hc
+
 end SharpSplitCounts
 end ThreeUniformDiaries.DenseMatrix
