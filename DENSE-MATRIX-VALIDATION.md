@@ -1036,3 +1036,18 @@ endpoint was not yet reached. Integrate the staged finite
 completion/support adapter in this run. Check its enlarged
 dependency closure, rather than assuming that the previous
 finite results are already validated on the new branch.
+
+## Batch 29 (staged): canonical finite support shapes
+
+FiniteSupportShapes.lean uses a literal bounded padded Boolean
+table rather than the old ATR marked-family code. Proves recovery
+of all actual source leaves from its support, uniqueness of
+increasing finite enumerations, exact recovery of a finite source
+by its image support, and invariance of the literal finite support
+graph under a full-TR map. The local finite image equality and
+support functoriality theorems are reused; no old Ramsey or
+degree endpoint is directly invoked. Awaiting CI.
+Manuscript commit 1d527b8 clarifies the first-bit event argument
+and the canonical partition proof via a surjective finite
+diary-type map, and explicitly orders pair features by successive
+bits. No change to theorem statements.

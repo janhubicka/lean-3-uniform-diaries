@@ -78,3 +78,4 @@ import DenseMatrix.BlockUniversality
 import DenseMatrix.UnorderedCore
 import DenseMatrix.CountableUnavoidability
 import DenseMatrix.FiniteDiaryBridge
+import DenseMatrix.FiniteSupportShapes

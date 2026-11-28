@@ -747,3 +747,14 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.finite_countable_completion
 #print axioms ThreeUniformDiaries.DenseMatrix.finite_unavoidability
 #print axioms ThreeUniformDiaries.DenseMatrix.finite_support_fullTR
+
+#print axioms ThreeUniformDiaries.DenseMatrix.mem_frameLeaves
+#print axioms ThreeUniformDiaries.DenseMatrix.support_size_bound
+#print axioms ThreeUniformDiaries.DenseMatrix.shapeGraph_support
+#print axioms ThreeUniformDiaries.DenseMatrix.frameLeaves_image_support
+#print axioms ThreeUniformDiaries.DenseMatrix.increasing_enum_unique
+#print axioms ThreeUniformDiaries.DenseMatrix.support_index_range
+#print axioms ThreeUniformDiaries.DenseMatrix.support_enum_of_range
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_graph_eq_of_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_support_recovers_source
+#print axioms ThreeUniformDiaries.DenseMatrix.supportShape_image
