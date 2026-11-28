@@ -58,3 +58,4 @@ import DenseMatrix.AbsorptionLabels
 import DenseMatrix.AbsorptionInvariant
 import DenseMatrix.RefinementCuts
 import DenseMatrix.BlockFrontiers
+import DenseMatrix.AbsorptionRealization

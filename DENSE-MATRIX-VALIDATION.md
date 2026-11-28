@@ -791,3 +791,26 @@ are retained explicitly. The coordinate signature consequence
 is a direct corollary. These are actual proof implementations
 awaiting CI. Still need the physical-cut/phase assembly of
 PartitionSchedule for blockGraph and the absorption realization.
+
+## Batch 22: verified stabilization and absorption-state induction
+
+CI 46156371859 (dfa2fc0) compiled TypeStabilization,
+StabilizedDiaryCuts, BlockEndClasses, AbsorptionLabels and
+AbsorptionInvariant. In particular the entire countable
+stabilization and exact classification by recursively assigned
+table/full-pair state are kernel checked. The integrity scan of
+121 active files and all three numerical regressions passed.
+The sole reported compilation error was the definitional
+projection of blockCode.code in BlockEventData.vertex_same_block.
+It is repaired with an explicit change and transitivity of Iff.
+Integrate staged RefinementCuts and BlockFrontiers.
+
+AbsorptionRealization.lean proves persistence of the literal
+tables and words through arbitrary later stages, reads a column
+of the actual completed label, derives the completed lex sign
+from the source first singleton split with the common flip,
+recovers all earlier actual pair words, and obtains ordinary
+leaf-edge preservation by reading the column appended at a
+coding leaf. New endpoints await CI. The physical-cut assembly
+of the schedule, selected split images, and final exact-meet
+and flip pullback arguments remain. No main branch or TeX edits.

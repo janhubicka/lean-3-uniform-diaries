@@ -265,8 +265,9 @@ theorem vertex_same_block {n : Nat} (x y : Event (n+3)) :
     vertex ⟨n,x⟩ < vertex ⟨n,y⟩ ↔ eventCode (n+3) x < eventCode (n+3) y := by
   have h := blockCode.index_same_grade x y
   change blockCode.index ⟨n,x⟩+3 < blockCode.index ⟨n,y⟩+3 ↔ _
-  rw [← h]
-  omega
+  change blockCode.index ⟨n,x⟩ < blockCode.index ⟨n,y⟩ ↔ eventCode (n+3) x < eventCode (n+3) y at h
+  exact (show blockCode.index ⟨n,x⟩+3 < blockCode.index ⟨n,y⟩+3 ↔
+    blockCode.index ⟨n,x⟩ < blockCode.index ⟨n,y⟩ from by omega).trans h
 
 theorem vertex_ge_three (e : AllEvents) : 3 ≤ vertex e := by
   unfold vertex

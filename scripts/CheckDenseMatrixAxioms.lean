@@ -583,3 +583,14 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.oldPair_three_iff
 #print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.pastPair_iff
 #print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.pastPair_coordinates
+
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.stages_table_restrict
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.stages_word_restrict
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.completed_truncate
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.completed_column
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.columnLex_first
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.one_column_first
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.completed_sign
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.completed_word_at_code
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.completed_word_at_cut
+#print axioms ThreeUniformDiaries.DenseMatrix.AbsorptionLabels.completed_normalEdge
