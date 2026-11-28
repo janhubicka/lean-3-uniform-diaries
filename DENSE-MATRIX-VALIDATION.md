@@ -733,3 +733,23 @@ partition signatures agree with block states and instantiate
 PartitionSchedule, and to prove the flip absorption recursion.
 New code pending CI. The full integrated axiom audit remains
 outstanding; do not infer it from the compiled TR endpoint.
+
+### Staged absorption-label induction
+
+AbsorptionLabels.lean defines the actual recursive label tables
+and pair words for arbitrary orientations. The split class is
+identified directly by sharing the source type of a positive
+incidence (rather than choosing a separate witness); the pair
+orientation is an arbitrary function of the block and its full
+state. The next-block equality lemmas are literal product and
+word-append equalities. AbsorptionInvariant.lean proves the
+simultaneous intended classification of active source singleton
+types by tables and full pair types by state triples. It also
+gives the permitted-prefix, extension, marker-bit and final-label
+identities. These are implementations awaiting CI. They are
+independent of the actual BlockGraph/PartitionSchedule assembly.
+Remaining absorption work: lex compatibility of the evolving
+prefixes, realization of words by completed labels, availability
+and the exact image incidences and meet checks. This is not
+a claim of verified flip absorption. Staged while CI 46156139506
+runs; no active CI restart.

@@ -54,3 +54,5 @@ import DenseMatrix.GradedEnumeration
 import DenseMatrix.BlockEventData
 import DenseMatrix.RoleEdgeTable
 import DenseMatrix.BlockGraph
+import DenseMatrix.AbsorptionLabels
+import DenseMatrix.AbsorptionInvariant
