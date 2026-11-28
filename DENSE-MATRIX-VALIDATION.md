@@ -201,3 +201,37 @@ an arbitrary expansion embedding lifts.
 
 All new proofs pending CI. No manuscript or main-branch changes.
 Main-text percentages exclude the infinite-dimensional appendix.
+
+## Batch 5
+
+Manuscript main-dense-matrix.tex commit 5227cfcd15c574c725d2a970e4726fa6d16fc835
+(blob 4bf2f94b1d507e002b0139f0023f4b5136ae44de) factors the
+exact-meet arguments through Observation obs:tr-agreement:
+an ordered induced map preserving forward type agreement at selected
+cuts is exactly meet preserving. The branch, universal branch and
+leafdata proofs now share that elementary observation. No theorem
+hypotheses weakened, no appendix or original main.tex changes.
+
+New DiaryEmbedding.lean follows the simplified leafdata argument:
+all mixed singleton and pair comparisons reduce to role edges and
+the marker-zero incidence, so the full-meet conclusion follows
+from the already compiled MeetBridge. The same module proves
+uniqueness of the diary map from the leaf restriction. This is
+new code, not an imported old lower-bound proof.
+
+TowerSelectors.lean extracts total selectors from the genuine
+Milliken StrongSubtree API. At selected parents use successor_unique,
+outside the carrier extend arbitrarily; restriction to the
+prescribed immediate successor guarantees injectivity. The
+canonical maps use only selected parents, as shown by induction.
+The remaining geometric work is the wedge/vector translation,
+finite meet-closed completion, finite converse and composition.
+
+Added independent Python recursion for the three-leaf counting
+example: both the edge and non-edge yield [34,7,6,7,6,34] = 94
+unlabelled diaries (564 marked). The independent computation
+was checked locally; it is not a Lean proof of the finite count
+or the BRD theorem.
+
+The fourth CI was still running when these files were prepared.
+No new kernel verification is asserted until the new batch runs.

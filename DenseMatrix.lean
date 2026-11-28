@@ -12,3 +12,5 @@ import DenseMatrix.DiarySupport
 import DenseMatrix.HistoryTower
 import DenseMatrix.MappedBranch
 import DenseMatrix.DiarySupportTransport
+import DenseMatrix.DiaryEmbedding
+import DenseMatrix.TowerSelectors
