@@ -1156,3 +1156,19 @@ relational language of bounded support-term comparisons and incidence
 tests, matching the staged SupportTestLift interface. It uses the
 same arity bound and theorem statements. No TeX build of this edit
 has been performed.
+
+## Batch 32: repair finite shape recovery and marking cardinality
+
+CI 46170958051 compiled CanonicalTypeTransfer and ExactTypeDegrees,
+and the finite bridge again. All three numerical regressions and
+the 745-file integrity audit passed. Reported errors: finite-support
+graph equality needed explicit cardinality transport and a general
+graph extensionality lemma; the two calls to finite_graph_eq_of_prefix
+needed the finite bound explicitly. MarkedTypeTransfer needed an
+explicit product type in congrArg. Replace the dependent sigma-sum
+proof in FiniteMarkingTorsor with Mathlib's actual
+Finset.card_eq_sum_card_fiberwise (verified signature at pinned
+mathlib revision). Integrate staged SupportTestLift and source-import
+provenance diagnostics. The previously green 7409444 baseline
+remains the last fully audited integrated build. Track E endpoints
+not claimed verified until this build passes.

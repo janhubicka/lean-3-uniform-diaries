@@ -41,6 +41,16 @@ noncomputable def supportShape (H : Ordered3Graph Nat) (L : Finset Nat)
   (⟨(finiteLeafMeetSupport H L).card,by omega⟩,
     shapeCode (finiteSupportGraph H (finiteLeafMeetSupport H L)) M)
 
+theorem graph_eq_of_edges {H K : Ordered3Graph Nat}
+    (h : ∀ x y z, H.edge x y z ↔ K.edge x y z) : H = K := by
+  cases H with
+  | mk e =>
+    cases K with
+    | mk e' =>
+      congr
+      funext x y z
+      exact propext (h x y z)
+
 theorem shapeGraph_support (H : Ordered3Graph Nat) (L : Finset Nat)
     (M : Nat) (hM : (finiteLeafMeetSupport H L).card ≤ M) :
     boundedShapeGraph (supportShape H L M hM) =
@@ -56,14 +66,11 @@ theorem shapeGraph_support (H : Ordered3Graph Nat) (L : Finset Nat)
       simpa [shapeCode,edgeBit] using h
     · intro h
       have hb := finiteSupportGraph_edge_ordered H S i j k h
-      exact ⟨by omega,by omega,by omega,by simp [shapeCode,edgeBit,h]⟩
-  cases hG : boundedShapeGraph (supportShape H L M hM) with
-  | mk e =>
-    cases hG' : G with
-    | mk e' =>
-      congr
-      funext i j k
-      exact propext (by simpa [hG,hG'] using he i j k)
+      have hSM : S.card ≤ M := hM
+      have hk : k < M := hb.2.2.trans_le hSM
+      exact ⟨hb.1.trans (hb.2.1.trans hk),hb.2.1.trans hk,hk,
+        by simp [shapeCode,edgeBit,h]⟩
+  exact graph_eq_of_edges he
 
 theorem frameLeaves_image_support {H : Ordered3Graph Nat} (D : RoleDiary H)
     (L : Finset Nat) (hL : ∀ u ∈ L, IsLeaf H u) :
@@ -196,7 +203,7 @@ theorem finite_support_recovers_source {H K : Ordered3Graph Nat} {n : Nat}
   have hr : (Finset.range n).image f = S :=
     E.range_eq_image_leafMeetSupport D hn (frameLeaves H n) (mem_frameLeaves H n)
   obtain ⟨hc,he⟩ := support_enum_of_range S n f E.strictMono hr
-  refine ⟨hc,finite_graph_eq_of_prefix ?_ ?_ ?_⟩
+  refine ⟨hc,finite_graph_eq_of_prefix (n := n) ?_ ?_ ?_⟩
   · intro x y z hh
     have ht := finiteSupportGraph_edge_ordered K S x y z hh
     exact ⟨ht.1,ht.2.1,by omega⟩
@@ -227,7 +234,7 @@ theorem supportShape_image {H K : Ordered3Graph Nat} {f : Nat → Nat}
     (fun i j hij hj => finiteSupportIndex_strictMono T i j hij (by omega))
     (fun i j hij hj => E.1 (finiteSupportIndex_strictMono S i j hij hj))
     (by rw [← hcard,support_index_range]) hRange
-  refine ⟨hcard.symm,finite_graph_eq_of_prefix ?_ ?_ ?_⟩
+  refine ⟨hcard.symm,finite_graph_eq_of_prefix (n := S.card) ?_ ?_ ?_⟩
   · exact finiteSupportGraph_edge_ordered H S
   · intro x y z hh
     have ht := finiteSupportGraph_edge_ordered K T x y z hh

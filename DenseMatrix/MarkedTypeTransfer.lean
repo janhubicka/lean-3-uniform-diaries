@@ -44,8 +44,8 @@ theorem canonical (good : Set X → Prop)
   obtain ⟨Z,hZ,hmono⟩ := hc (Fintype.card C) hC (fun x => e (v x))
   refine ⟨{p | p.val.1 ∈ Z},⟨Z,hZ,rfl⟩,?_⟩
   intro p hp q hq he
-  have hi : τ p.val.1 = τ q.val.1 := congrArg Prod.fst he
-  have hj : p.val.2 = q.val.2 := congrArg Prod.snd he
+  have hi : τ p.val.1 = τ q.val.1 := congrArg (fun z : I × J => z.1) he
+  have hj : p.val.2 = q.val.2 := congrArg (fun z : I × J => z.2) he
   have h := e.injective (hmono p.val.1 hp q.val.1 hq hi)
   have hp' : P (τ p.val.1) q.val.2 := by rw [← hj]; exact p.property
   have hv' := congrFun h q.val.2

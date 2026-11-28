@@ -65,25 +65,8 @@ theorem presentation_partition {I : Type*} [Fintype I] {m : Nat}
   have hd (d : I) : d ∈ D ↔ Nonempty (Markings A (presentation d)) := by simp [D]
   refine ⟨P,D,hp,hd,?_⟩
   have hu : ∀ d ∈ D, presentation d ∈ P := fun d h => (hp _).mpr ((hd _).mp h)
-  let e : ↥D ≃ (Σ B : ↥P, ↥(D.filter (fun d => presentation d = B.val))) :=
-    { toFun := fun d => ⟨⟨presentation d.val,hu d.val d.property⟩,
-        ⟨d.val,Finset.mem_filter.mpr ⟨d.property,rfl⟩⟩⟩
-      invFun := fun b => ⟨b.2.val,(Finset.mem_filter.mp b.2.property).1⟩
-      left_inv := by intro d; rfl
-      right_inv := by
-        rintro ⟨⟨B,hB⟩,⟨d,hd'⟩⟩
-        have h := (Finset.mem_filter.mp hd').2
-        subst B
-        rfl }
-  calc
-    D.card = Fintype.card ↥D := by simp
-    _ = Fintype.card (Σ B : ↥P, ↥(D.filter (fun d => presentation d = B.val))) :=
-      Fintype.card_congr e
-    _ = ∑ B : ↥P, (D.filter (fun d => presentation d = B.val)).card := by
-      rw [Fintype.card_sigma]
-      simp
-    _ = ∑ B ∈ P, (D.filter (fun d => presentation d = B)).card := by
-      rw [Finset.sum_coe_sort]
+  exact Finset.card_eq_sum_card_fiberwise (f := presentation) (s := D) (t := P)
+    (fun d hd => hu d hd)
 
 end FiniteMarkingTorsor
 end ThreeUniformDiaries.DenseMatrix
