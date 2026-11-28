@@ -150,6 +150,7 @@ theorem good_projected {K : Ordered3Graph Nat} {X Y : Type*}
       rwa [hV]
     · intro hy
       refine ⟨e.symm y,?_,e.apply_symm_apply y⟩
+      change ∀ w ∈ W y, w ∈ Set.range (relSelfOfLeaf f).toFun at hy
       have hh := (projected_membership f (W y)).mpr hy
       have hv := hV (e.symm y)
       rw [Equiv.apply_symm_apply] at hv
@@ -170,7 +171,7 @@ theorem good_projected {K : Ordered3Graph Nat} {X Y : Type*}
 
 theorem leaf_labelled_bound {K : Ordered3Graph Nat} (D : RoleDiary K)
     (hu : UniversalRange K {x | IsLeaf K x}) (m : Nat) (A : Presentation m) (d : Nat) :
-    ExactTypeDegrees.IsBound (good (leafRel K) (vertices (A := A))) d ↔
+    ExactTypeDegrees.IsBound (good (leafRel K) (vertices (R := leafRel K) (A := A))) d ↔
       (genuineDiaryTypes m A).card * Fintype.card (Aut A) ≤ d := by
   have h := bound_equiv (copyAdapter K m A) _ _
     (good_projected (copyAdapter K m A) labelledVertices vertices copyAdapter_vertices) d
@@ -203,7 +204,7 @@ induced labelled copies and unlabelled image copies. -/
 theorem universal_hypergraph_degrees (H : Ordered3Graph Nat)
     (hu : Nonempty (UnorderedMap markerGeneric.graph H))
     (m : Nat) (A : Presentation m) (d : Nat) :
-    (ExactTypeDegrees.IsBound (good (symmetricEdge H) (vertices (A := A))) d ↔
+    (ExactTypeDegrees.IsBound (good (symmetricEdge H) (vertices (R := symmetricEdge H) (A := A))) d ↔
       (genuineDiaryTypes m A).card * Fintype.card (Aut A) ≤ d) ∧
     (ExactTypeDegrees.IsBound (good (symmetricEdge H)
       (fun L : ImageCopies (symmetricEdge H) m A => L.val)) d ↔

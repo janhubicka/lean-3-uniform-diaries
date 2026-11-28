@@ -1604,3 +1604,16 @@ the latter identifies the finite leaf-meet map domain exactly with
 bounded full TR maps, including mixed meets. New adapters await CI.
 No claim of a completed whole-library audit until the integrated
 build and both audits pass. Manuscript unchanged in this batch.
+
+
+## Batch 46: main combinatorial endpoints compiled
+
+CI 46180341248 compiled OptimalArityTheorem (no_arity_seven_bigRamsey),
+CountableSupportClosure, FiniteLeafReductExistence and
+FiniteFullTREquivalence. All three regressions and the source integrity
+scan of 375 active files passed. Only ReductTransfer reported errors:
+explicit relation parameter in the ordinary labelled degree statement,
+and unfolding membership in a set comprehension. Repair both, also
+anticipate the same inference issue in the two adapter headers. No
+mathematical statement changed. ReductCopyAdapters has not yet run.
+Integrated axiom and proof-dependency audits remain pending.

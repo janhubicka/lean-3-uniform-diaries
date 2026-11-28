@@ -128,6 +128,7 @@ theorem good_conjugate {α β X Y : Type*} {R : Relation3 α} {S : Relation3 β}
     · intro hy
       refine ⟨j.symm y,?_,j.apply_symm_apply y⟩
       apply (hstep f (j.symm y)).mpr
+      change ∀ w ∈ W y, w ∈ Set.range (e.conjugate f).toFun at hy
       simpa only [Equiv.apply_symm_apply] using hy
   · rintro ⟨g,hg⟩
     refine ⟨e.symm.conjugate g,?_⟩
@@ -154,8 +155,8 @@ theorem good_conjugate {α β X Y : Type*} {R : Relation3 α} {S : Relation3 β}
 
 theorem labelled_bound_invariant {α β : Type*} {R : Relation3 α} {S : Relation3 β}
     (e : RelIso R S) (m : Nat) (A : Presentation m) (d : Nat) :
-    ExactTypeDegrees.IsBound (good R (vertices (A := A))) d ↔
-      ExactTypeDegrees.IsBound (good S (vertices (A := A))) d := by
+    ExactTypeDegrees.IsBound (good R (vertices (R := R) (A := A))) d ↔
+      ExactTypeDegrees.IsBound (good S (vertices (R := S) (A := A))) d := by
   classical
   apply bound_equiv (e.copyEquiv m A) _ _ _ d
   have hV (x : Copies R m A) :
