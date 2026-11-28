@@ -127,3 +127,12 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.one_meet_at
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.pair_meet_at
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.capped_meet
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.block_tail_one
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.block_tail_two
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.block_past
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.marker_past
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PastData.one_agreement
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PastData.pair_agreement
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PastData.early_one
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PastData.early_two

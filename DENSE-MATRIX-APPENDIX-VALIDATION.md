@@ -258,3 +258,13 @@ add PhysicalEvent, a generic interface at arbitrary block lengths
 for actual first-difference singleton and pair meets and the common
 terminal capped meet. Reuse the existing block-state invariants.
 The next batch will include the anchored prefix and final lift.
+
+### Staged anchored past incidences
+
+AnchoredPast proves preservation of actual initial types of future
+leaves and pairs at a complete block boundary, by the initial table
+and word readout. It treats mixed old/future pairs using the full
+singleton type of the later endpoint. The marker anchor is handled
+separately for arbitrary diaries. A generic PastData interface
+preserves all early leaf meets, including caps, with no assumption
+that all compared endpoints are beyond the anchor. Pending Lean.

@@ -139,7 +139,8 @@ theorem capped_meet (m : Nat) (hm : 3 ≤ m) (p q : ActivePair m)
   have hge := (twoAgreement_iff_le_meet blockGraph _ _ _ _ _ hcap).mp hlo
   have hle := blockGraph.twoMeetLevel_le_min (leafVertex p.left.val) (leafVertex p.right.val)
     (leafVertex q.left.val) (leafVertex q.right.val)
-  exact le_antisymm (hle.trans (min_le_left _ _)) (ht ▸ hge)
+  rw [← ht] at hge
+  exact le_antisymm (hle.trans (min_le_left _ _)) hge
 
 end PhysicalEvent
 end ThreeUniformDiaries.DenseMatrix.Appendix
