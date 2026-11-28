@@ -209,7 +209,7 @@ theorem image_capped_meet (k y w : Nat) (hxy : k+3 < y) (hxw : k+3 < w)
   let p := activePair H epsilon delta k (k+3) y (le_refl _) hxy hx hy
   let q := activePair H epsilon delta k (k+3) w (le_refl _) hxw hx hw
   have hs : H.SameTwoTypeBelow (k+3) (k+3) y (k+3) w := by
-    rw [← hmeet]; exact H.twoMeetLevel_agree _ _ _ _
+    simpa only [hmeet] using H.twoMeetLevel_agree (k+3) y (k+3) w
   have hstate := ((stages_correct D epsilon delta k).2 (k+3) y (k+3) w
     (le_refl _) (le_refl _) hxy hxw hx hy hx hw).mpr hs
   have hold : oldPair (k+3) p = oldPair (k+3) q :=

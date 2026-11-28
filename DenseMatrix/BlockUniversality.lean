@@ -2,6 +2,7 @@ import DenseMatrix.BlockScheduleOrientation
 import DenseMatrix.DesignatedSplits
 import DenseMatrix.MarkerOrientation
 import DenseMatrix.Histories
+import DenseMatrix.FlipPartitions
 
 /-! The ordinary leaf reduct is universal by an explicit column
 assignment. The three-leaf zigzag is an actual triple of labels
@@ -34,7 +35,7 @@ theorem universalTable_read (H : Ordered3Graph Nat) (x n i j : Nat)
         (append (n+3) (universalTable H x n)
           (fun t => if 3 ≤ t.val then edgeBit H (t.val-3) n x else false)) (n+3) (i+3) = _
       rw [columnBit_append_new _ _ _ _ (by omega)]
-      rfl
+      simp [show 3 ≤ i+3 by omega]
     · have hlt : j < n := by omega
       change columnBit (n+3+1)
         (append (n+3) (universalTable H x n)
@@ -102,8 +103,7 @@ theorem meet_at_one_event (n : Nat) (e : OneEvent (n+3)) (a b : Active (n+3))
   have hh : (oneFeature (n+3) a e.val.atBit = true) ↔
       (oneFeature (n+3) b e.val.atBit = true) :=
     ⟨fun h => (hpos.mp ⟨ha,h⟩).2,fun h => (hpos.mpr ⟨hb,h⟩).2⟩
-  cases h1 : oneFeature (n+3) a e.val.atBit <;>
-    cases h2 : oneFeature (n+3) b e.val.atBit <;> simp_all
+  exact hbit ((FlipPartitions.bool_eq_iff _ _).mpr hh)
 
 noncomputable def zigzagKey : OneEvent 3 :=
   ⟨designatedOneKey 3 (zeroTable 3),designatedOne_present 3 (by decide) _ (zero_permitted 3)⟩

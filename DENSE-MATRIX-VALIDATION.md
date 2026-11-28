@@ -988,3 +988,19 @@ has precisely the countable diary and universal leaf-range
 hypotheses, no assumed abstract unavoidability theorem. These
 new proofs await CI. Finite sources and the final BRD/BRS
 application are not yet integrated.
+
+## Batch 27: integrate actual countable unavoidability
+
+CI 46168475577 (83ebf86) compiled DiaryIncidenceEmbedding and
+AbsorptionMap. The 138-file integrity audit and all three
+regressions passed. AbsorptionMeets has only one reported
+failure: rewriting the cap equality replaced the common
+first leaf as well as the cut. Use the forward equality in
+the already proved agreement instead. The final absorption
+endpoint was blocked, not verified. Integrate the staged
+PreembeddingPullback, BlockUniversality, UnorderedCore, and
+CountableUnavoidability modules in one run. The actual
+countable unavoidability proof implementation is complete,
+subject to kernel checking. Finite-source extension, finite
+support classification, exact BRDs and BRS still need the
+new proof-path assembly. No manuscript edits.

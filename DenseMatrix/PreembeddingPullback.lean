@@ -114,6 +114,8 @@ theorem two_meet (x y z w : Nat) (hxy : x < y) (hzw : z < w)
   rcases D.pair_meets x y z w hxy hzw hx hy hz hw with he | he | hm
   · have hl := (twoAgreement_iff_le_meet (K.pullback f) m x y z w hcap).mp hs
     have hu := (K.pullback f).twoMeetLevel_le_min x y z w
+    change m = min x z at he
+    change (K.pullback f).twoMeetLevel x y z w = m
     omega
   · have hm : m = 1 := he
     have hK : K.twoMeetLevel (f x) (f y) (f z) (f w) = 1 := by
