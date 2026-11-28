@@ -789,3 +789,17 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteMarkingTorsor.torsor
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteMarkingTorsor.card_markings
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteMarkingTorsor.presentation_partition
+
+#print axioms ThreeUniformDiaries.DenseMatrix.shapeCode_shapeGraph
+#print axioms ThreeUniformDiaries.DenseMatrix.shapeCode_bounded
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_diary_support_identity
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_diary_size_bound
+#print axioms ThreeUniformDiaries.DenseMatrix.finiteDiaryCode_graph
+#print axioms ThreeUniformDiaries.DenseMatrix.finiteDiaryCode_genuine
+#print axioms ThreeUniformDiaries.DenseMatrix.leafShape_genuine
+#print axioms ThreeUniformDiaries.DenseMatrix.genuineShape_realized
+#print axioms ThreeUniformDiaries.DenseMatrix.realized_genuine_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.mem_genuineDiaryTypes
+#print axioms ThreeUniformDiaries.DenseMatrix.realized_copyTypes
+#print axioms ThreeUniformDiaries.DenseMatrix.unmarked_diary_degree
+#print axioms ThreeUniformDiaries.DenseMatrix.marked_diary_degree

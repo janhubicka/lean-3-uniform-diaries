@@ -74,6 +74,15 @@ jobs:
           }
           python3 scripts/check_axiom_log.py proof-audit/dense-matrix-axioms.log scripts/CheckDenseMatrixAxioms.lean
 
+      - name: Audit actual proof-term dependencies
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckDenseMatrixDependencies.lean > proof-audit/dense-matrix-dependencies.log 2>&1 || {
+            tail -n 100 proof-audit/dense-matrix-dependencies.log
+            exit 1
+          }
+          cat proof-audit/dense-matrix-dependencies.log
+
       - name: Upload axiom report
         if: always()
         uses: actions/upload-artifact@v4

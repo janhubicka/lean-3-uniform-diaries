@@ -1098,3 +1098,35 @@ or degree theorem is imported. The concrete link between finite
 support shape and its leaf presentation is still needed.
 Also replaced an unavailable marker-index helper with the actual
 finite support marker theorem. All new declarations await CI.
+
+## Batch 31: green countable/finite core; integrate Track E
+
+Exact-head CI 46169089159 (7409444) SUCCEEDED. The full
+countable flip absorption, literal preembedding pullback,
+countable unavoidability and finite bridge compiled. All 712
+named axiom endpoints passed with only Classical.choice,
+Quot.sound and propext; all three numerical regressions passed.
+
+Important dependency audit finding: the reused finite family
+completion and support adapters enlarged the active import
+closure from 143 to 734 local files, including archived ATR
+Ramsey and stabilization modules. Kernel correctness is not
+affected, but the import closure is not independent of the
+old proof. Add a proof-term diagnostic that traverses local
+declaration types and opaque theorem bodies and reports a
+concrete chain to the specified legacy Ramsey/degree modules.
+This must be run successfully before making an actual proof
+dependency independence claim; it is diagnostic, not a
+replacement for pruning imports.
+
+Integrate staged canonical partition and marking/torsor work.
+GenuineDiaryShapes.lean identifies every genuine bounded
+finite diary with a literal shape realized in any universal
+range; its size bound is proved from the identity support
+witness theorem rather than imposed arbitrarily. It implements
+exact unmarked and marked degrees on the shape-defined copy
+domains, with the actual automorphism torsor. Still need to
+identify the concrete shape leaf presentation with increasing
+enumeration of actual leaf sets, prove equivalence with the
+usual labelled copy/self-embedding formulation, and finish
+BRS/optimal arity. All new results await CI.

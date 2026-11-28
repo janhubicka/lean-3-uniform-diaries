@@ -86,3 +86,4 @@ import DenseMatrix.ExactTypeDegrees
 import DenseMatrix.UnmarkedDegrees
 import DenseMatrix.MarkedTypeTransfer
 import DenseMatrix.FiniteMarkingTorsor
+import DenseMatrix.GenuineDiaryShapes
