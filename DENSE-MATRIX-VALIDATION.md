@@ -1695,3 +1695,15 @@ and the pair partition has at most binomial(m,2) classes. The intended
 endpoints are singleton_split_count (m-1) and pair_split_bound. These
 source proofs are staged, pending Lean, and the remaining finite-frame
 adapter will identify the event sets with the actual source splits.
+
+### Staged sharp finite-frame adapter
+
+SharpFiniteFrameCounts identifies the two actual finite-frame split
+sets with the distinct singleton meet levels and genuine pair-split
+meet levels of the image leaves in a countable completion. The
+finite_sharp_split_counts statement is precisely the manuscript's
+m-1 and binomial(m,2) bounds (with truncated subtraction for m=0).
+The finite_sharp_size_bound corollary gives 3+m+(m-1)+binomial(m,2).
+This completes the intended source proof of the auxiliary sharp
+counting corollary, pending actual compiler checks. No main theorem
+or existing counting definition is modified.

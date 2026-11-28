@@ -1120,3 +1120,9 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.mem_twoEvents
 #print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.pair_step
 #print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.pair_split_bound
+
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.mem_frameOneSplits
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.mem_frameTwoSplits
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_event_images
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_sharp_split_counts
+#print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_sharp_size_bound
