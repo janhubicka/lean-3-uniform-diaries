@@ -73,6 +73,16 @@ jobs:
           }
           python3 scripts/check_axiom_log.py proof-audit/appendix-obstruction-axioms.log scripts/CheckAppendixObstructionAxioms.lean
 
+      - name: Audit independent vector wedge equivalence
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixVectorAxioms.lean > proof-audit/appendix-vector-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-vector-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-vector-axioms.log scripts/CheckAppendixVectorAxioms.lean
+
       - name: Check every new exported endpoint
         run: |
           mkdir -p proof-audit
