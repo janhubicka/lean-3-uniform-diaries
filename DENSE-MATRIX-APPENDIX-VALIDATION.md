@@ -337,3 +337,32 @@ certificate. All new changes are source-level until exact-head CI passes.
 
 One ref update for this consolidated batch; no rerun of the failed
 previous revision and no change to the finite or numerical branches.
+
+## Batch 12: spectator obstruction checked; literal vector wedge reassembly
+
+Exact-head CI 46203317202 at 1dfb71b passed both independent audits:
+84 core and 6 spectator endpoints (90 total), with only the three
+expected axioms. PhysicalEvent compiled completely but its nine
+manifest endpoints had not yet been axiom-audited; add them to the
+independent obstruction audit. ProjectedLabels still failed at the
+conditional rewrite despite the correct inequality. Instead of
+rewriting across elaborated Decidable instances, split the actual
+remaining conditional: the positive branch is label_column and the
+negative branch contradicts the already-proved length inequality.
+
+VectorWedge supplies the missing inverse of WedgeCoordinates.vector:
+glue the synchronized coordinates under a fresh common root, prove
+both strongness conditions, and establish inverse laws, refinement
+equivalence and exact agreement of finite approximations and basic
+neighborhoods with a one-level shift. Even the empty vector
+approximation corresponds to the singleton artificial root.
+Thirteen new endpoints are staged and separately audited in the
+same CI job. This is the geometry for the topological transport,
+not yet the fixed-stem vector Baire/Ramsey equivalence. The padded
+existence and expanded-structure transfer also remain open.
+
+The initial atomic Git-tree commit was rejected by the API despite
+returning a tree SHA. Stage the files on appendix-next (no automatic
+CI), then advance appendix once. No change to the finite proof or
+numerical branches. Full manifest now 160 endpoints, 90 previously
+axiom-audited, no new verification credit until CI completes.
