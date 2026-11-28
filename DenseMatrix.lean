@@ -25,3 +25,6 @@ import DenseMatrix.HistoryPictureMeets
 import DenseMatrix.ConversePicture
 import DenseMatrix.HistoryRealization
 import DenseMatrix.ConverseRecursion
+import DenseMatrix.StrongGeometry
+import DenseMatrix.WedgePicture
+import DenseMatrix.ConverseAssembly

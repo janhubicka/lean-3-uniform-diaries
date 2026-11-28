@@ -253,3 +253,20 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.oneRecursion
 #print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.enumRecursion
 #print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.converse_hat
+
+#print axioms ThreeUniformDiaries.DenseMatrix.StrongGeometry.root_eq_of_refines_of_level_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.StrongGeometry.sourceLevel_eq_of_refines_of_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.StrongGeometry.stem_eq_of_refines_of_levels
+#print axioms ThreeUniformDiaries.DenseMatrix.StrongGeometry.inf_mem
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgePicture.meet_same
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgePicture.meet_diff
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgePicture.meet_closed
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgePicture.shift_strictMono
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgePicture.shift_fixes
+#print axioms ThreeUniformDiaries.DenseMatrix.WedgePicture.identity_selected
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.ofWedge_level
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.ofWedge_pair_source
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.ofWedge_one_source
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.ofWedge_enum_source
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.converse_reservoir
+#print axioms ThreeUniformDiaries.DenseMatrix.HistoryRealization.converse_factorization

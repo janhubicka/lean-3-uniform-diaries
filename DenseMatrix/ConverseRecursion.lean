@@ -59,7 +59,7 @@ theorem pairRecursion (hd : ConversePicture.Downward I)
       (R.pair_mem i (pairHistory H i x y))
       (R.S.pairCone_child i (pairHistory H (i+1) x y))
       (R.pair_mem (i+1) _) (hp.1 (i+1) x y hi hx hy hix hxy)
-      (R.S.pairCone_le R.extends i _) hle
+      (R.S.pairCone_le R.extension i _) hle
 
 theorem oneRecursion (hd : ConversePicture.Downward I)
     (ha : StrictMono a)
@@ -89,7 +89,7 @@ theorem oneRecursion (hd : ConversePicture.Downward I)
     exact oneTower.source_child_unique R.Q i
       (R.one_mem i (oneHistory H i x)) (R.S.oneCone_child i (oneHistory H (i+1) x))
       (R.one_mem (i+1) _) (hp.2.1 (i+1) x hi hx hix)
-      (R.S.oneCone_le R.extends i _) hle
+      (R.S.oneCone_le R.extension i _) hle
 
 theorem enumRecursion (hd : ConversePicture.Downward I)
     (ha : StrictMono a)
@@ -115,7 +115,7 @@ theorem enumRecursion (hd : ConversePicture.Downward I)
     exact enumTower.source_child_unique R.B i
       (R.enum_mem i (enumHistory H i)) (R.S.hatNode_child i (enumHistory H (i+1)))
       (R.enum_mem (i+1) _) (hp.2.2 (i+1) hi)
-      (R.S.hatNode_le R.extends i _) hle
+      (R.S.hatNode_le R.extension i _) hle
 
 /-- The vertex factorization is at the immediate child, including
 the last vertex of a finite picture: it needs no prescribed

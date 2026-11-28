@@ -416,3 +416,26 @@ segment is required. The geometric completion still has to be
 assembled with the prescribed membership record, followed by
 composition and finite-colour independence. No new manuscript edit.
 New code awaits CI; the full integrated axiom check is outstanding.
+
+## Batch 11: geometric assembly of the converse
+
+CI 46151351172 (8d5ad15) compiled UniversalPrefix and
+PictureCompletion; all previously compiled modules replayed.
+Both finite regressions and the 56-file integrity audit passed.
+The only reported failure was the reserved Lean keyword extends
+as a structure field in HistoryRealization. It is renamed to
+extension; ConverseRecursion is consequently not yet kernel checked.
+
+StrongGeometry.lean proves ambient meet closure of a strong
+subtree and equality of finite stems for refinements with the
+same initial level indices. WedgePicture.lean joins three actual
+coordinate pictures at the artificial root and shifts their
+selected level indices. ConverseAssembly.lean combines the
+compiled meet-closure/picture-completion lemmas with the
+ConverseRecursion implementation. Its final factorization
+statement has no completion or prescribed-membership assumption,
+only actual inducedness and exact meet preservation on a
+downward-closed segment and prefix fixation. All new endpoints
+are pending CI. This separates the genuine converse from the
+remaining composition/finite-colouring independence.
+No changes to the main Lean branch or numerical verification.

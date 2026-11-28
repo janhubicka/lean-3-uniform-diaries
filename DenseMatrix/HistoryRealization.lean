@@ -137,7 +137,7 @@ structure HistoryRealization where
   pLevels : P.levels = S.level
   qLevels : Q.levels = S.level
   bLevels : B.levels = S.level
-  extends : S.Extends
+  extension : S.Extends
   pair_mem : ∀ i p, S.pairNode i p ∈ P.sourceLevel i
   one_mem : ∀ i q, S.oneNode i q ∈ Q.sourceLevel i
   enum_mem : ∀ i s, S.enumNode i s ∈ B.sourceLevel i
@@ -152,7 +152,7 @@ noncomputable def HistoryRealization.ofWedge
   pLevels := rfl
   qLevels := rfl
   bLevels := rfl
-  extends := selectionOfWedge_extends U hroot
+  extension := selectionOfWedge_extends U hroot
   pair_mem := by
     intro i p
     exact ⟨selectionOfStrong_pair_mem _ _ _ rfl rfl i p,
