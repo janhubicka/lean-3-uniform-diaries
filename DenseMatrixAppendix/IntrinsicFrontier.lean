@@ -1,5 +1,6 @@
 import DenseMatrixAppendix.RelativeTR
 import DenseMatrix.DiaryEmbedding
+import DenseMatrix.FiniteTailAvoidance
 
 /-!
 # Intrinsic physical-cut frontier
@@ -100,13 +101,13 @@ theorem fixed_frontiers {H K : Ordered3Graph Nat} {f e : Nat → Nat}
       oneHistory K (cut f c) (f x) = oneHistory K (cut f c) (f (e x)) := by
     apply (oneHistory_eq_iff K _ _ _).mpr
     exact (sameOne_at_cut hf c x (e x) (by omega) hx
-      (hx.trans (he.1.id_le x))).mp (one_fixed c he x hx)
+      (hx.trans (strictMono_nat_ge e he.1 x))).mp (one_fixed c he x hx)
   have h2 (x y : Nat) (hx : c ≤ x) (hxy : x < y) :
       pairHistory K (cut f c) (f x) (f y) =
         pairHistory K (cut f c) (f (e x)) (f (e y)) := by
     apply (pairHistory_eq_iff K _ _ _ _ _).mpr
     exact (sameTwo_at_cut hf c x y (e x) (e y) (by omega) hx
-      (hx.trans (he.1.id_le x)) hxy (he.1 hxy)).mp (two_fixed c he x y hx hxy)
+      (hx.trans (strictMono_nat_ge e he.1 x)) hxy (he.1 hxy)).mp (two_fixed c he x y hx hxy)
   refine ⟨by simp [cut,Function.comp_def,hfix],?_,?_⟩
   · ext p
     constructor
@@ -156,6 +157,4 @@ theorem factor_of_range_subset {H K L : Ordered3Graph Nat} {f g : Nat → Nat}
     exact (he x).symm
 
 end Frontier
-end ThreeUniformDiaries.DenseMatrix.Appendix
-
 end ThreeUniformDiaries.DenseMatrix.Appendix

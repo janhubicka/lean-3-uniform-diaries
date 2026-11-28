@@ -92,8 +92,9 @@ theorem full_baire_iff (R : AbstractRamseySpace S)
 theorem full_meagre_iff (R : AbstractRamseySpace S)
     (hc : S.IsMetricallyClosed) (X : Set S.Point) :
     @_root_.IsMeagre S.Point S.ellentuckTopology X ↔
-      IsRamseyNullOnBasicNeighborhoods X :=
-  ⟨(abstractEllentuck_onBasicNeighborhoods R hc).2 X,
+      IsRamseyNullOnBasicNeighborhoods X := by
+  letI : TopologicalSpace S.Point := S.ellentuckTopology
+  exact ⟨(abstractEllentuck_onBasicNeighborhoods R hc).2 X,
     fun h => (nowhereDense_of_basicNull h).isMeagre⟩
 
 /-- Arbitrary Souslin schemes of Ramsey sets, not merely schemes of
@@ -111,9 +112,9 @@ theorem basic_souslin (R : AbstractRamseySpace S)
 
 theorem basic_compl (R : AbstractRamseySpace S)
     {X : Set S.Point} (h : IsRamseyOnBasicNeighborhoods X) :
-    IsRamseyOnBasicNeighborhoods Xᶜ :=
-  (isRamsey_iff_onBasicNeighborhoods R _).mp
-    (((isRamsey_iff_onBasicNeighborhoods R _).mpr h).compl)
+    IsRamseyOnBasicNeighborhoods Xᶜ := by
+  have hr : IsRamsey R X := (isRamsey_iff_onBasicNeighborhoods R X).mpr h
+  exact (isRamsey_iff_onBasicNeighborhoods R Xᶜ).mp (IsRamsey.compl hr)
 
 theorem basic_iUnion (R : AbstractRamseySpace S)
     (hc : S.IsMetricallyClosed) (A : Nat → Set S.Point)
@@ -141,8 +142,9 @@ theorem prefixOpen_ellentuck {X : Set S.Point}
 
 theorem prefixOpen_ramsey (R : AbstractRamseySpace S)
     (hc : S.IsMetricallyClosed) {X : Set S.Point}
-    (h : PrefixOpen (S := S) X) : IsRamseyOnBasicNeighborhoods X :=
-  (full_baire_iff R hc X).mp
+    (h : PrefixOpen (S := S) X) : IsRamseyOnBasicNeighborhoods X := by
+  letI : TopologicalSpace S.Point := S.ellentuckTopology
+  exact (full_baire_iff R hc X).mp
     (((S.isOpen_ellentuck_iff X).mpr (prefixOpen_ellentuck h)).baireMeasurableSet)
 
 /-- Simultaneously decide a finite family in a *nonempty* literal
@@ -159,7 +161,7 @@ theorem decide_family {I : Type*} [DecidableEq I]
     obtain ⟨B,hB⟩ := hne
     exact ⟨B,hB,by simp⟩
   | @insert i F hi ih =>
-    have hi' := h i (Finset.mem_insert_self _ _)
+    have hi' : IsRamseyOnBasicNeighborhoods (sets i) := h i (Finset.mem_insert_self _ _)
     obtain ⟨B,hB,hBi⟩ := hi' a A hne
     have hneB : (S.neighborhood a B).Nonempty := ⟨B,S.le_refl B,hB.2⟩
     obtain ⟨C,hC,hCF⟩ := ih

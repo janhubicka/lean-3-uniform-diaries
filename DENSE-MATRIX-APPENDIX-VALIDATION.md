@@ -58,3 +58,16 @@ Both modules are staged, pending compilation. The appendix theorem
 in the manuscript was strengthened in d3f944f to explicitly state
 Baire iff Ramsey, meagre iff Ramsey null, and arbitrary Souslin
 schemes of Ramsey sets, including iterated metric Souslin colorings.
+
+## Batch 2: first compiler feedback
+
+CI 46191162587 reported four local elaboration issues in FullEllentuck:
+two topology-instance omissions, field notation on a reducible Ramsey
+predicate, and an omitted expected type in the finite-family refinement.
+The full arbitrary Souslin-scheme theorem and reverse Baire implication
+had no reported errors, but the module as a whole did not compile.
+Repair these and integrate RelativeTR and IntrinsicFrontier. Use the
+pinned lean-ramsey-space-todorcevic library directly; no duplicate
+abstract Ramsey proof and no restriction to Borel colourings. The
+short repository name lean-ramsey-space returned 404; the pinned
+repository is accessible. This batch is pending CI.
