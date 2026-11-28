@@ -1051,3 +1051,20 @@ Manuscript commit 1d527b8 clarifies the first-bit event argument
 and the canonical partition proof via a surjective finite
 diary-type map, and explicitly orders pair features by successive
 bits. No change to theorem statements.
+
+### Staged canonical partition theorem
+
+CanonicalTypeTransfer.lean proves the finite permutation argument
+for the realized type range. CanonicalLeafSets.lean uses genuine
+finite leaf subsets and literal support codes, proves actual
+shape realization in every universal leaf range by finite
+unavoidability, and obtains an increasing outer generic copy
+from stabilization. CanonicalPartition.lean applies the new
+simultaneous full-TR theorem to all bounded support shapes and
+the refined colours (original colour, output support shape).
+The endpoint canonical is for ALL m-element leaf subsets,
+hence can be restricted to a fixed unordered hypergraph type.
+Its output is a genuine exact TR self-map of the diary.
+These are complete intended proof implementations, not
+kernel-checked results. The exact degree count, marking fibres,
+BRS and optimal arity assembly remain.

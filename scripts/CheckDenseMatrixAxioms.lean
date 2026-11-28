@@ -758,3 +758,16 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.finite_graph_eq_of_prefix
 #print axioms ThreeUniformDiaries.DenseMatrix.finite_support_recovers_source
 #print axioms ThreeUniformDiaries.DenseMatrix.supportShape_image
+
+#print axioms ThreeUniformDiaries.DenseMatrix.canonical_of_refined_colour
+#print axioms ThreeUniformDiaries.DenseMatrix.leafShape_eq_of_support
+#print axioms ThreeUniformDiaries.DenseMatrix.leafShape_invariant
+#print axioms ThreeUniformDiaries.DenseMatrix.finite_preimage_in_leaves
+#print axioms ThreeUniformDiaries.DenseMatrix.leafSet_preimage
+#print axioms ThreeUniformDiaries.DenseMatrix.leafShape_unavoidable
+#print axioms ThreeUniformDiaries.DenseMatrix.ordered_generic_leaf_range
+#print axioms ThreeUniformDiaries.DenseMatrix.ordered_image_universal
+#print axioms ThreeUniformDiaries.DenseMatrix.CanonicalPartition.totalColour_valid
+#print axioms ThreeUniformDiaries.DenseMatrix.CanonicalPartition.tupleLeaves_actual
+#print axioms ThreeUniformDiaries.DenseMatrix.CanonicalPartition.refined_homogeneous
+#print axioms ThreeUniformDiaries.DenseMatrix.CanonicalPartition.canonical

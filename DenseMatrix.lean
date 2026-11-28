@@ -79,3 +79,6 @@ import DenseMatrix.UnorderedCore
 import DenseMatrix.CountableUnavoidability
 import DenseMatrix.FiniteDiaryBridge
 import DenseMatrix.FiniteSupportShapes
+import DenseMatrix.CanonicalTypeTransfer
+import DenseMatrix.CanonicalLeafSets
+import DenseMatrix.CanonicalPartition
