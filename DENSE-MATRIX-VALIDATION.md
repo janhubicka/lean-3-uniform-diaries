@@ -1130,3 +1130,17 @@ identify the concrete shape leaf presentation with increasing
 enumeration of actual leaf sets, prove equivalence with the
 usual labelled copy/self-embedding formulation, and finish
 BRS/optimal arity. All new results await CI.
+
+### Staged arity-eight support-test lift
+SupportTestLift.lean constructs an actual global diary embedding
+from a leaf map preserving bounded comparison and incidence tests.
+Choose a representative term for each vertex using the already
+verified whole support theorem. The comparison tests make the
+value independent of the representative and increasing; marker
+edge tests reflect all roles, and the permitted edge shapes reduce
+inducedness to tests using at most six leaves. The verified leaf
+meet criterion then gives full TR, and the lift is unique.
+Conversely every exact TR map preserves these tests. This is
+an explicit model-theoretic lift interface; the encoding by a
+finite collection of relation symbols, finite type equivalence
+and final BRS degree transfer still remain. New proofs await CI.

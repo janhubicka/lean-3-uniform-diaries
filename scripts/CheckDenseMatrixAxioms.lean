@@ -803,3 +803,25 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.realized_copyTypes
 #print axioms ThreeUniformDiaries.DenseMatrix.unmarked_diary_degree
 #print axioms ThreeUniformDiaries.DenseMatrix.marked_diary_degree
+
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.marker_on
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.leaf_on
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.one_on
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.two_on
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.representative_spec
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.lift_eval
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.lift_mono
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.lift_marker
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.lift_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.lift_one
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.lift_two
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.triple_card
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.edge_lift
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.marker_edge_lift
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.roles
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.one_incidence_lift
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.pair_incidence_lift
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.incidence_data
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.exact_lift
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.tests_of_exactTR
+#print axioms ThreeUniformDiaries.DenseMatrix.SupportTestLift.exists_unique_lift
