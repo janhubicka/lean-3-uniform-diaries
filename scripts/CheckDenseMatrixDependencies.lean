@@ -70,7 +70,11 @@ run_cmd do
     `ThreeUniformDiaries.DenseMatrix.finite_support_fullTR,
     `ThreeUniformDiaries.DenseMatrix.CanonicalPartition.canonical,
     `ThreeUniformDiaries.DenseMatrix.unmarked_diary_degree,
-    `ThreeUniformDiaries.DenseMatrix.marked_diary_degree
+    `ThreeUniformDiaries.DenseMatrix.marked_diary_degree,
+    `ThreeUniformDiaries.DenseMatrix.actual_labelled_degree,
+    `ThreeUniformDiaries.DenseMatrix.actual_unlabelled_degree,
+    `ThreeUniformDiaries.DenseMatrix.FiniteDiaryRamsey.diaries_ramsey,
+    `ThreeUniformDiaries.DenseMatrix.SupportTestLift.exists_unique_lift
   ]
   for n in roots do
     unless (env.find? n).isSome do

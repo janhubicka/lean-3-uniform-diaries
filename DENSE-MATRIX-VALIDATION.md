@@ -1209,3 +1209,29 @@ theorem for finite diary embeddings under a full TR self-map.
 All new declarations await CI. This also supplies the Ramsey
 part of the big Ramsey expansion once the finite support tests
 are encoded in the expansion language.
+
+## Batch 33: actual degree domains; split legacy mixed-meet imports
+
+CI 46171882689 (81b069d) compiled FiniteSupportShapes,
+FiniteMarkingTorsor, and MarkedTypeTransfer; all regressions
+and the 747-file source audit passed. CanonicalLeafSets had
+one dependent-cardinality rewrite failure. SupportTestLift
+had ambiguous implicit target graph arguments, local
+definitional simplifications and a misplaced omit declaration.
+These diagnosed errors are addressed here. Integrate the staged
+actual leaf presentation, actual marked/unmarked degree range
+and finite diary Ramsey modules.
+
+The exact import provenance identifies the 730-file closure of
+FiniteDiaryBridge as the bottleneck. In particular the shortest
+path to every reported archived Ramsey module passed through
+DiaryUpperBoundNonmarkerAuxMeet -> DiaryFiniteInducedMeetsIntoCountable
+-> DiaryFiniteGenericLeafUnavoidability. The former only needs
+local transport lemmas. Extract those lemmas verbatim into
+DiaryFiniteInducedMeetsCore and import the core from the upper
+bound. Preserve the old module as a wrapper importing the core
+and the old generic-unavoidability theorem, with its old final
+corollary unchanged. This is an import refactoring on the
+validation branch, not a mathematical change; the reduced
+closure and proof terms must be checked by the new CI. The
+last completely green baseline remains 7409444.

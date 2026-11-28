@@ -95,7 +95,11 @@ theorem lift_mono : StrictMono (lift (K := K) D f) := by
   have hs := representative_spec D x
   have ht := representative_spec D y
   have h := C.compare s t hs.1 ht.1 (SupportTerm.comparison_support_card s t)
-  exact h.mp (by simpa only [hs.2,ht.2] using hxy)
+  have he : s.eval H < t.eval H := by
+    change (representative D x).eval H < (representative D y).eval H
+    rw [hs.2,ht.2]
+    exact hxy
+  exact h.mp he
 
 theorem lift_marker (i : Nat) (hi : i < 3) :
     lift (K := K) D f i = i :=
@@ -107,14 +111,14 @@ theorem lift_leaf (x : Nat) (hx : IsLeaf H x) :
 
 theorem lift_one (x y : Nat) (hx : IsLeaf H x) (hy : IsLeaf H y) :
     lift (K := K) D f (H.oneMeetLevel x y) =
-      K.oneMeetLevel (lift D f x) (lift D f y) := by
+      K.oneMeetLevel (lift (K := K) D f x) (lift (K := K) D f y) := by
   rw [lift_leaf D f C x hx,lift_leaf D f C y hy]
   exact lift_eval D f C (.one x y) (one_on x y hx hy)
 
 theorem lift_two (x y z w : Nat) (hxy : x < y) (hzw : z < w)
     (hx : IsLeaf H x) (hy : IsLeaf H y) (hz : IsLeaf H z) (hw : IsLeaf H w) :
     lift (K := K) D f (H.twoMeetLevel x y z w) =
-      K.twoMeetLevel (lift D f x) (lift D f y) (lift D f z) (lift D f w) := by
+      K.twoMeetLevel (lift (K := K) D f x) (lift (K := K) D f y) (lift (K := K) D f z) (lift (K := K) D f w) := by
   rw [lift_leaf D f C x hx,lift_leaf D f C y hy,lift_leaf D f C z hz,lift_leaf D f C w hw]
   exact lift_eval D f C (.two x y z w) (two_on x y z w hxy hzw hx hy hz hw)
 
@@ -130,27 +134,27 @@ theorem edge_lift (s t u : SupportTerm)
     (hs : OnLeaves H s) (ht : OnLeaves H t) (hu : OnLeaves H u)
     (hcard : ((s.leaves ∪ t.leaves) ∪ u.leaves).card ≤ 6) :
     H.edge (s.eval H) (t.eval H) (u.eval H) ↔
-      K.edge (lift D f (s.eval H)) (lift D f (t.eval H)) (lift D f (u.eval H)) := by
+      K.edge (lift (K := K) D f (s.eval H)) (lift (K := K) D f (t.eval H)) (lift (K := K) D f (u.eval H)) := by
   rw [lift_eval D f C s hs,lift_eval D f C t ht,lift_eval D f C u hu]
   exact C.edge s t u hs ht hu hcard
 
 theorem marker_edge_lift (a b : Fin 3) (x : Nat) :
-    H.edge a.val b.val x ↔ K.edge a.val b.val (lift D f x) := by
+    H.edge a.val b.val x ↔ K.edge a.val b.val (lift (K := K) D f x) := by
   let t := representative D x
   have ht := representative_spec D x
   have hc : (((SupportTerm.marker a).leaves ∪ (SupportTerm.marker b).leaves) ∪ t.leaves).card ≤ 6 := by
     have h := t.leaves_card
     simpa [SupportTerm.leaves] using h.trans (by decide : 4 ≤ 6)
   have he := edge_lift D f C (.marker a) (.marker b) t (marker_on H a) (marker_on H b) ht.1 hc
-  change H.edge a.val b.val (t.eval H) ↔ K.edge (lift D f a.val) (lift D f b.val)
-    (lift D f (t.eval H)) at he
+  change H.edge a.val b.val (t.eval H) ↔ K.edge (lift (K := K) D f a.val) (lift (K := K) D f b.val)
+    (lift (K := K) D f (t.eval H)) at he
   rw [ht.2,lift_marker D f C a.val a.isLt,lift_marker D f C b.val b.isLt] at he
   exact he
 
 theorem roles (i : Nat) :
-    (IsLeaf H i ↔ IsLeaf K (lift D f i)) ∧
-      (IsOneSplit H i ↔ IsOneSplit K (lift D f i)) ∧
-      (IsTwoSplit H i ↔ IsTwoSplit K (lift D f i)) := by
+    (IsLeaf H i ↔ IsLeaf K (lift (K := K) D f i)) ∧
+      (IsOneSplit H i ↔ IsOneSplit K (lift (K := K) D f i)) ∧
+      (IsTwoSplit H i ↔ IsTwoSplit K (lift (K := K) D f i)) := by
   have hge : 3 ≤ i ↔ 3 ≤ lift (K := K) D f i := by
     constructor
     · intro h
@@ -163,12 +167,12 @@ theorem roles (i : Nat) :
       omega
   have h1 := marker_edge_lift D f C ⟨0,by decide⟩ ⟨1,by decide⟩ i
   have h2 := marker_edge_lift D f C ⟨0,by decide⟩ ⟨2,by decide⟩ i
-  change (H.edge 0 1 i ↔ K.edge 0 1 (lift D f i)) at h1
-  change (H.edge 0 2 i ↔ K.edge 0 2 (lift D f i)) at h2
+  change (H.edge 0 1 i ↔ K.edge 0 1 (lift (K := K) D f i)) at h1
+  change (H.edge 0 2 i ↔ K.edge 0 2 (lift (K := K) D f i)) at h2
   simp only [IsLeaf,IsOneSplit,IsTwoSplit,← hge,← h1,← h2,iff_self,and_self]
 
 theorem one_incidence_lift (i x : Nat) (hx : IsLeaf H x) :
-    H.edge 0 i x ↔ K.edge 0 (lift D f i) (lift D f x) := by
+    H.edge 0 i x ↔ K.edge 0 (lift (K := K) D f i) (lift (K := K) D f x) := by
   let t := representative D i
   have ht := representative_spec D i
   let s : SupportTerm := .marker ⟨0,by decide⟩
@@ -177,15 +181,17 @@ theorem one_incidence_lift (i x : Nat) (hx : IsLeaf H x) :
   have htcard := t.leaves_card
   have hcard : ((s.leaves ∪ t.leaves) ∪ u.leaves).card ≤ 6 := by
     change ((s.leaves ∪ t.leaves) ∪ u.leaves).card ≤ 6
-    simp only [s,u,SupportTerm.leaves,Finset.card_empty,Finset.card_singleton,zero_add] at hc
+    have hs0 : s.leaves.card = 0 := rfl
+    have hu1 : u.leaves.card = 1 := by change ({x} : Finset Nat).card = 1; simp
+    rw [hs0,hu1] at hc
     omega
   have he := edge_lift D f C s t u (marker_on H _) ht.1 (leaf_on x hx) hcard
-  change H.edge 0 (t.eval H) x ↔ K.edge (lift D f 0) (lift D f (t.eval H)) (lift D f x) at he
+  change H.edge 0 (t.eval H) x ↔ K.edge (lift (K := K) D f 0) (lift (K := K) D f (t.eval H)) (lift (K := K) D f x) at he
   rw [ht.2,lift_marker D f C 0 (by decide)] at he
   exact he
 
 theorem pair_incidence_lift (i x y : Nat) (hx : IsLeaf H x) (hy : IsLeaf H y) :
-    H.edge i x y ↔ K.edge (lift D f i) (lift D f x) (lift D f y) := by
+    H.edge i x y ↔ K.edge (lift (K := K) D f i) (lift (K := K) D f x) (lift (K := K) D f y) := by
   let s := representative D i
   have hs := representative_spec D i
   let t : SupportTerm := .leaf x
@@ -193,14 +199,16 @@ theorem pair_incidence_lift (i x y : Nat) (hx : IsLeaf H x) (hy : IsLeaf H y) :
   have hc := triple_card s t u
   have hscard := s.leaves_card
   have hcard : ((s.leaves ∪ t.leaves) ∪ u.leaves).card ≤ 6 := by
-    simp only [t,u,SupportTerm.leaves,Finset.card_singleton] at hc
+    have ht1 : t.leaves.card = 1 := by change ({x} : Finset Nat).card = 1; simp
+    have hu1 : u.leaves.card = 1 := by change ({y} : Finset Nat).card = 1; simp
+    rw [ht1,hu1] at hc
     omega
   have he := edge_lift D f C s t u hs.1 (leaf_on x hx) (leaf_on y hy) hcard
-  change H.edge (s.eval H) x y ↔ K.edge (lift D f (s.eval H)) (lift D f x) (lift D f y) at he
+  change H.edge (s.eval H) x y ↔ K.edge (lift (K := K) D f (s.eval H)) (lift (K := K) D f x) (lift (K := K) D f y) at he
   rw [hs.2] at he
   exact he
 
-theorem incidence_data : DiaryIncidenceEmbedding.Data H K (lift D f) := by
+theorem incidence_data : DiaryIncidenceEmbedding.Data H K (lift (K := K) D f) := by
   refine ⟨lift_mono D f C,lift_marker D f C,fun i => (roles D f C i).1,
     fun i => (roles D f C i).2.1,fun i => (roles D f C i).2.2,?_,?_,?_,?_⟩
   · intro i x _ _ hx
@@ -214,9 +222,9 @@ theorem incidence_data : DiaryIncidenceEmbedding.Data H K (lift D f) := by
   · intro x y z _ _ hx hy hz
     exact pair_incidence_lift D f C x y z hy hz
 
-theorem exact_lift (E : RoleDiary K) : ExactTR H K 3 (lift D f) := by
+theorem exact_lift (E : RoleDiary K) : ExactTR H K 3 (lift (K := K) D f) := by
   let P := incidence_data D f C
-  let e : H.Embedding K := ⟨lift D f,P.strictMono,by
+  let e : H.Embedding K := ⟨lift (K := K) D f,P.strictMono,by
     intro a b c hab hbc
     exact DiaryIncidenceEmbedding.induced D E _ P a b c hab hbc⟩
   obtain ⟨h1,h2⟩ := diary_embedding_of_leaf_meets D E e P.markers
@@ -224,9 +232,9 @@ theorem exact_lift (E : RoleDiary K) : ExactTR H K 3 (lift D f) := by
     (fun x y z w hxy hzw hx hy hz hw => (lift_two D f C x y z w hxy hzw hx hy hz hw).symm)
   exact ⟨P.strictMono,P.markers,fun a b c hab hbc => e.edge_iff hab hbc,h1,h2⟩
 
+omit C in
 /-- The restriction to leaves of a genuine exact TR map
 preserves all tests, even on support terms involving markers. -/
-omit C in
 theorem tests_of_exactTR {H K : Ordered3Graph Nat} {g : Nat → Nat}
     (h : ExactTR H K 3 g) (ho : ∀ x y z, H.edge x y z → x < y ∧ y < z)
     (hk : ∀ x y z, K.edge x y z → x < y ∧ y < z) :
@@ -252,10 +260,10 @@ theorem tests_of_exactTR {H K : Ordered3Graph Nat} {g : Nat → Nat}
 
 theorem exists_unique_lift (E : RoleDiary K) :
     ∃! g : Nat → Nat, ExactTR H K 3 g ∧ ∀ x, IsLeaf H x → g x = f x := by
-  refine ⟨lift D f,⟨exact_lift D f C E,lift_leaf D f C⟩,?_⟩
+  refine ⟨lift (K := K) D f,⟨exact_lift D f C E,lift_leaf D f C⟩,?_⟩
   intro g hg
   have h := exact_lift D f C E
-  exact diary_embedding_unique D g (lift D f) hg.1.2.1 h.2.1
+  exact diary_embedding_unique D g (lift (K := K) D f) hg.1.2.1 h.2.1
     (fun x y _ _ => (hg.1.2.2.2.1 x y).symm)
     (fun x y _ _ => (h.2.2.2.1 x y).symm)
     (fun x y z w hxy hzw _ _ _ _ => (hg.1.2.2.2.2 x y z w hxy hzw).symm)

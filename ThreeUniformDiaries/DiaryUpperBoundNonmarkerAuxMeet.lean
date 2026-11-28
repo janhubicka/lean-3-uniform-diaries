@@ -1,4 +1,4 @@
-import ThreeUniformDiaries.DiaryFiniteInducedMeetsIntoCountable
+import ThreeUniformDiaries.DiaryFiniteInducedMeetsCore
 import ThreeUniformDiaries.DiaryFiniteATRFromExactMeets
 
 /-!
