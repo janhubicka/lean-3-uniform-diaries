@@ -91,3 +91,4 @@ import DenseMatrix.SupportTestLift
 import DenseMatrix.ActualLeafPresentations
 import DenseMatrix.ActualLabelledCopies
 import DenseMatrix.ActualDegreeRanges
+import DenseMatrix.FiniteDiaryRamsey

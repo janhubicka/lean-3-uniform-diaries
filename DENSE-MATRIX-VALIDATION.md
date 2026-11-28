@@ -1198,3 +1198,14 @@ least palette bounds for actual labelled and unlabelled copies
 on self-embedding ranges. These are pending kernel checking.
 The ordered-presentation sum is in ActualLeafPresentations.
 No numerical count or BRS theorem inferred from uncompiled code.
+
+### Staged Ramsey theorem for finite diaries
+FiniteDiaryRamsey.lean colours actual finite functions Fin n -> Nat
+with an exact finite meet certificate, not arbitrary total map
+continuations. Leaf image sets determine the map on its finite
+domain by exact support image equality and increasing enumeration.
+The new canonical partition therefore yields the actual Ramsey
+theorem for finite diary embeddings under a full TR self-map.
+All new declarations await CI. This also supplies the Ramsey
+part of the big Ramsey expansion once the finite support tests
+are encoded in the expansion language.

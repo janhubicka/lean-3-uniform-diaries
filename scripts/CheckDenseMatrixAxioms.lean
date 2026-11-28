@@ -850,3 +850,10 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.marked_good_equiv
 #print axioms ThreeUniformDiaries.DenseMatrix.actual_labelled_degree
 #print axioms ThreeUniformDiaries.DenseMatrix.actual_unlabelled_degree
+
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryRamsey.total_spec
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryRamsey.leaves_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryRamsey.leaves_injective
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryRamsey.same_diary_shape
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryRamsey.leaves_postcompose
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryRamsey.diaries_ramsey
