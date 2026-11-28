@@ -1,3 +1,4 @@
+import DenseMatrixAppendix.PhysicalEvent
 import DenseMatrixAppendix.SpectatorObstruction
 
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.sameApprox_cut
@@ -6,3 +7,13 @@ import DenseMatrixAppendix.SpectatorObstruction
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.postcompose_fixed_sameApprox
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.intrinsicAt_self
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.spectator_no_amalgamation
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.atLength_grade
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.atLength_add
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.one_role_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.pair_role_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.one_edge_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.pair_edge_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.one_meet_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.pair_meet_at
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.capped_meet
