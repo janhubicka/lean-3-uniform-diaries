@@ -1126,3 +1126,7 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_event_images
 #print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_sharp_split_counts
 #print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_sharp_size_bound
+
+#print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafRecursion.counts_at_seven
+#print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafRecursion.count_total
+#print axioms ThreeUniformDiaries.DenseMatrix.ThreeLeafRecursion.labelled_total

@@ -1707,3 +1707,18 @@ The finite_sharp_size_bound corollary gives 3+m+(m-1)+binomial(m,2).
 This completes the intended source proof of the auxiliary sharp
 counting corollary, pending actual compiler checks. No main theorem
 or existing counting definition is modified.
+
+### Staged executable three-leaf recursion certificate
+
+ThreeLeafRecursion implements the printed three-leaf counting
+recursion directly with two partitions of the three leaves and
+three ordered leaf pairs. Singleton refinements are consecutive in
+the chosen lexicographic order; pair refinements enumerate oriented
+nonempty proper subsets; deletion checks the class and column
+conditions. Seven events suffice for a three-leaf diary once the
+sharp pair count is improved by the initial nonempty class. The
+intended kernel computations are the six counts, total 94 and
+multiplication by 6. The computation has not yet passed Lean, and
+its equivalence to genuineDiaryTypes still needs a formal bijection.
+Do not claim that the numerical BRD example itself is certified
+from these computation lemmas alone.
