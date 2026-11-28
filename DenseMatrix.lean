@@ -43,3 +43,5 @@ import DenseMatrix.TypeStabilization
 import DenseMatrix.CanonicalPrefix
 import DenseMatrix.DiaryEnvelopes
 import DenseMatrix.StabilizedDiaryCuts
+import DenseMatrix.DiaryCutData
+import DenseMatrix.SplitImages

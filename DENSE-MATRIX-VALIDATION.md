@@ -550,3 +550,14 @@ No full TR theorem or countable unavoidability claimed verified yet.
 The manuscript's absorption invariant now correctly says that
 full pair states (coordinate prefixes AND word), not words alone,
 classify full pair types (commit 913dfd9). No change to the construction.
+
+### Staged pre-embedding local construction
+
+Separate DiaryCutData from all full TR/Stabilization dependencies.
+SplitImages.lean reuses the local (not Ramsey) witness class and
+placement lemmas to choose genuine target images of every split and
+prove independence of the choice, correct roles, strict increase,
+and exact preservation of singleton, 2-split and capped leaf meets.
+The marker-one sign transfer remains separate. This is an actual
+conditional-on-J1--J3 proof, not a claimed full preembedding or
+countable unavoidability theorem. Pending CI on the staging branch.

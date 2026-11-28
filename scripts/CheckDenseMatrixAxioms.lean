@@ -373,3 +373,18 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.one_agreement_down
 #print axioms ThreeUniformDiaries.DenseMatrix.two_agreement_down
 #print axioms ThreeUniformDiaries.DenseMatrix.diaryCutData_of_profiles
+
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.self_oneMeet
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.one_split_before
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.two_split_before
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.one_placement
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.two_placement
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.one_witness_independent
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.two_witness_independent
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.one_image_role
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.two_image_role
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.exists_imageAt
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.exists_map
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.leaf_one_meet
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.leaf_two_meet_at_split
+#print axioms ThreeUniformDiaries.DenseMatrix.SplitImages.leaf_two_meet_at_cap
