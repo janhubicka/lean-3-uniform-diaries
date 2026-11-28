@@ -1019,3 +1019,20 @@ is intentionally reused instead of duplicating the prior local
 proofs; the expanded dependency closure must be checked before
 crediting these results as verified on the new branch. No old
 BRD endpoint or old Ramsey theorem is imported directly.
+
+## Batch 28: final countable endpoint repairs and finite bridge
+
+CI 46168795899 (9f1c516) compiled AbsorptionMeets, including
+all singleton, marker, split and capped pair meets, and also
+BlockUniversality (the concrete zigzag and ordinary induced
+leaf universality), and UnorderedCore. The 143-file integrity
+scan and all three regressions passed. PreembeddingPullback
+failed on the final definitional equality in lex_marker.
+AbsorptionIntoFlip failed on two rewrites across local active
+label definitions and the missing parentheses around Iff.of_eq.
+These four reported errors are repaired by explicit change
+and parenthesization. The downstream countable unavoidability
+endpoint was not yet reached. Integrate the staged finite
+completion/support adapter in this run. Check its enlarged
+dependency closure, rather than assuming that the previous
+finite results are already validated on the new branch.

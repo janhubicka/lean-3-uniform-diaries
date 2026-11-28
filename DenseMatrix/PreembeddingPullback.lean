@@ -175,6 +175,8 @@ theorem lex_marker (x y : Nat) (hxy : x < y) (hx : IsLeaf H x) (hy : IsLeaf H y)
   change (x < y ∧ m = x) ∨ (m < min x y ∧
     (K.pullback f).edge ((K.pullback f).twoMeetLevel m x m y) m y) ↔ _
   rw [hz]
+  change ((x < y ∧ m = x) ∨ (m < min x y ∧ (K.pullback f).edge 0 m y)) ↔
+    (K.pullback f).edge 0 m y
   simp [ne_of_lt hb.1,lt_min hb.1 hb.2]
 
 include E P in

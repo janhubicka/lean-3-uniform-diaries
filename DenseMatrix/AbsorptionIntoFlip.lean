@@ -76,7 +76,9 @@ theorem flipImage_one (i x : Nat) (hix : i < x) (hi : IsOneSplit H i) (hx : IsLe
     (edgeBit_true _ _ _ _).trans hb
   change H.edge 0 (k+3) x ↔ K.edge 0 (image D O.epsilon delta (k+3))
     (image D O.epsilon delta x)
-  rw [he,hleaf,ho]
+  rw [he,hleaf]
+  change H.edge 0 (k+3) x ↔ K.edge 0 (vertex ⟨k,.one e⟩) (leafVertex a.val)
+  rw [ho]
   change H.edge 0 (k+3) x ↔ inOneClass blockGraph (vertex ⟨k,.one e⟩) (leafVertex a.val) ∧ _
   rw [hc]
   exact (edgeBit_true H 0 (k+3) x).symm.trans
@@ -109,7 +111,9 @@ theorem flipImage_two (i x y : Nat) (hix : i < x) (hxy : x < y)
     ((leafVertex_lt_iff _ _).mpr p.ordered) (leaf_role _) (leaf_role _)
   change H.edge (k+3) x y ↔ K.edge (image D O.epsilon delta (k+3))
     (image D O.epsilon delta x) (image D O.epsilon delta y)
-  rw [he,hx',hy',ho]
+  rw [he,hx',hy']
+  change H.edge (k+3) x y ↔ K.edge (vertex ⟨k,.pair e⟩) (leafVertex p.left.val) (leafVertex p.right.val)
+  rw [ho]
   change H.edge (k+3) x y ↔ inPairClass blockGraph (vertex ⟨k,.pair e⟩)
     (leafVertex p.left.val) (leafVertex p.right.val) ∧ _
   rw [hc]
@@ -130,7 +134,7 @@ theorem flipImage_sign (x y : Nat) (hxy : x < y) (hx : IsLeaf H x) (hy : IsLeaf 
     (bool_eq_iff _ _).mpr ((edgeBit_true _ _ _ _).trans h1)
   rw [hb,orient_twice] at h2
   exact (edgeBit_true H 1 x y).symm.trans
-    (Iff.of_eq (congrArg (fun b : Bool => b = true) h2.symm).trans (edgeBit_true K 1 (f x) (f y)))
+    ((Iff.of_eq (congrArg (fun b : Bool => b = true) h2.symm)).trans (edgeBit_true K 1 (f x) (f y)))
 
 include P in
 theorem flipImage_data : DiaryIncidenceEmbedding.Data H K (flipImage O D) := by
