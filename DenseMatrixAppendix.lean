@@ -1,3 +1,5 @@
 import DenseMatrixAppendix.FullEllentuck
 import DenseMatrixAppendix.SouslinField
 import DenseMatrixAppendix.InfiniteTR
+import DenseMatrixAppendix.RelativeTR
+import DenseMatrixAppendix.IntrinsicFrontier

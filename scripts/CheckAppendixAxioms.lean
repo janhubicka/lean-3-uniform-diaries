@@ -16,3 +16,12 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.historyAction_preimage_souslin
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.action_factorization_infinite
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.countable_TR_souslin
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.functionOpen_trace
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.functionSouslin_trace
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.historyAction_exact_of_stem
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.countable_TR_relative_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.sameOne_at_cut
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.sameTwo_at_cut
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.fixed_frontiers
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.factor_of_range_subset

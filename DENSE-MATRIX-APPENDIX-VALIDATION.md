@@ -38,3 +38,23 @@ has a proved obstruction to ordinary depth-preserving A.3(2).
 The local intrinsic theorem must handle the full metric Souslin
 field, and the distinction from an intrinsic full Baire/Ramsey
 equivalence must be preserved.
+
+## Staged next batch
+
+RelativeTR establishes the full relative Souslin-field theorem for
+colourings defined on the subtype of actual full TR embeddings.
+It extends each relative open generator to a total-function open
+set, applies the generated trace theorem, and decides all ambient
+colour-class extensions simultaneously. No assumption that an
+arbitrary extension of the colouring is measurable is needed.
+IntrinsicFrontier implements the exact physical-cut type reflection
+and preservation, equality of the two actual realized frontier sets
+under prefix-fixing self-embeddings, and factorization of a contained
+TR copy through the enumeration of a larger copy. In the pair proof,
+use full type preservation; do not infer a false auxiliary-only
+preservation claim. Finite witness continuity and closedness of the
+intrinsic approximation sequence still need implementation.
+Both modules are staged, pending compilation. The appendix theorem
+in the manuscript was strengthened in d3f944f to explicitly state
+Baire iff Ramsey, meagre iff Ramsey null, and arbitrary Souslin
+schemes of Ramsey sets, including iterated metric Souslin colorings.
