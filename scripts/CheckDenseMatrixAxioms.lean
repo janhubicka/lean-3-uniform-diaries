@@ -1015,3 +1015,20 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.FiniteTR.relation_iff_of_terms
 #print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.atomicIndexFintype
 #print axioms ThreeUniformDiaries.DenseMatrix.BigRamseyStructure.diagramFintype
+
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.marker_mem
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.leaf_mem
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.finset_support_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.leaf_mem_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.one_mem
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.two_mem
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exists_enumeration
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.ge_three
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.leaf_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.one_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.two_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.image_leaf_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.one_reflect
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.two_reflect
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exact_one
+#print axioms ThreeUniformDiaries.DenseMatrix.CountableSupport.exact_two

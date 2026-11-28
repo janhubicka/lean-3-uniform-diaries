@@ -1475,3 +1475,16 @@ OptimalAritySupportSwap: simplification left an if True expression.
 Close it with simp. Downstream proper-type, realization and final
 candidate-language modules were blocked; no final optimal-arity
 claim or integrated axiom-audit claim yet.
+
+### Staged additional coverage: arbitrary countable leaf-support extraction
+
+The final statement audit distinguishes literal support image transport
+and verified finite support extraction from the full arbitrary infinite
+support assertion in lem:support. Add CountableSupportCore: the existing
+finite support membership theorem yields the exact selected-leaf test;
+Mathlib Nat.nth enumerates an infinite generated support, and the
+retained singleton / pair meet terms give exact numerical leaf meets
+under the induced pullback. The RoleDiary assembly and resulting exact
+leaf-reduct existence statement remain to be added. This is staged off
+the active validation branch and awaits CI. No reuse of old countable
+Ramsey or degree endpoints.
