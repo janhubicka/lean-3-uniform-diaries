@@ -134,3 +134,14 @@ and ProjectedLeafAction from staging. No geometric diary lift is yet
 proved. Add a separate axiom audit for the five compiled core modules,
 which runs even if a later appendix module fails. The previous job's
 whole-appendix axiom audit was skipped. Do not claim it passed.
+
+## Batch 5: core axiom audit passed
+
+CI 46194524497 at b071887 independently audited all 24 core
+endpoints, using only Classical.choice, Quot.sound and propext.
+IntrinsicLocal and BlockBoundary also compiled (not yet audited
+as a full integrated build). HistoryProjection failed with local
+syntax, induction argument and dependent rewrite-shape errors.
+Repair these using explicit change at successor lengths and the
+actual induction hypotheses. The projected-leaf action remains
+to be compiled. No change to the verified finite-proof baseline.

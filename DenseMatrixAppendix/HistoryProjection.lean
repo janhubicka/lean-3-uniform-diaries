@@ -58,8 +58,8 @@ theorem permitted_table (k : Nat) (p : OneHistory (c+k)) :
     Permitted (n+k) (table B k p) := by
   induction k with
   | zero => exact B.permitted p
-  | succ k ih => exact permitted_append (n+k) (by have h := B.n_ge; omega)
-      _ (ih p.1) _
+  | succ k ih =>
+    exact permitted_append (n+k) (by have h := B.n_ge; omega) _ (ih p.1) _
 
 theorem word_zero (k : Nat) (p : PairHistory (c+k)) :
     word B k p ⟨0,by have h := B.n_ge; omega⟩ = pairBit (c+k) p 0 := by
@@ -86,7 +86,7 @@ theorem word_new (k j : Nat) (hj : j < k) (p : PairHistory (c+k)) :
       simp [pairBit]
     · have hj' : j < k := by omega
       change wordAppend (n+k) (word B k p.1) p.2.2.2 _ = _
-      rw [wordAppend_old (n+k) _ _ (⟨n+j,by omega⟩ : Fin (n+k)),ih j hj' p.1]
+      rw [wordAppend_old (n+k) _ _ (⟨n+j,by omega⟩ : Fin (n+k)),ih hj' p.1]
       simp [pairBit,show c+j ≠ c+k by omega]
 
 theorem word_prefix {i j : Nat} (h : i ≤ j) (p : PairHistory (c+j)) (a : Fin (n+i)) :
@@ -97,16 +97,14 @@ theorem word_prefix {i j : Nat} (h : i ≤ j) (p : PairHistory (c+j)) (a : Fin (
     have he : i = 0 := by omega
     subst i
     rw [restrictPair_self]
-    rfl
   | succ j ih =>
     by_cases he : i = j+1
     · subst i
       rw [restrictPair_self]
-      rfl
     · have hj : i ≤ j := by omega
-      rw [restrictPair_step (show c+i ≤ c+j by omega)]
-      change word B i (restrictPair (c+i) (c+j) _ p.1) a =
+      change word B i (restrictPair (c+i) (c+j+1) _ p) a =
         wordAppend (n+j) (word B j p.1) p.2.2.2 _
+      rw [restrictPair_step (show c+i ≤ c+j by omega)]
       rw [ih hj p.1,wordAppend_old]
 
 theorem table_prefix {i j : Nat} (h : i ≤ j) (p : OneHistory (c+j)) :
@@ -122,6 +120,8 @@ theorem table_prefix {i j : Nat} (h : i ≤ j) (p : OneHistory (c+j)) :
     · subst i
       rw [prefix_self,restrictOne_self]
     · have hj : i ≤ j := by omega
+      change restrictTable (n+i) (n+j+1) _ (append (n+j) (table B j p.1) (word B j p.2)) =
+        table B i (restrictOne (c+i) (c+j+1) _ p)
       rw [prefix_step (show n+i ≤ n+j by omega),
         restrictOne_step (show c+i ≤ c+j by omega)]
       exact ih hj p.1
@@ -142,7 +142,7 @@ theorem table_new_column (k j : Nat) (hj : j < k) (p : OneHistory (c+k))
       simp [oneEntry]
     · have hj' : j < k := by omega
       change columnBit (n+k+1) (append (n+k) (table B k p.1) (word B k p.2)) _ _ = _
-      rw [columnBit_append_old _ _ _ _ _ (by omega),ih j hj' p.1]
+      rw [columnBit_append_old _ _ _ _ _ (by omega),ih hj' p.1]
       simp [oneEntry,show c+j ≠ c+k by omega]
 
 /-- Convenient absolute-index wrapper for the paper's pi_1, pi_2. -/
