@@ -30,7 +30,7 @@ adds further work without changing that green baseline.
 | lem:transitions | DiaryTransitions, DiaryEmbedding, FlipOrientations, existing RoleDiary transition lemmas | Component proofs compiled |
 | lem:schedule | PartitionSchedule.roleDiary | Compiled on actual edge-table schedule |
 | lem:leafdata | diary_embedding_of_leaf_meets, diary_embedding_unique, finite_embedding_iff_fullTR | Compiled |
-| lem:flips | FlipPartitions.sameOne, sameTwo, common_sign; FlipPartitions.exists_orientations; PartitionSchedule.roleDiary | Forward characterization verified; separate converse FlipConstruction.flip staged, not yet kernel-checked |
+| lem:flips | FlipPartitions.sameOne, sameTwo, common_sign; FlipPartitions.exists_orientations; PartitionSchedule.roleDiary | Forward characterization verified; converse FlipConstruction.flip compiled in supplement CI 46186318577 (integrated audit pending) |
 | lem:support | finite_support_fullTR, CountableSupport.countable_support, support_image_eq, finite_diary_support_identity | Compiled |
 | cor:count | finite_diary_size_bound, support_size_bound, genuineDiaryTypes | Finiteness and a coarse polynomial carrier bound compiled; sharper split-count estimates remain an English counting argument |
 | lem:block | BlockLabels.blockDiary, ScheduleSignatures.schedule | Compiled |
@@ -52,8 +52,9 @@ elementary; the lower endpoint itself is stated on the leaf subtype.
 The displayed three-leaf counts 94 and 564 are checked both by
 `scripts/check_three_leaf_counts.py` and the independent direct V/E/S
 exhaustion `scripts/check_three_leaf_diaries.py` (6124 candidates for
-each edge bit, 94 accepted). Neither is yet a kernel enumeration
-of genuineDiaryTypes. The exact general degree formula does not use
+each edge bit, 94 accepted). The executable Lean recursion's count lemmas also compiled in
+CI 46186318577; neither numerical approach yet gives a kernel
+enumeration of genuineDiaryTypes. The exact general degree formula does not use
 those example counts. The sharp split-count bound, the converse flip
 construction, and the independent numerical count certificate should
 not be marked as separately kernel-verified on the basis of this map.

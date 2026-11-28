@@ -122,6 +122,5 @@ theorem count_total : (counts 7).sum = 94 := by
 for the two three-vertex hypergraph presentations. -/
 theorem labelled_total : (counts 7).sum * 6 = 564 := by
   rw [count_total]
-  decide
 
 end ThreeUniformDiaries.DenseMatrix.ThreeLeafRecursion

@@ -55,6 +55,25 @@ abbrev Permitted {n : Nat} (t : Table n) (a b c : Nat) : Prop :=
   ((a = 1 ∨ a = 2) ∧ Leaf t b ∧ Leaf t c) ∨
   (Leaf t a ∧ Leaf t b ∧ Leaf t c)
 
+instance {n : Nat} (t : Table n) (a b c : Nat) : Decidable (Edge t a b c) :=
+  inferInstanceAs (Decidable (bit t a b c = true))
+
+instance {n : Nat} (t : Table n) (x : Nat) : Decidable (Leaf t x) := by
+  unfold Leaf
+  infer_instance
+
+instance {n : Nat} (t : Table n) (x : Nat) : Decidable (One t x) := by
+  unfold One
+  infer_instance
+
+instance {n : Nat} (t : Table n) (x : Nat) : Decidable (Two t x) := by
+  unfold Two
+  infer_instance
+
+instance {n : Nat} (t : Table n) (a b c : Nat) : Decidable (Permitted t a b c) := by
+  unfold Permitted
+  infer_instance
+
 def BelowOne {n : Nat} (t : Table n) (i x y : Nat) : Prop :=
   ∀ a b : Fin n, a.val < b.val → b.val < i →
     (Edge t a.val b.val x ↔ Edge t a.val b.val y)
@@ -82,6 +101,11 @@ abbrev Lex {n : Nat} (t : Table n) (x y : Nat) : Prop :=
   (x < y ∧ oneMeet t x y = x) ∨
   (let m := oneMeet t x y
    m < min x y ∧ Edge t (twoMeet t m x m y) m y)
+
+instance {n : Nat} (t : Table n) (x y : Nat) : Decidable (Lex t x y) := by
+  unfold Lex
+  dsimp only
+  infer_instance
 
 theorem belowOne_iff {n : Nat} (t : Table n) (i x y : Nat) (hi : i ≤ n) :
     BelowOne t i x y ↔ (graph t).SameOneTypeBelow i x y := by
@@ -169,6 +193,8 @@ def Valid {n : Nat} (t : Table n) : Prop :=
     twoMeet t a.val b.val c.val d.val = min a.val c.val ∨
     twoMeet t a.val b.val c.val d.val = 1 ∨ Two t (twoMeet t a.val b.val c.val d.val))
 
+set_option maxRecDepth 4000 in
+set_option synthInstance.maxHeartbeats 0 in
 instance {n : Nat} (t : Table n) : Decidable (Valid t) := by
   unfold Valid
   infer_instance

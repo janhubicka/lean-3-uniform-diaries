@@ -1763,3 +1763,21 @@ bounds and sign determination, not just a second implementation of the
 partition recursion. It does not itself certify the Lean cardinal
 statement. The compression/finite enumeration proof remains separate.
 The main branch remains at fully green 8c909d7; no manuscript changes.
+
+
+## Supplement batch 50: converse flip construction compiled
+
+CI 46186318577 compiled FlipConstruction, including the prescribed
+arbitrary flip and the exact singleton/pair meet preservation. The
+381-file integrity audit and four regressions passed. The actual
+three-leaf table regression reported 6124 tested candidates and 94
+accepted diaries for each bit, with the printed six counts. The Lean
+ThreeLeafRecursion file reported only a redundant final decide after
+rw [count_total]; counts_at_seven and count_total themselves compiled.
+SharpSplitCounts reported four elaboration/API failures (explicit
+unfolding of the selected event set before omega, noncomputable
+filter, Finset.product membership and implicit cardinal lemma input).
+FiniteDiaryCheck reported one decidability instance failure, not any
+reported error in its logical reflection lemmas. Provide explicit
+computable instances and a larger synthesis budget. The integrated
+supplement audit remains pending. No changes to the verified baseline.

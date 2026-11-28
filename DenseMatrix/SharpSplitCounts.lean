@@ -191,19 +191,24 @@ theorem singleton_split_count {H : Ordered3Graph Nat} (D : RoleDiary H)
       · exact (not_lt_of_ge hx' (lt_endCut L hx)).elim
       · exact he
     rw [hstart,hfinal] at h
+    change L.card = 1 + (finiteOneMeetSupport H L).card at h
     omega
   · have h : L = ∅ := Finset.not_nonempty_iff_eq_empty.mp hem
     simp [h,finiteOneMeetSupport]
 
-def twoEvents (H : Ordered3Graph Nat) (L : Finset Nat) : Finset Nat := by
+noncomputable def twoEvents (H : Ordered3Graph Nat) (L : Finset Nat) : Finset Nat := by
   classical
   exact (finiteTwoMeetSupport H L).filter (IsTwoSplit H)
 
 theorem mem_pairs (L : Finset Nat) (p : Nat × Nat) :
     p ∈ finiteOrderedLeafPairs L ↔ p.1 ∈ L ∧ p.2 ∈ L ∧ p.1 < p.2 := by
   unfold finiteOrderedLeafPairs
-  rw [Finset.mem_filter,Finset.mem_product]
-  tauto
+  constructor
+  · intro h
+    obtain ⟨hp,ho⟩ := Finset.mem_filter.mp h
+    exact ⟨(Finset.mem_product.mp hp).1,(Finset.mem_product.mp hp).2,ho⟩
+  · rintro ⟨hx,hy,ho⟩
+    exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hx,hy⟩,ho⟩
 
 theorem mem_twoEvents (H : Ordered3Graph Nat) (L : Finset Nat) (i : Nat) :
     i ∈ twoEvents H L ↔ IsTwoSplit H i ∧
@@ -307,7 +312,7 @@ theorem pair_split_bound_strong {H : Ordered3Graph Nat} (D : RoleDiary H)
     hstep hpos hwit (fun i hi _ _ h => hi h.1)
   have hc := Finset.card_le_card (reps_subset P rank (R (endCut L)))
   have hp : P.card = L.card.choose 2 := by
-    exact Finset.card_product_filter_lt L
+    exact Finset.card_product_filter_lt (s := L)
   rw [hp] at hc
   change (reps P rank (R (endCut L))).card =
     (reps P rank (R 3)).card + (twoEvents H L).card at h
@@ -317,6 +322,7 @@ theorem pair_split_bound_strong {H : Ordered3Graph Nat} (D : RoleDiary H)
     have hpos := Finset.card_pos.mpr (show (reps P rank (R 3)).Nonempty from ⟨r,hr⟩)
     omega
   · have hzero : P.card = 0 := Finset.card_eq_zero.mpr (Finset.not_nonempty_iff_eq_empty.mp hP)
+    have hz : L.card.choose 2 = 0 := hp.symm.trans hzero
     omega
 
 theorem pair_split_bound {H : Ordered3Graph Nat} (D : RoleDiary H)
