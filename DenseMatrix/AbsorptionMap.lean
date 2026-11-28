@@ -36,6 +36,7 @@ structure Selected (k : Nat) where
         (activePair H epsilon delta k x y hx.le hxy hlx hly) ↔
         inPairClass H (k+3) x y ∧ orient (delta (k+3) e.val.cls) (edgeBit H (k+3) x y) = true)
 
+include D in
 theorem exists_selected (k : Nat) : Nonempty (Selected (H := H) epsilon delta k) := by
   rcases D.role_valid (k+3) (by omega) with hl | ho | ht
   · let t : Terminal (k+3) := ⟨(stages H epsilon delta k).tableAt (k+3),

@@ -12,6 +12,7 @@ namespace AbsorptionLabels
 
 variable {H : Ordered3Graph Nat} (D : RoleDiary H)
 variable (epsilon : Bool) (delta : ∀ n, PairState n → Bool)
+include D
 
 theorem exists_positive_one (n : Nat) (hm : IsOneSplit H n) :
     ∃ x, IsLeaf H x ∧ n < x ∧ H.edge 0 n x := by

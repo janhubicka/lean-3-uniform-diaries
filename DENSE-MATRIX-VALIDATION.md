@@ -926,3 +926,22 @@ hypotheses. This is the complete intended countable proof
 implementation, not a kernel-verified result. The finite
 absorption interface and preembedding pullback still need
 implementation, as do the final BRD/BRS applications.
+
+## Batch 25: actual universal diary verified; integrate complete absorption endpoint
+
+CI 46167310403 (4195c9e) compiled BlockScheduleOrientation,
+DesignatedSplits and AbsorptionActiveStates. In particular
+blockDiary : RoleDiary blockGraph is now kernel checked, with
+no assumed schedule hypotheses. All three numerical regressions
+and the 133-file integrity audit passed. The only reported
+errors were omission of the proof-only section parameter D in
+AbsorptionSelectedSplits, fixed by including D. Integrate the
+staged flip characterization, actual affected-class
+identification, inducedness and countable absorption endpoint.
+Also include D in exists_selected, make the flip predicate
+arguments explicit, repair the marker reflection proof and
+use the independent Boolean equality lemma in the meet proof.
+The full countable flip absorption statement is implemented
+but awaits CI. The finite source extension/absorption and the
+preembedding pullback and BRD/BRS assembly remain. No TeX
+changes.

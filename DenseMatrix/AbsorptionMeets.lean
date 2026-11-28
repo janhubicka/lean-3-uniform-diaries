@@ -1,4 +1,5 @@
 import DenseMatrix.AbsorptionMap
+import DenseMatrix.FlipPartitions
 
 /-! Exact leaf meets for the recursively selected map, before
 any pullback or choice of a target flip. This is stronger than
@@ -58,9 +59,8 @@ theorem singleton_meet_at_image (k x y : Nat)
         orient epsilon (edgeBit H 0 (k+3) y) = true := by simpa [hmem.2] using h2
     have hiff := h1'.symm.trans (hh.trans h2')
     have heq : orient epsilon (edgeBit H 0 (k+3) x) =
-        orient epsilon (edgeBit H 0 (k+3) y) := by
-      cases h1 : orient epsilon (edgeBit H 0 (k+3) x) <;>
-        cases h2 : orient epsilon (edgeBit H 0 (k+3) y) <;> simp_all
+        orient epsilon (edgeBit H 0 (k+3) y) :=
+      (FlipPartitions.bool_eq_iff _ _).mpr hiff
     exact hdiff ((edgeBit_eq_iff H 0 (k+3) x 0 (k+3) y).mp (orient_injective epsilon heq))
   have hnext : ¬ blockGraph.SameOneTypeBelow (vertex ⟨k,.one e⟩+1)
       (leafVertex a.val) (leafVertex b.val) := by
@@ -136,9 +136,8 @@ theorem pair_meet_at_image (k x y z w : Nat)
       true_and] at h2
     have hiff := h1.symm.trans (hh.trans h2)
     have heq : orient (delta (k+3) e.val.cls) (edgeBit H (k+3) x y) =
-        orient (delta (k+3) e.val.cls) (edgeBit H (k+3) z w) := by
-      cases h1 : orient (delta (k+3) e.val.cls) (edgeBit H (k+3) x y) <;>
-        cases h2 : orient (delta (k+3) e.val.cls) (edgeBit H (k+3) z w) <;> simp_all
+        orient (delta (k+3) e.val.cls) (edgeBit H (k+3) z w) :=
+      (FlipPartitions.bool_eq_iff _ _).mpr hiff
     exact hdiff ((edgeBit_eq_iff H (k+3) x y (k+3) z w).mp (orient_injective _ heq))
   have hnext : ¬ blockGraph.SameTwoTypeBelow (vertex ⟨k,.pair e⟩+1)
       (leafVertex p.left.val) (leafVertex p.right.val)
@@ -191,9 +190,8 @@ theorem image_marker_meet (x y z w : Nat) (hxy : x < y) (hzw : z < w)
     have he := haux (a := 1) (by decide)
     have hiff := (image_sign D epsilon delta x y hxy hx hy).symm.trans
       (he.trans (image_sign D epsilon delta z w hzw hz hw))
-    have hbit : orient epsilon (edgeBit H 1 x y) = orient epsilon (edgeBit H 1 z w) := by
-      cases h1 : orient epsilon (edgeBit H 1 x y) <;>
-        cases h2 : orient epsilon (edgeBit H 1 z w) <;> simp_all
+    have hbit : orient epsilon (edgeBit H 1 x y) = orient epsilon (edgeBit H 1 z w) :=
+      (FlipPartitions.bool_eq_iff _ _).mpr hiff
     exact hdiff ((edgeBit_eq_iff H 1 x y 1 z w).mp (orient_injective epsilon hbit))
   exact two_first_difference blockGraph 1 a b c d
     (le_min (by have h := ha.1; omega) (by have h := hc.1; omega)) hbase hnext

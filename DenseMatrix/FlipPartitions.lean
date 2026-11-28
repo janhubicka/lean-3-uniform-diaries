@@ -12,7 +12,7 @@ namespace FlipPartitions
 
 variable {H K : Ordered3Graph Nat}
 
-def Flip : Prop := RoleDiary K ∧ MarkerOrientation.Preembedding H K id
+def Flip (H K : Ordered3Graph Nat) : Prop := RoleDiary K ∧ MarkerOrientation.Preembedding H K id
 
 theorem leaf_iff (D : RoleDiary H) (P : MarkerOrientation.Preembedding H K id)
     (x : Nat) : IsLeaf H x ↔ IsLeaf K x := by

@@ -132,8 +132,11 @@ theorem induced (D : RoleDiary H) (E : RoleDiary K) (f : Nat → Nat) (C : Data 
     (x y z : Nat) (hxy : x < y) (hyz : y < z) :
     H.edge x y z ↔ K.edge (f x) (f y) (f z) := by
   have hmark (i j : Nat) (hj : j < 3) : f i = j ↔ i = j := by
-    rw [← C.markers j hj]
-    exact C.strictMono.injective.eq_iff
+    constructor
+    · intro he
+      exact C.strictMono.injective (he.trans (C.markers j hj).symm)
+    · rintro rfl
+      exact C.markers j hj
   rw [edge_cases D x y z hxy hyz,edge_cases E (f x) (f y) (f z) (C.strictMono hxy) (C.strictMono hyz)]
   simp only [hmark _ 0 (by decide),hmark _ 1 (by decide),hmark _ 2 (by decide),
     ← C.leaf,← C.one,← C.two]
