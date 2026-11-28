@@ -15,3 +15,4 @@ import DenseMatrixAppendix.PhysicalEvent
 import DenseMatrixAppendix.AnchoredPast
 import DenseMatrixAppendix.AnchoredLift
 import DenseMatrixAppendix.AnchoredRamsey
+import DenseMatrixAppendix.SpectatorObstruction

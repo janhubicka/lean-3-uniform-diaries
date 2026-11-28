@@ -30,7 +30,7 @@ theorem atLength_grade (m : Nat) (hm : 3 ≤ m) (e : Event m) :
     have he : j = k := by omega
     subst j
     rfl
-  exact aux _ _
+  exact aux (k+3-3) (by omega)
 
 noncomputable def oneVertex (m : Nat) (hm : 3 ≤ m) (e : OneEvent m) : Nat :=
   vertex (atLength m hm (.one e))
@@ -108,7 +108,9 @@ theorem pair_meet_at (m : Nat) (hm : 3 ≤ m) (e : PairEvent m) (p q : ActivePai
       (leafVertex p.left.val) (leafVertex p.right.val)
       (leafVertex q.left.val) (leafVertex q.right.val) := by
     intro h
-    have hh := h.2.2 (a := vertex ⟨k,.pair e⟩) (Nat.lt_succ_self _)
+    have hh : blockGraph.edge (vertex ⟨k,.pair e⟩) (leafVertex p.left.val) (leafVertex p.right.val) ↔
+        blockGraph.edge (vertex ⟨k,.pair e⟩) (leafVertex q.left.val) (leafVertex q.right.val) :=
+      h.2.2 (Nat.lt_succ_self _)
     exact hd ((pair_edge_iff k e p).symm.trans (hh.trans (pair_edge_iff k e q)))
   simpa [pairVertex] using two_first_difference blockGraph _ _ _ _ _
     (le_min (split_pair_before_active k e p.left).le (split_pair_before_active k e q.left).le) ht hn

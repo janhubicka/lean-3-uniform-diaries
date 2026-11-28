@@ -154,3 +154,10 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.countable_diary_souslin
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.block_relative_souslin
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.block_intrinsic_local_souslin
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.sameApprox_cut
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.sameApprox_trans
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.sameApprox_of_corresponding_types
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.postcompose_fixed_sameApprox
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.intrinsicAt_self
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.spectator_no_amalgamation

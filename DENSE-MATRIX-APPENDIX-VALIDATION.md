@@ -310,3 +310,30 @@ Only one CI launch for this accumulated batch. Full abstract Ellentuck
 and arbitrary Souslin closure remain covered by the previously passed
 24-endpoint audit. The main finite proof and numerical supplement branch
 are unchanged. No manuscript change in this batch.
+
+## Batch 11: enlarged independent core audit passed; repair and split off obstruction
+
+Exact-head CI 46198108550 at 37efad3d passed all 84 independent
+endpoints, with only Classical.choice, Quot.sound and propext.
+The integrated appendix did not compile: PhysicalEvent had a dependent
+arithmetic transport placeholder and a pair-type projection application;
+ProjectedLabels had an unreduced conditional in the non-marker word bit.
+No downstream anchored endpoint has been kernel-validated by this run.
+Supply the explicit transport index and proof, give the pair incidence
+test its full expected type, and rewrite the remaining conditional
+after simplifying the marker cases.
+
+SpectatorObstruction now isolates the intrinsic same-approximation
+relation, agreement of corresponding ambient types, preservation under
+postcomposition fixing the actual physical cut, and the finite cross-edge
+contradiction. The nonempty neighborhood is expressed using the literal
+enumeration ranges and recorded frontiers. This independent module does
+not depend on the anchored lift or a Ramsey axiom. Its six endpoints are
+included in the full audit and separately checked even when later
+geometry fails. The padded-copy existence, branching/ideal argument
+and full vector equivalence are still open formalization obligations;
+do not mark the manuscript obstruction as proved from this conditional
+certificate. All new changes are source-level until exact-head CI passes.
+
+One ref update for this consolidated batch; no rerun of the failed
+previous revision and no change to the finite or numerical branches.

@@ -63,6 +63,16 @@ jobs:
           }
           python3 scripts/check_axiom_log.py proof-audit/appendix-core-axioms.log scripts/CheckAppendixCoreAxioms.lean
 
+      - name: Audit independent spectator obstruction
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixObstructionAxioms.lean > proof-audit/appendix-obstruction-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-obstruction-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-obstruction-axioms.log scripts/CheckAppendixObstructionAxioms.lean
+
       - name: Check every new exported endpoint
         run: |
           mkdir -p proof-audit
