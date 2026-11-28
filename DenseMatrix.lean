@@ -28,3 +28,7 @@ import DenseMatrix.ConverseRecursion
 import DenseMatrix.StrongGeometry
 import DenseMatrix.WedgePicture
 import DenseMatrix.ConverseAssembly
+import DenseMatrix.TowerMaps
+import DenseMatrix.CompositionRecursion
+import DenseMatrix.CompositionAssembly
+import DenseMatrix.FiniteStemMaps

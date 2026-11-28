@@ -439,3 +439,23 @@ downward-closed segment and prefix fixation. All new endpoints
 are pending CI. This separates the genuine converse from the
 remaining composition/finite-colouring independence.
 No changes to the main Lean branch or numerical verification.
+
+## Batch 12: integrated composition and finite approximation independence
+
+CI 46151739456 (2e06c4b) compiled StrongGeometry. Both numerical
+regressions passed, as did the 59-file source integrity scan.
+HistoryRealization required explicit three-coordinate arguments;
+WedgePicture required explicit equality transport rather than rw
+through the dependent wedge ambient. These are addressed here.
+
+TowerMaps.lean gives the genuine meet-preserving tower map using
+the compiled restriction calculus, injectivity, and ambient meet
+closure. CompositionRecursion.lean establishes the full canonical
+composition identities from the actual composite picture.
+CompositionAssembly.lean constructs the composite reservoir in the
+outer scalar wedge, with fixed stem and no assumed composition
+axiom. FiniteStemMaps.lean proves independence of the infinite
+completion of a finite approximation and identity on fixed levels.
+These files are a single integrated implementation awaiting CI,
+not new verified theorems yet. Full TR Ramsey assembly and finite
+embedding interface remain. No main Lean branch changes.

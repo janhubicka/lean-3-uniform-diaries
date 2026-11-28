@@ -155,15 +155,24 @@ noncomputable def HistoryRealization.ofWedge
   extension := selectionOfWedge_extends U hroot
   pair_mem := by
     intro i p
-    exact ⟨selectionOfStrong_pair_mem _ _ _ rfl rfl i p,
+    exact ⟨selectionOfStrong_pair_mem
+        (WedgeCoordinates.coordinate historyFactors U hroot 0)
+        (WedgeCoordinates.coordinate historyFactors U hroot 1)
+        (WedgeCoordinates.coordinate historyFactors U hroot 2) rfl rfl i p,
       pairTower.nodeAt_ambient_rank _ _⟩
   one_mem := by
     intro i p
-    exact ⟨selectionOfStrong_one_mem _ _ _ rfl rfl i p,
+    exact ⟨selectionOfStrong_one_mem
+        (WedgeCoordinates.coordinate historyFactors U hroot 0)
+        (WedgeCoordinates.coordinate historyFactors U hroot 1)
+        (WedgeCoordinates.coordinate historyFactors U hroot 2) rfl rfl i p,
       oneTower.nodeAt_ambient_rank _ _⟩
   enum_mem := by
     intro i p
-    exact ⟨selectionOfStrong_enum_mem _ _ _ rfl rfl i p,
+    exact ⟨selectionOfStrong_enum_mem
+        (WedgeCoordinates.coordinate historyFactors U hroot 0)
+        (WedgeCoordinates.coordinate historyFactors U hroot 1)
+        (WedgeCoordinates.coordinate historyFactors U hroot 2) rfl rfl i p,
       enumTower.nodeAt_ambient_rank _ _⟩
 
 end ThreeUniformDiaries.DenseMatrix

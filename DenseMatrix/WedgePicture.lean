@@ -53,19 +53,19 @@ theorem meet_closed (P : Set (T 0)) (Q : Set (T 1)) (B : Set (T 2))
   intro x hx y hy
   simp only [join,Set.mem_union,Set.mem_singleton_iff,Set.mem_image] at hx hy
   rcases hx with rfl | ⟨x,hx,rfl⟩ | ⟨x,hx,rfl⟩ | ⟨x,hx,rfl⟩
-  · simpa only [bot_inf_eq] using root_mem T P Q B
+  · exact (show (⊥ : wedge3 T) ⊓ y = ⊥ from bot_inf_eq).symm ▸ root_mem T P Q B
   all_goals
     rcases hy with rfl | ⟨y,hy,rfl⟩ | ⟨y,hy,rfl⟩ | ⟨y,hy,rfl⟩
-    · simpa only [inf_bot_eq] using root_mem T P Q B
-  · rw [meet_same]; exact pair_mem T (hp x hx y hy)
-  · rw [meet_diff T (by decide : (0 : Fin 3) ≠ 1)]; exact root_mem T P Q B
-  · rw [meet_diff T (by decide : (0 : Fin 3) ≠ 2)]; exact root_mem T P Q B
-  · rw [meet_diff T (by decide : (1 : Fin 3) ≠ 0)]; exact root_mem T P Q B
-  · rw [meet_same]; exact one_mem T (hq x hx y hy)
-  · rw [meet_diff T (by decide : (1 : Fin 3) ≠ 2)]; exact root_mem T P Q B
-  · rw [meet_diff T (by decide : (2 : Fin 3) ≠ 0)]; exact root_mem T P Q B
-  · rw [meet_diff T (by decide : (2 : Fin 3) ≠ 1)]; exact root_mem T P Q B
-  · rw [meet_same]; exact enum_mem T (hb x hx y hy)
+    · exact (show _ ⊓ (⊥ : wedge3 T) = ⊥ from inf_bot_eq).symm ▸ root_mem T P Q B
+  · exact (meet_same T 0 x y).symm ▸ pair_mem T (hp x hx y hy)
+  · exact (meet_diff T (by decide : (0 : Fin 3) ≠ 1) x y).symm ▸ root_mem T P Q B
+  · exact (meet_diff T (by decide : (0 : Fin 3) ≠ 2) x y).symm ▸ root_mem T P Q B
+  · exact (meet_diff T (by decide : (1 : Fin 3) ≠ 0) x y).symm ▸ root_mem T P Q B
+  · exact (meet_same T 1 x y).symm ▸ one_mem T (hq x hx y hy)
+  · exact (meet_diff T (by decide : (1 : Fin 3) ≠ 2) x y).symm ▸ root_mem T P Q B
+  · exact (meet_diff T (by decide : (2 : Fin 3) ≠ 0) x y).symm ▸ root_mem T P Q B
+  · exact (meet_diff T (by decide : (2 : Fin 3) ≠ 1) x y).symm ▸ root_mem T P Q B
+  · exact (meet_same T 2 x y).symm ▸ enum_mem T (hb x hx y hy)
 
 /-- A shifted level map retains the artificial root. -/
 def shift (a : Nat → Nat) : Nat → Nat
