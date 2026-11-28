@@ -254,7 +254,8 @@ theorem continuing_end_iff (n : Nat) (a b : Active n)
     · exact (a.val.truncate_trans (Nat.le_succ n) ha).symm.trans
         ((congrArg (restrictTable n (n+1) (Nat.le_succ n)) he).trans
           (b.val.truncate_trans (Nat.le_succ n) hb))
-    · funext j
+    · change endBits n a.val = endBits n b.val
+      funext j
       by_cases hj : j.val < n
       · let k : Fin n := ⟨j.val,hj⟩
         have h1 := columnBit_prefix ha a.val.data n j.val (Nat.lt_succ_self n)
@@ -281,8 +282,15 @@ noncomputable def endPair (n : Nat) (p : ActivePair n) :
 theorem endPair_coordinates (n : Nat) (p q : ActivePair n) (he : endPair n p = endPair n q) :
     endClass n p.left = endClass n q.left ∧ endClass n p.right = endClass n q.right := by
   have hstate : oldPair n p = oldPair n q := congrArg Prod.fst he
-  refine ⟨Prod.ext (congrArg Prod.fst hstate) (congrArg (fun z => z.2.2.1) he),
-    Prod.ext (congrArg (fun z => z.2.1) hstate) (congrArg (fun z => z.2.2.2) he)⟩
+  have hl : oldClass n p.left = oldClass n q.left :=
+    congrArg (fun z : PairState n => z.1) hstate
+  have hr : oldClass n p.right = oldClass n q.right :=
+    congrArg (fun z : PairState n => z.2.1) hstate
+  have hcl : endBits n p.left.val = endBits n q.left.val :=
+    congrArg (fun z => z.2.2.1) he
+  have hcr : endBits n p.right.val = endBits n q.right.val :=
+    congrArg (fun z => z.2.2.2) he
+  exact ⟨Prod.ext hl hcl,Prod.ext hr hcr⟩
 
 theorem endPair_terminal_first (n : Nat) (p q : ActivePair n)
     (h : p.left.val.length = n) (he : endPair n p = endPair n q) :
@@ -344,8 +352,16 @@ theorem continuing_pair_iff (n : Nat) (p q : ActivePair n)
     have hbit : continuationBit n p.left.val p.right.val = continuationBit n q.left.val q.right.val := by
       have hh := congrFun hw (⟨n,Nat.lt_succ_self n⟩ : Fin (n+1))
       simpa [pairWord,continuationBit,ne_of_gt hp,ne_of_gt hq] using hh
-    exact Prod.ext (Prod.ext (congrArg Prod.fst hc) (Prod.ext (congrArg Prod.fst hd) hword))
-      (Prod.ext hbit (Prod.ext (congrArg Prod.snd hc) (congrArg Prod.snd hd)))
+    have hl' : oldClass n p.left = oldClass n q.left :=
+      congrArg (fun z : Table n × (Fin (n+1) → Bool) => z.1) hc
+    have hr' : oldClass n p.right = oldClass n q.right :=
+      congrArg (fun z : Table n × (Fin (n+1) → Bool) => z.1) hd
+    have hcl : endBits n p.left.val = endBits n q.left.val :=
+      congrArg (fun z : Table n × (Fin (n+1) → Bool) => z.2) hc
+    have hcr : endBits n p.right.val = endBits n q.right.val :=
+      congrArg (fun z : Table n × (Fin (n+1) → Bool) => z.2) hd
+    have hold : oldPair n p = oldPair n q := Prod.ext hl' (Prod.ext hr' hword)
+    exact Prod.ext hold (Prod.ext hbit (Prod.ext hcl hcr))
 
 /-- The edge with a coded terminal label is constant on an
 end pair class, even when a surviving endpoint is another
@@ -393,7 +409,7 @@ theorem terminal_pairWord_equal (n : Nat) (hn : 3 ≤ n) (s : Label) (hs : s.len
   have hh := congrFun hc (⟨j.val,by omega⟩ : Fin (n+1))
   have hcol := (endBits_column n a.val ha j).symm.trans
     (hh.trans (endBits_column n b.val hb j))
-  simp [pairWord,pairWordBit,hsign,h1,h2,hs,hcol]
+  simp [pairWord,pairWordBit,hsign,hs,ha,hb,hcol]
 
 /-- The full end-pair class of (s,a) and (s,b) agrees whenever
 a,b are in one surviving end class. If they are distinct,
@@ -415,6 +431,7 @@ theorem endPair_leaf_columns (n : Nat) (hn : 3 ≤ n) (s : Active n)
   have hp : oldClass n a = oldClass n b := congrArg Prod.fst he
   have hc : endBits n a.val = endBits n b.val := congrArg Prod.snd he
   refine Prod.ext (Prod.ext rfl (Prod.ext hp hw)) (Prod.ext ?_ (Prod.ext rfl hc))
+  change continuationBit n s.val a.val = continuationBit n s.val b.val
   simp [continuationBit,hs]
 
 end BlockLabels

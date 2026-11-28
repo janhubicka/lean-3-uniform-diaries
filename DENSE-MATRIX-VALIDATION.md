@@ -753,3 +753,23 @@ prefixes, realization of words by completed labels, availability
 and the exact image incidences and meet checks. This is not
 a claim of verified flip absorption. Staged while CI 46156139506
 runs; no active CI restart.
+
+## Batch 20: integrate absorption invariant; repair last reported local failures
+
+CI 46156139506 (d3d1f40) compiled GradedEnumeration, BlockLabels,
+PartitionSchedule and RoleEdgeTable. This establishes the general
+schedule-to-diary theorem and designated pair-split availability
+for the actual table labels, as well as the natural enumeration
+of finite coded blocks and the role-edge table formulas. All 119
+active files passed integrity; all three regressions passed.
+Only TypeStabilization (dependent sizes in the positive cut
+case) and BlockEndClasses (projection unfolding and explicit
+product component equality) reported errors; BlockEventData
+and BlockGraph were blocked. Change the stabilization proof
+to case analysis on n, with the successor cut literally k+1
+rather than transported across k+1=n. Repair end-class equalities
+with explicit product component types and definitional unfolding.
+Integrate the staged AbsorptionLabels and AbsorptionInvariant
+implementation in the same build, rather than trigger separate
+CI for each file. Their kernel proofs, the actual graph's
+partition schedule, and final absorption are not yet verified.

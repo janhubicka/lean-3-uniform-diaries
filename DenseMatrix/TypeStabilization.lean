@@ -161,24 +161,20 @@ theorem exists_stabilised (hF : Function.Injective F) :
     change F (p k k) < F (p (k+1) (k+1)) at hh
     exact hh
   · intro n hn l hl H a b ha hb
-    let k := n-1
-    have hkn : k+1 = n := by omega
-    have hm := (chooseStep_good G K F d hF k (stages G K F d hF k)).2.2
-    have hhom : ∀ a b : Nat → Nat, FiniteTR H G.graph (n+l) n a →
-        FiniteTR H G.graph (n+l) n b →
-        profile K F (F (g (n-1))+1) (n+d) (n+l) (fun t => p (k+1) (a t.val)) =
-          profile K F (F (g (n-1))+1) (n+d) (n+l) (fun t => p (k+1) (b t.val)) := by
-      intro a b ha hb
-      have ha' : FiniteTR H G.graph (k+1+l) (k+1) a := by rw [hkn]; exact ha
-      have hb' : FiniteTR H G.graph (k+1+l) (k+1) b := by rw [hkn]; exact hb
-      have hh := hm l hl H a b ha' hb'
-      change profile K F (F (p k k)+1) (k+1+d) (k+1+l) (fun t => p (k+1) (a t.val)) =
-        profile K F (F (p k k)+1) (k+1+d) (k+1+l) (fun t => p (k+1) (b t.val)) at hh
-      change profile K F (F (p k k)+1) (n+d) (n+l) (fun t => p (k+1) (a t.val)) =
-        profile K F (F (p k k)+1) (n+d) (n+l) (fun t => p (k+1) (b t.val))
-      simpa only [hkn] using hh
-    exact TRFusion.finite_colour_persists G.graph p u hc H (k+1) (n+l) n
-      (by omega) (profile K F (F (g (n-1))+1) (n+d) (n+l)) hhom a b ha hb
+    cases n with
+    | zero => omega
+    | succ k =>
+      have hm := (chooseStep_good G K F d hF k (stages G K F d hF k)).2.2
+      have hhom : ∀ a b : Nat → Nat, FiniteTR H G.graph (k+1+l) (k+1) a →
+          FiniteTR H G.graph (k+1+l) (k+1) b →
+          profile K F (F (p k k)+1) (k+1+d) (k+1+l) (fun t => p (k+1) (a t.val)) =
+            profile K F (F (p k k)+1) (k+1+d) (k+1+l) (fun t => p (k+1) (b t.val)) := by
+        intro a b ha hb
+        exact hm l hl H a b ha hb
+      change profile K F (F (p k k)+1) (k+1+d) (k+1+l) (fun t => g (a t.val)) =
+        profile K F (F (p k k)+1) (k+1+d) (k+1+l) (fun t => g (b t.val))
+      exact TRFusion.finite_colour_persists G.graph p u hc H (k+1) (k+1+l) (k+1)
+        (by omega) (profile K F (F (p k k)+1) (k+1+d) (k+1+l)) hhom a b ha hb
 
 end TypeStabilization
 end ThreeUniformDiaries.DenseMatrix
