@@ -1133,3 +1133,16 @@ import DenseMatrix
 
 #print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.pair_split_bound_strong
 #print axioms ThreeUniformDiaries.DenseMatrix.SharpSplitCounts.finite_pair_split_bound_strong
+
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.edge_bounds
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.belowOne_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.belowTwo_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.findGreatest_congr_bounded
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.oneMeet_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.twoMeet_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.lex_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.valid_to_diary
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.diary_to_valid
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.check_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.decode_encode
+#print axioms ThreeUniformDiaries.DenseMatrix.FiniteDiaryCheck.check_encode

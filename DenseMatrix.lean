@@ -118,3 +118,4 @@ import DenseMatrix.PartitionCount
 import DenseMatrix.SharpSplitCounts
 import DenseMatrix.SharpFiniteFrameCounts
 import DenseMatrix.ThreeLeafRecursion
+import DenseMatrix.FiniteDiaryCheck

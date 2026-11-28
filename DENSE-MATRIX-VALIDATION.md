@@ -1727,3 +1727,17 @@ The pair bound is sharpened further to binomial(m,2)-1 with truncated
 subtraction: a nonempty pair set already has an initial class. This
 supports the seven-event bound used by the three-leaf recursion.
 The manuscript's weaker bound follows immediately. Pending CI.
+
+### Staged exact finite diary checker
+
+FiniteDiaryCheck defines a computable finite Boolean table, bounded
+singleton and pair agreement tests, and actual greatest-cut meets.
+The proof identifies these with the classical numerical meets, and
+checks all V/E/S clauses using only finite quantifiers. The intended
+check_iff endpoint is equivalent to the genuine finite block axioms;
+decode_encode and check_encode ensure every actual diary is included.
+This provides a direct route to an independent finite enumeration
+certificate rather than trusting a partition-program count. Staged
+pending CI. The enumerator and cardinal equivalence are not yet
+implemented; the general degree theorem remains fully verified at
+8c909d7 independently of these additions.
