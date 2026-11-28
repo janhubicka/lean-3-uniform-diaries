@@ -724,3 +724,19 @@ import DenseMatrix
 #print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.roleDiary
 #print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.is_flip
 #print axioms ThreeUniformDiaries.DenseMatrix.PreembeddingPullback.exactTR
+
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.universalTable_permitted
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.universalTable_read
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.universalLeaf_mono
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.universalLeaf_role
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.universalLeaf_edges
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.universalLeaf_embedding
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.meet_at_one_event
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.zero_columnBit
+#print axioms ThreeUniformDiaries.DenseMatrix.BlockLabels.zigzag
+#print axioms ThreeUniformDiaries.DenseMatrix.symmetricEdge_ordered
+#print axioms ThreeUniformDiaries.DenseMatrix.markerGeneric_empty
+#print axioms ThreeUniformDiaries.DenseMatrix.diary_same_marker_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.preembedding_in_universal_range
+#print axioms ThreeUniformDiaries.DenseMatrix.countable_unavoidability
+#print axioms ThreeUniformDiaries.DenseMatrix.block_universal_range

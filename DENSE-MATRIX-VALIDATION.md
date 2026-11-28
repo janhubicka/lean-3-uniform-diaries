@@ -971,3 +971,20 @@ embedding lemma gives exact full TR. Both is_flip and exactTR
 are implemented with the actual preembedding hypotheses.
 Awaiting kernel checking. This is a staged descendant, not an
 additional active CI trigger.
+
+### Staged countable unavoidability endpoint
+
+BlockUniversality.lean implements the explicit ordinary leaf
+embedding of any enumerated countable hypergraph by table columns,
+and the actual three-label zigzag in the concrete block diary.
+UnorderedCore.lean isolates the small unordered-edge interface
+from the old ATR theorem; the generic extension property is
+provided by the existing dependency-light pair-code construction
+with an empty initial marker triple. CountableUnavoidability.lean
+uses actual generic TR universality, the compiled countable
+stabilization, J1--J3, the local preembedding, the pullback and
+countable flip absorption. The endpoint countable_unavoidability
+has precisely the countable diary and universal leaf-range
+hypotheses, no assumed abstract unavoidability theorem. These
+new proofs await CI. Finite sources and the final BRD/BRS
+application are not yet integrated.

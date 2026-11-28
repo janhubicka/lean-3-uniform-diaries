@@ -74,3 +74,6 @@ import DenseMatrix.BlockSplitClasses
 import DenseMatrix.DiaryIncidenceEmbedding
 import DenseMatrix.AbsorptionIntoFlip
 import DenseMatrix.PreembeddingPullback
+import DenseMatrix.BlockUniversality
+import DenseMatrix.UnorderedCore
+import DenseMatrix.CountableUnavoidability
