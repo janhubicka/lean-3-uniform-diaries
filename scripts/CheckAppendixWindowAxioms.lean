@@ -1,0 +1,17 @@
+import DenseMatrixAppendix.EllentuckWindow
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.approx_le
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.neighborhood_image
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.closed_range
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.open_map
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.continuous
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.open_embedding
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.image_nowhereDense
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.image_meagre
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.image_baire
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.pullback_ramsey
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.pullback_null
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.window_baire_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.window_meagre_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.window_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.window_metric_souslin
