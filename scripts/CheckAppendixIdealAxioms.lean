@@ -1,0 +1,9 @@
+import DenseMatrixAppendix.SpectatorIdeal
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.range_eq_iff_matches
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.oneFrontier_range
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.twoFrontier_range
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.sameApprox_postcompose_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.branching_in_self_copy
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.certificate_no_depth_amalgamation
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.certificate_no_ideal
