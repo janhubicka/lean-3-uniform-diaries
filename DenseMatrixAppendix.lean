@@ -27,3 +27,5 @@ import DenseMatrixAppendix.SpectatorTransport
 import DenseMatrixAppendix.PaddingProjection
 import DenseMatrixAppendix.SpectatorIdeal
 import DenseMatrixAppendix.PaddedObstruction
+import DenseMatrixAppendix.AmbientObstruction
+import DenseMatrixAppendix.ForcedPrefix
