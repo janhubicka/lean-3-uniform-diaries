@@ -182,14 +182,14 @@ gives its common padding bit, not a selected source edge. -/
 theorem mappedPair_gap_bit {u i a : Nat}
     (hui : u+1 ≤ i) (hua : l u < a) (hau : a < l (u+1))
     (p : PairHistory i) :
-    pairBit (l i) (S.mapPair i p) a = b a := by
+    pairBit (l i) ((S).mapPair i p) a = b a := by
   have h := hl.monotone hui
   have ha : a < l i := hau.trans_le h
-  have hr := pairBit_restrict h hau (S.mapPair i p)
-  rw [S.mapPair_restrict (selection_extends l hl h0 b col) hui] at hr
+  have hr := pairBit_restrict h hau ((S).mapPair i p)
+  rw [(S).mapPair_restrict (selection_extends l hl h0 b col) hui] at hr
   rw [← hr]
   change pairBit (l (u+1))
-    (S.mapPair (u+1) (restrictPair (u+1) i hui p)) a = b a
+    ((S).mapPair (u+1) (restrictPair (u+1) i hui p)) a = b a
   rw [HistorySelection.mapPair]
   exact extendPair_bit b (hl (Nat.lt_succ_self u)) hua hau _
 
@@ -198,13 +198,13 @@ every later mapped singleton history. -/
 theorem mappedOne_gap_entry {u i a : Nat}
     (hui : u+1 ≤ i) (hua : l u < a) (hau : a < l (u+1))
     (p : OneHistory i) :
-    oneEntry (l i) (S.mapOne i p) a (hau.trans_le (hl.monotone hui)) =
+    oneEntry (l i) ((S).mapOne i p) a (hau.trans_le (hl.monotone hui)) =
       bitHistory (col a) a := by
-  have hr := oneEntry_restrict (hl.monotone hui) hau (S.mapOne i p)
-  rw [S.mapOne_restrict (selection_extends l hl h0 b col) hui] at hr
+  have hr := oneEntry_restrict (hl.monotone hui) hau ((S).mapOne i p)
+  rw [(S).mapOne_restrict (selection_extends l hl h0 b col) hui] at hr
   rw [← hr]
   change oneEntry (l (u+1))
-    (S.mapOne (u+1) (restrictOne (u+1) i hui p)) a hau = _
+    ((S).mapOne (u+1) (restrictOne (u+1) i hui p)) a hau = _
   rw [HistorySelection.mapOne]
   exact extendOne_entry col (hl (Nat.lt_succ_self u)) hua hau _
 
