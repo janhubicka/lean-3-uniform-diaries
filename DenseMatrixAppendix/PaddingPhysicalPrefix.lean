@@ -1,4 +1,5 @@
 import DenseMatrixAppendix.PaddingCommonPrefix
+import DenseMatrixAppendix.PaddingProjection
 
 /-! Translate common raw prefixes to actual physical ambient types.
 Both tables and normalized pair words must agree; comparing
@@ -18,7 +19,7 @@ theorem raw_table_prefix_heq (R : HistorySelection) (x r : Nat) (hx : 3 ≤ x)
       (tableAt markerBase r hr (restrictOne r (R.level x) hR
         (R.mapOne x (oneHistory H x x)))) := by
   have he := tableAt_prefix markerBase hr hR (R.mapOne x (oneHistory H x x))
-  have hcut : r = translate (c := 3) (n := 3) r := (marker_translate r hr).symm
+  have hcut : r = Projection.translate (c := 3) (n := 3) r := (marker_translate r hr).symm
   have h' := restrictHistory_cut_heq BlockLabels.parent hcut h
     (translate_mono (c := 3) (n := 3) hR) (label markerBase H R x hx).data
   exact h'.trans (heq_of_eq he)
@@ -47,7 +48,7 @@ theorem raw_word_readout (R : HistorySelection) (hR : R.Extends)
     wordAt markerBase r hr
       (restrictPair r (R.level x) hcut (R.mapPair x (pairHistory H x x y)))
       ⟨j.val,by rw [marker_translate r hr]; exact j.isLt⟩ := by
-  have hlt : j.val < translate (c := 3) (n := 3) r := by
+  have hlt : j.val < Projection.translate (c := 3) (n := 3) r := by
     rw [marker_translate r hr]
     exact j.isLt
   have hle := translate_mono (c := 3) (n := 3) hcut
@@ -155,7 +156,7 @@ theorem raw_leaf_eq (x : Nat) (hx : 3 ≤ x) (he : S.level x = T.level x)
   rw [label_action markerBase H S x hx,label_action markerBase H T x hx]
   congr 1
   apply label_ext_heq
-  · exact congrArg (translate (c := 3) (n := 3)) he
+  · exact congrArg (Projection.translate (c := 3) (n := 3)) he
   · exact tableAt_heq (hx.trans (S.level_ge_index x)) (hx.trans (T.level_ge_index x)) he h
 
 end Padding
