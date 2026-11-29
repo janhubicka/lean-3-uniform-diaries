@@ -96,15 +96,15 @@ theorem exists_tailChoice (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
           rw [← hmeet]
           exact H.twoMeetLevel_agree x y z w
         have hd := FlipPartitions.pair_bits_differ D i x y z w ht hx hz hmeet
-        have hmem : inPairClass H i x y ∧ inPairClass H i z w := by
+        have hmem : AbsorptionLabels.inPairClass H i x y ∧ AbsorptionLabels.inPairClass H i z w := by
           by_cases h : H.edge i x y
-          · have hp := positive_pair_member hxy hxL hyL h
-            exact ⟨hp,(pair_member_congr hsame).mp hp⟩
+          · have hp := AbsorptionLabels.positive_pair_member hxy hxL hyL h
+            exact ⟨hp,(AbsorptionLabels.pair_member_congr hsame).mp hp⟩
           · have h' : H.edge i z w := by
               by_contra hn
               exact hd (iff_of_false h hn)
-            have hq := positive_pair_member hzw hzL hwL h'
-            exact ⟨(pair_member_congr hsame).mpr hq,hq⟩
+            have hq := AbsorptionLabels.positive_pair_member hzw hzL hwL h'
+            exact ⟨(AbsorptionLabels.pair_member_congr hsame).mpr hq,hq⟩
         have hzero : e.val.atBit.val = 0 := by rw [hkey]; rfl
         have hdiff : ¬ (Positive (oldPair m) (pairWidth m) (pairFeature m) e.val
             (activePair B H S i x y hi hx.le hxy) ↔
