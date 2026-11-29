@@ -1,3 +1,4 @@
+import DenseMatrixAppendix.AnchoredPast
 import DenseMatrixAppendix.ProjectedSplits
 import DenseMatrixAppendix.ProjectedLabels
 import DenseMatrixAppendix.IntrinsicLocal
@@ -113,3 +114,12 @@ import DenseMatrixAppendix.ProjectionFaithfulness
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.select_one
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.select_pair
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.capped_end_state
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.block_tail_one
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.block_tail_two
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.block_past
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.marker_past
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PastData.one_agreement
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PastData.pair_agreement
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PastData.early_one
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PastData.early_two
