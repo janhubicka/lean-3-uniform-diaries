@@ -94,8 +94,13 @@ theorem active_end_eq (hs : S.Extends) (i x y : Nat) (hi : c ≤ i)
     have h1 := (endBits_column m _ hx a).trans (label_column B H S hs i x hi hix j.val hj)
     have h2 := (endBits_column m _ hy a).trans (label_column B H S hs i y hi hiy j.val hj)
     exact h1.trans ((congrFun he a).trans h2.symm)
-  · have hj' : j = ⟨m,Nat.lt_succ_self m⟩ := Fin.ext (by have h := j.isLt; omega)
-    rw [hj',endBits_flag,endBits_flag,if_neg (ne_of_gt hx),if_neg (ne_of_gt hy)]
+  · have hlt : j.val < m+1 := j.isLt
+    have hge : m ≤ j.val := Nat.le_of_not_gt hj
+    have hj' : j = ⟨m,Nat.lt_succ_self m⟩ :=
+      Fin.ext (Nat.le_antisymm (Nat.lt_succ_iff.mp hlt) hge)
+    rw [hj']
+    exact ((endBits_flag m _).trans (if_neg (ne_of_gt hx))).trans
+      (((endBits_flag m _).trans (if_neg (ne_of_gt hy))).symm)
 
 /-- Choose the designated first-bit singleton split at the selected
 block, with exact membership and incidence on every active leaf. -/
@@ -105,7 +110,7 @@ theorem select_one (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
     ∃ e : OneEvent (mu (c := c) (n := n) S i),
       e.val.atBit.val = 0 ∧
       (∀ x (hix : i < x), IsLeaf H x →
-        (oldClass _ (activeLabel B H S i x hi hix.le) = e.val.cls ↔ inOneClass H i x)) ∧
+        (oldClass _ (activeLabel B H S i x hi hix.le) = e.val.cls ↔ AbsorptionLabels.inOneClass H i x)) ∧
       (∀ x (hix : i < x), IsLeaf H x →
         (Positive (oldClass (mu (c := c) (n := n) S i)) (mu (c := c) (n := n) S i + 1) (oneFeature _) e.val
           (activeLabel B H S i x hi hix.le) ↔ H.edge 0 i x)) := by
@@ -120,7 +125,7 @@ theorem select_one (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
   let e : OneEvent m := ⟨designatedOneKey m s,
     designatedOne_present m hm s (active_prefix_permitted m a)⟩
   have hclass (x : Nat) (hx : i < x) (hl : IsLeaf H x) :
-      oldClass m (activeLabel B H S i x hi hx.le) = s ↔ inOneClass H i x :=
+      oldClass m (activeLabel B H S i x hi hx.le) = s ↔ AbsorptionLabels.inOneClass H i x :=
     (active_one_iff B H S hs hf D C i x v hi hx.le hiv.le hl hv).trans
       (AbsorptionLabels.oneClass_of_positive D i x v hr hv he).symm
   refine ⟨e,rfl,hclass,?_⟩
@@ -129,7 +134,7 @@ theorem select_one (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
     (activeLabel B H S i x hi hx.le) ↔ _
   rw [designatedOne_positive,hclass x hx hl,active_end_zero B H S hs hf i x hi hx,
     FlipPartitions.edgeBit_true]
-  exact ⟨And.right,fun h => ⟨positive_one_member hl h,h⟩⟩
+  exact ⟨And.right,fun h => ⟨AbsorptionLabels.positive_one_member hl h,h⟩⟩
 
 /-- Choose the designated first-bit pair split from its actual
 realized state, not from an assumed availability axiom. -/
@@ -139,7 +144,7 @@ theorem select_pair (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
     ∃ e : PairEvent (mu (c := c) (n := n) S i),
       e.val = designatedKey _ e.val.cls ∧
       (∀ x y (hix : i < x) (hxy : x < y), IsLeaf H x → IsLeaf H y →
-        (oldPair _ (activePair B H S i x y hi hix.le hxy) = e.val.cls ↔ inPairClass H i x y)) ∧
+        (oldPair _ (activePair B H S i x y hi hix.le hxy) = e.val.cls ↔ AbsorptionLabels.inPairClass H i x y)) ∧
       (∀ x y (hix : i < x) (hxy : x < y), IsLeaf H x → IsLeaf H y →
         (Positive (oldPair _) (pairWidth _) (pairFeature _) e.val
           (activePair B H S i x y hi hix.le hxy) ↔ H.edge i x y)) := by
@@ -153,7 +158,7 @@ theorem select_pair (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
     omega
   let e : PairEvent m := ⟨designatedKey m R,designatedPair_present_of_active m hm p⟩
   have hclass (x y : Nat) (hx : i < x) (hxy : x < y) (hl : IsLeaf H x) (hl' : IsLeaf H y) :
-      oldPair m (activePair B H S i x y hi hx.le hxy) = R ↔ inPairClass H i x y :=
+      oldPair m (activePair B H S i x y hi hx.le hxy) = R ↔ AbsorptionLabels.inPairClass H i x y :=
     (active_pair_iff B H S hs hf D C M i x y v w hi hx.le hiv.le hxy hvw hl hl' hv hw).trans
       (AbsorptionLabels.pairClass_of_positive D i x y v w hr hvw hv hw he).symm
   refine ⟨e,rfl,hclass,?_⟩
@@ -165,7 +170,7 @@ theorem select_pair (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
   change continuationBit m (activePair B H S i x y hi hx.le hxy).left.val
     (activePair B H S i x y hi hx.le hxy).right.val = edgeBit H i x y at hh
   rw [hh,FlipPartitions.edgeBit_true]
-  exact ⟨And.right,fun h => ⟨positive_pair_member hxy hl hl' h,h⟩⟩
+  exact ⟨And.right,fun h => ⟨AbsorptionLabels.positive_pair_member hxy hl hl' h,h⟩⟩
 
 /-- The full end state at a common first terminal is equal.
 The cap therefore survives the extra pair and singleton
