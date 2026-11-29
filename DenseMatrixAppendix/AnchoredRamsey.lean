@@ -170,7 +170,7 @@ theorem totalAction_factorization (E : Anchor B blockGraph)
 
 /-- The entire iterated metric Souslin field of genuine anchored
 diary embeddings is Ramsey. The fixed prefix is never discarded. -/
-theorem anchored_diary_souslin (A'' : Anchor B H) (E : Anchor B blockGraph) (colors : Nat)
+theorem anchored_diary_souslin (sourceAnchor : Anchor B H) (E : Anchor B blockGraph) (colors : Nat)
     (χ : TRDomain H blockGraph c → Fin colors)
     (hχ : ∀ k, FunctionSouslinOn (TRDomain H blockGraph c) {a | χ a = k}) :
     ∃ f : Nat → Nat, ∃ hf : ExactTR blockGraph blockGraph c f,
@@ -182,12 +182,12 @@ theorem anchored_diary_souslin (A'' : Anchor B H) (E : Anchor B blockGraph) (col
     functionSouslin_trace Y {a | χ a = k} (hχ k)
   let I := identityStrongSubtree (wedge3 historyFactors)
   let stem := r (c+1) I
-  let sets : Fin colors → Set Reservoir := fun k => totalAction A' ⁻¹' F k
+  let sets : Fin colors → Set Reservoir := fun k => totalAction sourceAnchor ⁻¹' F k
   have hram (k : Fin colors) :
       IsRamseyOnBasicNeighborhoods (S := reservoirSystem) (sets k) :=
     metric_souslin_ramsey (generalRamsey (wedge3 historyFactors))
       (generalIsMetricallyClosed (wedge3 historyFactors))
-      (totalAction_preimage_souslin A' _ (hF k))
+      (totalAction_preimage_souslin sourceAnchor _ (hF k))
   have hne : (reservoirSystem.neighborhood stem I).Nonempty :=
     ⟨I,reservoirSystem.self_mem_levelNeighborhood (c+1) I⟩
   obtain ⟨U,hU,hmono⟩ := decide_family (S := reservoirSystem) sets
@@ -195,7 +195,7 @@ theorem anchored_diary_souslin (A'' : Anchor B H) (E : Anchor B blockGraph) (col
   have hu : Stem c U := hU.2
   let f := totalAction E U
   have hf := totalAction_exact E U hu
-  let a₀ : Y := ⟨totalAction A' U,totalAction_exact A' U hu⟩
+  let a₀ : Y := ⟨totalAction sourceAnchor U,totalAction_exact sourceAnchor U hu⟩
   let k := χ a₀
   have hmem : U ∈ sets k := by
     change a₀.val ∈ F k
@@ -209,9 +209,9 @@ theorem anchored_diary_souslin (A'' : Anchor B H) (E : Anchor B blockGraph) (col
     · exact ((Set.disjoint_left.mp h) ⟨reservoirSystem.le_refl U,hu⟩ hmem).elim
   refine ⟨f,hf,k,?_⟩
   intro a
-  obtain ⟨V,hVU,hstem,hfactor⟩ := totalAction_factorization A' E a.val a.property U hu
+  obtain ⟨V,hVU,hstem,hfactor⟩ := totalAction_factorization sourceAnchor E a.val a.property U hu
   have hvB := hsub (show V ∈ reservoirSystem.neighborhood stem U from ⟨hVU,hstem⟩)
-  change totalAction A' V ∈ F k at hvB
+  change totalAction sourceAnchor V ∈ F k at hvB
   rw [hfactor] at hvB
   have ht : (⟨f ∘ a.val,hf.comp a.property⟩ : Y) ∈
       (Subtype.val : Y → (Nat → Nat)) ⁻¹' F k := hvB
