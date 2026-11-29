@@ -452,3 +452,42 @@ previous independent axiom audits. This count measures the listed
 endpoints, not all mathematical obligations. New source proofs
 are not claimed as verified. One advance of the validation ref
 after staging; no finite/numerical branch changes.
+
+## Batch 15: anchored prefix and expanded transfer checked; general finite dimension
+
+Exact-head CI 46207532420 at 5a9cc3a passed 108 core, 15
+physical-event/spectator, 13 vector-wedge and 9 expanded-transfer
+endpoints (145 total). AnchoredPast compiled entirely; its eight
+endpoints are included in the independent core audit.
+
+Repair final anchored assembly: give the selected one/pair meet
+lemmas explicit active-label arguments and a local larger heartbeat
+budget, remove a redundant tactic, avoid dependent rewriting of
+the cut index, and use the already established self and capped
+meet equalities directly. EllentuckWindow's three remaining
+implicit-level errors are resolved by explicit types on the
+Ramsey/null pullback facts.
+
+GeneralVectorGeometry and GeneralFixedVectorEllentuck generalize
+the exact checked three-coordinate wedge geometry to Fin (d+1)
+for every natural d. GeneralVectorRelative adds the literal
+relative-coloring endpoint. These adapters preserve the existing
+three-coordinate proofs and finite dependency graph during
+validation; after the generic version checks the specialized
+appendix can be reduced to wrappers. This addresses the broader
+positive finite dimension in the manuscript, rather than silently
+validating only dimension three.
+
+SpectatorTransport packages the two padded-copy maps with matching
+corresponding actual ambient types, the omitted spectator and
+cross-edge. The certificate transports along any exact diary map,
+even into an arbitrarily chosen proper copy, preserving the
+physical cut and the required nonedges. This verifies the transfer
+reduction once the certificate is constructed, not padded-copy
+existence or the full ideal impossibility. The new source
+declarations are pending CI.
+
+Manifest: 231 endpoints; 145 previously axiom-checked.
+This count is manifest coverage, not a percentage of all remaining
+mathematical tasks. One validation ref update for all staged
+changes. No changes to the finite or numerical validation branches.
