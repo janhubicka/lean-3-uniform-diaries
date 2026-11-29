@@ -57,7 +57,13 @@ def fixedSystem : ApproximationSystem where
 theorem fixed_approx_iff (n : Nat) (V W : FixedPoint T k) :
     (fixedSystem T k).approx n V = (fixedSystem T k).approx n W ↔
       vectorApprox (k+n) V.val = vectorApprox (k+n) W.val :=
-  ⟨congrArg Subtype.val,Subtype.ext⟩
+  by
+    change (⟨vectorApprox (k+n) V.val,⟨V,rfl⟩⟩ : FixedApprox T k n) =
+      ⟨vectorApprox (k+n) W.val,⟨W,rfl⟩⟩ ↔ _
+    constructor
+    · exact congrArg Subtype.val
+    · intro h
+      exact Subtype.ext h
 
 /-- Matching the fixed scalar stem puts a scalar tree in the image
 of the fixed vector space. This is the missing surjectivity for
