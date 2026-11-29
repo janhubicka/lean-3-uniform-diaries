@@ -1,0 +1,11 @@
+import DenseMatrixAppendix.PaddingProjection
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.marker_translate
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.marker_wordAt_bit
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_label_length
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_label_column_gap
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_pair_column_gap
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.paddedAction_exact
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.paddedAction_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.paddedAction_grade
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_no_spectator_edge
