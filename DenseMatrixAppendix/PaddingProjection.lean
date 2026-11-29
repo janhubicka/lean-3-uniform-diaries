@@ -13,15 +13,15 @@ open Ordered3Graph DiaryLeafPriority BlockLabels Projection
 namespace Padding
 
 theorem marker_translate (j : Nat) (hj : 3 ≤ j) :
-    translate (c := 3) (n := 3) j = j := by
-  unfold translate
+    Projection.translate (c := 3) (n := 3) j = j := by
+  unfold Projection.translate
   omega
 
 theorem marker_wordAt_bit (i a : Nat) (ha : 3 ≤ a) (hai : a < i)
-    (p : PairHistory i) (h : a < translate (c := 3) (n := 3) i) :
+    (p : PairHistory i) (h : a < Projection.translate (c := 3) (n := 3) i) :
     wordAt markerBase i (ha.trans hai.le) p ⟨a,h⟩ = pairBit i p a := by
-  have he : (⟨a,h⟩ : Fin (translate (c := 3) (n := 3) i)) =
-      ⟨translate (c := 3) (n := 3) a,translate_strict ha hai⟩ :=
+  have he : (⟨a,h⟩ : Fin (Projection.translate (c := 3) (n := 3) i)) =
+      ⟨Projection.translate (c := 3) (n := 3) a,translate_strict ha hai⟩ :=
     Fin.ext (marker_translate a ha).symm
   rw [he]
   exact wordAt_new markerBase ha hai p
@@ -40,19 +40,19 @@ theorem padded_label_column_gap (H : Ordered3Graph Nat) {u x r a : Nat}
     columnBit (label markerBase H S x hx).length (label markerBase H S x hx).data r a =
       col r a := by
   have hrl : r < l x := hru.trans_le (hl.monotone hux)
-  have hlt : a < translate (c := 3) (n := 3) r := by
+  have hlt : a < Projection.translate (c := 3) (n := 3) r := by
     rw [marker_translate r hr]
     exact har
   have hentry := mappedOne_gap_entry l hl h0 b col hux hur hru
     (oneHistory H x x)
   have hh := tableAt_column markerBase hr hrl ((S).mapOne x (oneHistory H x x)) a hlt
   change columnBit (label markerBase H S x hx).length (label markerBase H S x hx).data
-    (translate (c := 3) (n := 3) r) a = _ at hh
+    (Projection.translate (c := 3) (n := 3) r) a = _ at hh
   rw [hentry] at hh
   have hbit := marker_wordAt_bit r a ha har (bitHistory (col r) r) hlt
   calc
     _ = columnBit (label markerBase H S x hx).length (label markerBase H S x hx).data
-        (translate (c := 3) (n := 3) r) a := by rw [marker_translate r hr]
+        (Projection.translate (c := 3) (n := 3) r) a := by rw [marker_translate r hr]
     _ = _ := hh
     _ = _ := hbit
     _ = _ := bitHistory_bit (col r) r a har
@@ -65,7 +65,7 @@ theorem padded_pair_column_gap (H : Ordered3Graph Nat) {u x y a : Nat}
   have hxl : 3 ≤ l x := hx.trans (strictMono_nat_ge l hl x)
   have hal : a < l x := hau.trans_le (hl.monotone hux)
   have hlt : a < mu (c := 3) (n := 3) S x := by
-    change a < translate (c := 3) (n := 3) (l x)
+    change a < Projection.translate (c := 3) (n := 3) (l x)
     rwa [marker_translate (l x) hxl]
   have hh := label_column markerBase H S (selection_extends l hl h0 b col)
     x y hx hxy a hlt
