@@ -83,6 +83,26 @@ jobs:
           }
           python3 scripts/check_axiom_log.py proof-audit/appendix-vector-axioms.log scripts/CheckAppendixVectorAxioms.lean
 
+      - name: Audit independent Ellentuck window transport
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixWindowAxioms.lean > proof-audit/appendix-window-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-window-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-window-axioms.log scripts/CheckAppendixWindowAxioms.lean
+
+      - name: Audit fixed vector Ellentuck endpoints
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixFixedVectorAxioms.lean > proof-audit/appendix-fixed-vector-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-fixed-vector-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-fixed-vector-axioms.log scripts/CheckAppendixFixedVectorAxioms.lean
+
       - name: Check every new exported endpoint
         run: |
           mkdir -p proof-audit
