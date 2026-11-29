@@ -89,6 +89,8 @@ theorem block_tail_above (k B : Nat) :
   have hl : l c = c+(B+1) := by simp [l,tailLevels]
   have hbound := (strictMono_nat_ge BlockBoundary.start BlockBoundary.start_strictMono e.event.1).trans
     (BlockBoundary.start_le e.event.1 e.event.2)
+  change B < f c
+  rw [he]
   omega
 
 theorem block_cut_branching (k d : Nat) (hd : BlockBoundary.start k < d) :
