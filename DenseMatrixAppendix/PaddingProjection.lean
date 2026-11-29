@@ -45,7 +45,7 @@ theorem padded_label_column_gap (H : Ordered3Graph Nat) {u x r a : Nat}
     exact har
   have hentry := mappedOne_gap_entry l hl h0 b col hux hur hru
     (oneHistory H x x)
-  have hh := tableAt_column markerBase hr hrl (S.mapOne x (oneHistory H x x)) a hlt
+  have hh := tableAt_column markerBase hr hrl ((S).mapOne x (oneHistory H x x)) a hlt
   change columnBit (label markerBase H S x hx).length (label markerBase H S x hx).data
     (translate (c := 3) (n := 3) r) a = _ at hh
   rw [hentry] at hh
@@ -70,7 +70,7 @@ theorem padded_pair_column_gap (H : Ordered3Graph Nat) {u x y a : Nat}
   have hh := label_column markerBase H S (selection_extends l hl h0 b col)
     x y hx hxy a hlt
   have hbit := marker_wordAt_bit (l x) a ha hal
-    (S.mapPair x (pairHistory H x x y)) hlt
+    ((S).mapPair x (pairHistory H x x y)) hlt
   calc
     _ = columnBit (label markerBase H S y (hx.trans hxy.le)).length
         (label markerBase H S y (hx.trans hxy.le)).data
