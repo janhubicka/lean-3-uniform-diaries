@@ -148,23 +148,25 @@ was skipped. -/
 theorem pair_child_readout (R : HistorySelection) (hR : R.Extends)
     {k i : Nat} (hi : k+1 ≤ i) (p : PairHistory i) :
     restrictPair (R.level k+1) (R.level i)
-      ((R.increasing (Nat.lt_succ_self k)).trans (R.increasing.monotone hi))
+      ((Nat.succ_le_of_lt (R.increasing (Nat.lt_succ_self k))).trans (R.increasing.monotone hi))
       (R.mapPair i p) =
     let u := restrictPair (k+1) i hi p
     pairChild (R.level k) (R.mapPair k u.1) (R.mapPair k u.2.1)
       (R.mapPair k u.2.2.1) u.2.2.2 := by
-  rw [← restrictPair_trans (R.increasing (Nat.lt_succ_self k)) (R.increasing.monotone hi)]
+  rw [← restrictPair_trans (Nat.succ_le_of_lt (R.increasing (Nat.lt_succ_self k)))
+    (R.increasing.monotone hi)]
   rw [R.mapPair_restrict hR hi]
   exact hR.pair k _
 
 theorem one_child_readout (R : HistorySelection) (hR : R.Extends)
     {k i : Nat} (hi : k+1 ≤ i) (p : OneHistory i) :
     restrictOne (R.level k+1) (R.level i)
-      ((R.increasing (Nat.lt_succ_self k)).trans (R.increasing.monotone hi))
+      ((Nat.succ_le_of_lt (R.increasing (Nat.lt_succ_self k))).trans (R.increasing.monotone hi))
       (R.mapOne i p) =
     let u := restrictOne (k+1) i hi p
     oneChild (R.level k) (R.mapOne k u.1) (R.mapPair k u.2) := by
-  rw [← restrictOne_trans (R.increasing (Nat.lt_succ_self k)) (R.increasing.monotone hi)]
+  rw [← restrictOne_trans (Nat.succ_le_of_lt (R.increasing (Nat.lt_succ_self k)))
+    (R.increasing.monotone hi)]
   rw [R.mapOne_restrict hR hi]
   exact hR.one k _
 
