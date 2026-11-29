@@ -189,7 +189,7 @@ theorem fullAction_mono (hc : CorrectCut B) :
 
 theorem full_past (P : PastData H c (leafAction B S H)) :
     PastData H c (fullAction B H S hs hf D C M) := by
-  refine ⟨P.prefix,?_,?_⟩
+  refine ⟨P.prefix_agreement,?_,?_⟩
   · intro a b x hab hbx hb hl
     rw [fullAction_leaf B H S hs hf D C M x hl]
     exact P.one a b x hab hbx hb hl
@@ -207,8 +207,8 @@ theorem fullAction_data (hc : CorrectCut B) (P : PastData H c (leafAction B S H)
   have hpast (i : Nat) (hi : i < c) (hi3 : 3 ≤ i) :
       (H.edge 0 1 i ↔ blockGraph.edge 0 1 i) ∧
       (H.edge 0 2 i ↔ blockGraph.edge 0 2 i) :=
-    ⟨P.prefix 0 1 i (by omega) (by omega) hi,
-      P.prefix 0 2 i (by omega) (by omega) hi⟩
+    ⟨P.prefix_agreement 0 1 i (by omega) (by omega) hi,
+      P.prefix_agreement 0 2 i (by omega) (by omega) hi⟩
   have hl (i : Nat) (h : IsLeaf H i) : IsLeaf blockGraph (f i) := by
     by_cases hi : c ≤ i
     · rw [show f i = leafAction B S H i from fullAction_leaf B H S hs hf D C M i h]
