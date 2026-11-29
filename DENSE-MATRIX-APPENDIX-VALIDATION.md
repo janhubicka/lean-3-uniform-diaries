@@ -627,3 +627,39 @@ count source-only proofs as validated. The main outstanding
 mathematical verification is now the concrete padded certificate
 and its final wrappers; the general ambient reduction itself
 awaits its first check. One consolidated validation-ref update.
+
+## Batch 19: all positive countable theorems audited; negative interfaces
+
+Exact-head CI 46212777154 at 0aae604 passed 250 unique endpoints
+(123 core, 22 obstruction, 13 vector, 15 window, 17 fixed vector,
+9 expanded transfer, 22 general geometry, 7 ideal, 10 positive,
+12 raw padding). In particular AnchoredRamsey, ExpandedRamsey and
+PaddingHistories compiled in full. The final positive audit passed
+all ten endpoints, including the full countable diary, relative,
+intrinsic local and expanded structure results with arbitrary
+iterated Souslin operations. The only reported primary failures
+were two arithmetic goals in AmbientObstruction (id not reduced
+by omega) and ambiguity of the name translate in PaddingProjection.
+
+Qualify Projection.translate throughout the two padding projection
+modules, explicitly reduce the identity cut, and expose the target
+block event in the last tail-bound calculation. Decouple raw
+common-prefix lemmas from physical projection, so Lean checks both
+in parallel. Give them independent audit manifests (13 and 9
+endpoints respectively), removing those entries from the downstream
+padding audit.
+
+One source-facing bridge is added in AmbientLocal: the checked
+local theorem on a representative f is transferred to an arbitrary
+nonempty [a,Y] using the literal ambient frontier approximation.
+This is the exact neighborhood form of thm:app-local, with the
+marker-only cut representing the empty approximation. It adds two
+manifest endpoints rather than changing the mathematical scope.
+
+Coverage is 250/353 manifest endpoints at the last checked
+head; A 79/79, B 8/8, C 101/101, D 30/32, E 32/133.
+The ambient wrapper and negative appendix remain to be checked.
+Separate positive results from all negative dependencies.
+The next batches should repair compiler errors, not add further
+helper theorems unless necessary to close a statement. No changes
+to the finite or numerical branches.
