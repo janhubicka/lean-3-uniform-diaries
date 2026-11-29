@@ -175,3 +175,30 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.glue_bot_initialPart
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.glue_approx_iff
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.glue_neighborhood_iff
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.approx_le
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.neighborhood_image
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.closed_range
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.open_map
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.continuous
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.open_embedding
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.image_nowhereDense
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.image_meagre
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.image_baire
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.pullback_ramsey
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.pullback_null
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.window_baire_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.window_meagre_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.window_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.WindowEmbedding.window_metric_souslin
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.fixedSystem
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.fixed_approx_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.fixed_range_of_approx
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.fixedWindow
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.vector_full_ellentuck
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.vector_metric_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.vector_relative_colouring
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.prefixOpen_trace
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.metricSouslin_trace
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.relative_reservoir_colouring
