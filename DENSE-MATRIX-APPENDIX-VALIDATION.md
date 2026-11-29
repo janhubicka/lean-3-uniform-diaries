@@ -491,3 +491,46 @@ Manifest: 231 endpoints; 145 previously axiom-checked.
 This count is manifest coverage, not a percentage of all remaining
 mathematical tasks. One validation ref update for all staged
 changes. No changes to the finite or numerical validation branches.
+
+## Batch 16: anchored lift compiled; padding and ideal assembly
+
+Exact-head CI 46210526086 at fe9db3f passed 116 core, 22 spectator,
+13 vector-wedge, 15 window-transport, 9 expanded-transfer, and 22
+general-vector-geometry endpoints (197 total). AnchoredLift also
+compiled in full; add its seven manifest endpoints to the core audit.
+The entire incidence and meet preservation argument now compiles.
+The remaining reported positive-theorem issues are two fixed-vector
+Subtype.ext elaboration errors and final AnchoredRamsey interfaces.
+Specify the approximation subtype, give the stem arguments explicitly,
+and include the source Anchor in the theorem signature.
+
+PaddingHistories constructs genuine HistorySelection data with any
+strictly increasing prescribed level sequence fixing the initial
+markers. Raw histories are extended by specified right inverses of
+the parent maps, with common unused bits and common unused column
+histories. The extension maps are injective by restriction, and
+the selected children remain exactly the prescribed ones.
+PaddingProjection uses the marker anchor and the compiled full
+anchored lift to obtain exact padded diary maps, their physical
+block grades, the two separate skipped-coordinate readouts, and
+the within-copy nonedge with the first omitted block. The normalized
+marker projection imposes complementary bits 1 and 2 on unused
+columns; this is harmless for the spectator argument, which only
+needs bit 3. It is not an implementation of all arbitrary columns
+of the original table-recursion observation.
+
+SpectatorIdeal proves preservation AND reflection of equality of the
+entire intrinsic approximation under postcomposition, so branching
+is transported even when the distinguishing data are frontier
+types rather than vertex prefixes. Package the necessary
+prefix-containment and finite-depth consequences of A.2 and the
+ideal assumptions. The ordinary and ideal contradictions are
+conditional on a padded spectator certificate (and source branching
+for the ideal). The remaining gap is assembly of that certificate:
+a shared physical prefix and corresponding types, a cross-edge and
+the existence of the relevant source branching witness.
+
+All 28 added manifest endpoints await CI. Manifest now 259
+endpoints; 197 previously axiom-checked, plus seven compiled
+anchored-lift endpoints awaiting audit. No validation credit for
+uncompiled source. One validation-ref update for this batch.
