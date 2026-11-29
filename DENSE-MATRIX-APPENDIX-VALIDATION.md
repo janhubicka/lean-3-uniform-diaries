@@ -581,3 +581,49 @@ axiom audit is pending. The specialized and general versions are
 retained until the whole appendix checks, then redundant proof
 implementations can be removed. One consolidated validation-ref
 advance, no changes to the finite/numerical branches.
+
+## Batch 18: general vector theorem audited; external fibers and forced depth prefix
+
+Exact-head CI 46212285604 at b65efbb passed 228 independent
+manifest endpoints: 123 core, 22 spectator, 13 vector-wedge,
+15 window, 17 fixed-vector, 9 expanded-transfer, 22 general
+geometry, and 7 ideal. This includes the full general finite
+positive dimension vector Ellentuck and relative Souslin theorem.
+The integrated build failed on a sourceAnchor spelling mistake
+and two raw-padding readout rewrite mismatches. Fix these using
+a stable explicit binder and separately typed restriction equalities.
+No weakening of any theorem. Also make the source-level lower
+bounds explicit in PaddingPhysicalPrefix before its first build.
+
+AmbientObstruction proves that exact composition with a fixed
+embedding p transports the complete intrinsic neighborhood
+bijectively, preserving and reflecting the ambient frontier
+data and containment. A refinement below p factors through p,
+and equality of its depth approximation forces a prefix-fixing
+factor. This handles arbitrary external ambient diaries, without
+requiring an extension to an ambient self-map. Transport branching
+and the conditional depth/ideal contradictions using the same
+fiber equivalence.
+
+ForcedPrefix derives prefix containment from the literal
+nonemptiness consequence of A.3(1) at a depth with movable tail:
+if a distinguished prefix vertex lies outside the depth prefix,
+shift the tail past its preimage and contradict nonemptiness.
+PaddedObstruction now connects the generic external theorems
+to universal padded certificates, and connects the prefix lemma
+to complete-block tail movability, including the marker cut.
+Both ordinary A.3(2) and ideal impossibility are stated with
+A.3(1) instead of a separately imposed prefix-containment
+assumption for complete-block spaces.
+
+The newly added 19 generic ambient/prefix
+endpoints are independently audited, even if the concrete
+padding construction fails to compile. Another 6
+unconditional wrapper endpoints depend on the padded certificate.
+Separate the ten final positive diary endpoints and twelve
+raw padding endpoints into their own audits. The manifest now
+has 351 entries, with 228 previously axiom-checked. Do not
+count source-only proofs as validated. The main outstanding
+mathematical verification is now the concrete padded certificate
+and its final wrappers; the general ambient reduction itself
+awaits its first check. One consolidated validation-ref update.
