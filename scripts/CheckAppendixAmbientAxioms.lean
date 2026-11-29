@@ -1,0 +1,21 @@
+import DenseMatrixAppendix.ForcedPrefix
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.AmbientAt
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ambientAt_self
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.range_comp_subset_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ambientAt_comp_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ambientAt_image
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ambientAt_subset_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.factor_same_approx
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.contained_prefix_cut
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ambient_certificate_obstruction
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ambient_no_depth_amalgamation
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.AmbientBranching
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ambient_branching_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ambient_no_ideal
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.TailMovable
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.NonemptyAtDepth
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.tail_avoids
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.forced_prefix_of_nonempty
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ambientPrefixDepth_of_nonempty
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.no_amalgamation_of_nonempty
