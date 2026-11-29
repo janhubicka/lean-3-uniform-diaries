@@ -80,10 +80,10 @@ theorem raw_one_type (r x : Nat) (hr : 3 ≤ r) (hx : 3 ≤ x)
   obtain ⟨k,rfl⟩ : ∃ k, r = k+3 := ⟨r-3,by omega⟩
   let a : Active (k+3) := ⟨label markerBase H S x hx,by
     rw [label_length]
-    exact hS.trans_eq (marker_translate (S.level x) (by omega)).symm⟩
+    exact hS.trans_eq (marker_translate (S.level x) (hx.trans (S.level_ge_index x))).symm⟩
   let b : Active (k+3) := ⟨label markerBase H T x hx,by
     rw [label_length]
-    exact hT.trans_eq (marker_translate (T.level x) (by omega)).symm⟩
+    exact hT.trans_eq (marker_translate (T.level x) (hx.trans (T.level_ge_index x))).symm⟩
   rw [label_action markerBase H S x hx,label_action markerBase H T x hx]
   change blockGraph.SameOneTypeBelow (BlockBoundary.start k) (leafVertex a.val) (leafVertex b.val)
   apply (BlockBoundary.one_types k a b).mpr
@@ -109,16 +109,16 @@ theorem raw_two_type (hS : S.Extends) (hT : T.Extends)
   have hty := ht.trans (T.increasing.monotone hxy.le)
   let a : Active (k+3) := ⟨label markerBase H S x hx,by
     rw [label_length]
-    exact hs.trans_eq (marker_translate (S.level x) (by omega)).symm⟩
+    exact hs.trans_eq (marker_translate (S.level x) (hx.trans (S.level_ge_index x))).symm⟩
   let b : Active (k+3) := ⟨label markerBase H S y (hx.trans hxy.le),by
     rw [label_length]
-    exact hsy.trans_eq (marker_translate (S.level y) (by omega)).symm⟩
+    exact hsy.trans_eq (marker_translate (S.level y) ((hx.trans hxy.le).trans (S.level_ge_index y))).symm⟩
   let a' : Active (k+3) := ⟨label markerBase H T x hx,by
     rw [label_length]
-    exact ht.trans_eq (marker_translate (T.level x) (by omega)).symm⟩
+    exact ht.trans_eq (marker_translate (T.level x) (hx.trans (T.level_ge_index x))).symm⟩
   let b' : Active (k+3) := ⟨label markerBase H T y (hx.trans hxy.le),by
     rw [label_length]
-    exact hty.trans_eq (marker_translate (T.level y) (by omega)).symm⟩
+    exact hty.trans_eq (marker_translate (T.level y) ((hx.trans hxy.le).trans (T.level_ge_index y))).symm⟩
   let p : ActivePair (k+3) := ⟨a,b,label_earlier markerBase H S x y hx hxy⟩
   let q : ActivePair (k+3) := ⟨a',b',label_earlier markerBase H T x y hx hxy⟩
   rw [label_action markerBase H S x hx,label_action markerBase H S y (hx.trans hxy.le),
