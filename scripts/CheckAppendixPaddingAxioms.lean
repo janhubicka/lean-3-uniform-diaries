@@ -1,0 +1,23 @@
+import DenseMatrixAppendix.PaddingProjection
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extend_self
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extend_step
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.restrict_extend_middle
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.restrict_extend
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extend_injective
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.bitHistory_bit
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extendPair_bit
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extendOne_entry
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.selection
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.selection_extends
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.mappedPair_gap_bit
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.mappedOne_gap_entry
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.marker_translate
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.marker_wordAt_bit
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_label_length
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_label_column_gap
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_pair_column_gap
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.paddedAction_exact
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.paddedAction_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.paddedAction_grade
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_no_spectator_edge
