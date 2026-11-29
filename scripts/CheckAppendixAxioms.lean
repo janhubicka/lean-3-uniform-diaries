@@ -373,3 +373,6 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_ambient_depth
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_ambient_no_amalgamation_of_A3_1
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_ambient_no_ideal_of_A3_1
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ambient_local_of_relative
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.block_ambient_local_souslin
