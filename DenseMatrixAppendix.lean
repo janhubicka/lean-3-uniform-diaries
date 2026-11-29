@@ -20,3 +20,5 @@ import DenseMatrixAppendix.VectorWedge
 import DenseMatrixAppendix.EllentuckWindow
 import DenseMatrixAppendix.FixedVectorEllentuck
 import DenseMatrixAppendix.RelativeReservoir
+import DenseMatrixAppendix.ExpandedTransfer
+import DenseMatrixAppendix.ExpandedRamsey
