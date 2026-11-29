@@ -1,0 +1,12 @@
+import DenseMatrixAppendix.ExpandedRamsey
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.onStem_exact
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.onStem_pointwise_bound
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.totalAction_prefix_bound
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.totalAction_preimage_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.totalAction_factorization
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.anchored_diary_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.countable_diary_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.block_relative_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.block_intrinsic_local_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ExpandedTransfer.countable_expanded_souslin
