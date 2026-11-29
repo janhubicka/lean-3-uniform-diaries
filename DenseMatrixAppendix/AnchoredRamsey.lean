@@ -43,17 +43,20 @@ noncomputable def onStem (U : Reservoir) (hu : Stem c U) : Nat → Nat :=
 
 theorem onStem_exact (U : Reservoir) (hu : Stem c U) :
     ExactTR H blockGraph c (onStem A U hu) := by
-  unfold onStem
-  dsimp only
-  exact fullAction_exact _ _ _ _ _ _ _ _ A.cut (A.past _ _ _)
+  let hr := WedgeCoordinates.root_of_fixedStem historyFactors U c hu
+  let R := HistoryRealization.ofWedge U hr
+  have hfixed := HistoryRealization.wedge_selection_fixed U hr c hu
+  exact fullAction_exact B H R.S R.extension hfixed A.diary A.faithful A.markers A.cut
+    (A.past R.S R.extension hfixed)
 
 theorem onStem_leaf (U : Reservoir) (hu : Stem c U) (x : Nat) (hx : IsLeaf H x) :
     onStem A U hu x =
       leafAction B (HistoryRealization.ofWedge U
         (WedgeCoordinates.root_of_fixedStem historyFactors U c hu)).S H x := by
-  unfold onStem
-  dsimp only
-  exact fullAction_leaf _ _ _ _ _ _ _ _ x hx
+  let hr := WedgeCoordinates.root_of_fixedStem historyFactors U c hu
+  let R := HistoryRealization.ofWedge U hr
+  exact fullAction_leaf B H R.S R.extension
+    (HistoryRealization.wedge_selection_fixed U hr c hu) A.diary A.faithful A.markers x hx
 
 theorem onStem_same_leaf (U V : Reservoir) (hu : Stem c U) (hv : Stem c V)
     (h : Nat) (he : r (h+1) U = r (h+1) V)
@@ -167,6 +170,7 @@ theorem totalAction_factorization (E : Anchor B blockGraph)
 
 /-- The entire iterated metric Souslin field of genuine anchored
 diary embeddings is Ramsey. The fixed prefix is never discarded. -/
+include A in
 theorem anchored_diary_souslin (E : Anchor B blockGraph) (colors : Nat)
     (χ : TRDomain H blockGraph c → Fin colors)
     (hχ : ∀ k, FunctionSouslinOn (TRDomain H blockGraph c) {a | χ a = k}) :
