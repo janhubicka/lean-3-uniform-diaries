@@ -1,4 +1,4 @@
-import DenseMatrixAppendix.PaddingProjection
+import DenseMatrixAppendix.PaddingHistories
 import DenseMatrixAppendix.SpectatorIdeal
 
 /-!
