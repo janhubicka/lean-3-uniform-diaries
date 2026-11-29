@@ -366,3 +366,42 @@ returning a tree SHA. Stage the files on appendix-next (no automatic
 CI), then advance appendix once. No change to the finite proof or
 numerical branches. Full manifest now 160 endpoints, 90 previously
 axiom-audited, no new verification credit until CI completes.
+
+## Batch 13: actual projected labels compiled; fixed-stem topological transport
+
+Exact-head CI 46204224792 at 2bc1972 passed 84 core + 15
+independent physical-event and spectator endpoints (99 audited).
+ProjectedLabels now compiled completely; add its 15 endpoints to
+the independent core audit. VectorWedge reported just one failure,
+a transparency mismatch between the explicit none constructor and
+the ambient bottom notation in glue_vector. Explicitly change the
+goal to the ambient type before transporting root_mem.
+
+ProjectedSplits reported a last-coordinate Fin index arithmetic
+failure and missing AbsorptionLabels names. Use explicit natural
+inequalities to obtain the last index and compose endBits_flag
+equalities. Qualify the relevant class/membership names in both
+ProjectedSplits and the downstream AnchoredLift to avoid collision
+with projection names. No change to the geometric statements.
+
+New source modules:
+* EllentuckWindow: generic approximation-index shift with saturated
+  image at the fixed prefix. Prove exact neighborhood image, closed
+  range, open embedding, image of nowhere dense/meagre/Baire sets,
+  Ramsey and null pullback, both full equivalences, arbitrary Souslin
+  schemes and the entire iterated metric Souslin field.
+* FixedVectorEllentuck: actual fixed-vector approximation system,
+  including empty approximation, and its scalar window embedding
+  with shift k+1. Instantiate the full equivalences and Souslin
+  closure for all fixed stem lengths k, including k=0.
+* RelativeReservoir: relative metric-open and Souslin traces and
+  finite-color homogenization on a nonempty actual [a,B].
+  The coloring need not be extended measurably outside its domain.
+
+These 25 endpoints are implemented in source but not yet checked.
+The full manifest is now 185 endpoints; previous axiom-checked
+coverage is 99/185 (53.5%). Independent audits distinguish the
+generic transport from the actual vector geometry and the fixed
+vector corollaries, even if an unrelated module fails. The
+finite baseline and numerical branches are unchanged.
+Stage the full batch and advance the validation ref only once.
