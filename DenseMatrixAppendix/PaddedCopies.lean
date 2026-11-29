@@ -134,7 +134,7 @@ theorem common_end_two (k x y : Nat) (hk : 3 ≤ k) (hkc : k < c)
   have he1 := one_child_common L0 L1 M0 M1 (schedule_zero c 0) (schedule_zero c 1)
     zeroBit zeroBit zeroColumn (crossColumn c) (show k+1 ≤ y from hix.trans hxy)
     hlev (fun _ _ => rfl) hcol (oneHistory H y y)
-    (h0.trans (M0.monotone hxy.le)) (h1.trans (M1.monotone hxy.le))
+    (h0.trans ((M0).monotone hxy.le)) (h1.trans ((M1).monotone hxy.le))
   have hep := pair_child_common L0 L1 M0 M1 (schedule_zero c 0) (schedule_zero c 1)
     zeroBit zeroBit zeroColumn (crossColumn c) (show k+1 ≤ x from hix)
     hlev (fun _ _ => rfl) (pairHistory H x x y) h0 h1
@@ -151,12 +151,14 @@ theorem common_end_two (k x y : Nat) (hk : 3 ≤ k) (hkc : k < c)
   exact ht
 
 theorem copy0_before_end (k : Nat) (hk : 3 ≤ k) : F0 k < commonEnd c k := by
+  change F0 k < BlockBoundary.start (L0 k+1-3)
   obtain ⟨e,he,hg⟩ := paddedAction_grade L0 M0 (schedule_zero c 0)
     zeroBit zeroColumn H D (schedule_markers c 0) k hk
   rw [he]
   exact (BlockBoundary.before_start_iff _ e).mpr (by omega)
 
 theorem copy1_before_end (k : Nat) (hk : 3 ≤ k) (hkc : k < c) : F1 k < commonEnd c k := by
+  change F1 k < BlockBoundary.start (L0 k+1-3)
   obtain ⟨e,he,hg⟩ := paddedAction_grade L1 M1 (schedule_zero c 1)
     zeroBit (crossColumn c) H D (schedule_markers c 1) k hk
   rw [he]
@@ -164,6 +166,7 @@ theorem copy1_before_end (k : Nat) (hk : 3 ≤ k) (hkc : k < c) : F1 k < commonE
   exact (BlockBoundary.before_start_iff _ e).mpr (by omega)
 
 theorem copy0_after_end (k x : Nat) (hk : 3 ≤ k) (hix : k < x) : commonEnd c k ≤ F0 x := by
+  change BlockBoundary.start (L0 k+1-3) ≤ F0 x
   obtain ⟨e,he,hg⟩ := paddedAction_grade L0 M0 (schedule_zero c 0)
     zeroBit zeroColumn H D (schedule_markers c 0) x (hk.trans hix.le)
   rw [he]
@@ -175,6 +178,7 @@ theorem copy0_after_end (k x : Nat) (hk : 3 ≤ k) (hix : k < x) : commonEnd c k
 
 theorem copy1_after_end (k x : Nat) (hk : 3 ≤ k) (hkc : k < c) (hix : k < x) :
     commonEnd c k ≤ F1 x := by
+  change BlockBoundary.start (L0 k+1-3) ≤ F1 x
   obtain ⟨e,he,hg⟩ := paddedAction_grade L1 M1 (schedule_zero c 1)
     zeroBit (crossColumn c) H D (schedule_markers c 1) x (hk.trans hix.le)
   rw [he]
@@ -301,7 +305,7 @@ theorem spectator_before_image (i : Nat) (hi : 3 ≤ i) :
     leafVertex spectatorLabel < F0 i := by
   obtain ⟨e,he,hg⟩ := paddedAction_grade L0 M0 (schedule_zero c 0)
     zeroBit zeroColumn H D (schedule_markers c 0) i hi
-  have hL := (schedule_gap_three c 0 hc).trans_le (M0.monotone hi)
+  have hL := (schedule_gap_three c 0 hc).trans_le ((M0).monotone hi)
   have hw := leafEvent_grade spectatorLabel
   change (leafEvent spectatorLabel).1+3 = 3 at hw
   rw [he]
@@ -318,7 +322,7 @@ theorem cross_edge (x : Nat) (hx : c ≤ x) (hl : IsLeaf H x) :
   have hab := (schedule_interleaved c x hc hx).2
   have hwa : spectatorLabel.length < a.length := by
     rw [ha]
-    exact (schedule_gap_three c 0 hc).trans_le (M0.monotone hl.1)
+    exact (schedule_gap_three c 0 hc).trans_le ((M0).monotone hl.1)
   have hlt : a.length < b.length := by rw [ha,hb]; exact hab
   rw [paddedAction_leaf L0 M0 (schedule_zero c 0) zeroBit zeroColumn H D (schedule_markers c 0) x hl,
     paddedAction_leaf L1 M1 (schedule_zero c 1) zeroBit (crossColumn c) H D (schedule_markers c 1) x hl]
