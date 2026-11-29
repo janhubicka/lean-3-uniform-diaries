@@ -224,7 +224,8 @@ theorem window_baire_iff (R : AbstractRamseySpace A) (hc : A.IsMetricallyClosed)
       IsRamseyOnBasicNeighborhoods (S := S) X := by
   refine ⟨?_,baire_of_basicRamsey⟩
   intro h
-  have hr := e.pullback_ramsey ((full_baire_iff R hc (e.map '' X)).mp (e.image_baire h))
+  have hr : IsRamseyOnBasicNeighborhoods (S := S) (e.map ⁻¹' (e.map '' X)) :=
+    e.pullback_ramsey ((full_baire_iff R hc (e.map '' X)).mp (e.image_baire h))
   rwa [Set.preimage_image_eq _ e.injective] at hr
 
 include e in
@@ -235,7 +236,8 @@ theorem window_meagre_iff (R : AbstractRamseySpace A) (hc : A.IsMetricallyClosed
   letI : TopologicalSpace S.Point := S.ellentuckTopology
   refine ⟨?_,fun h => (nowhereDense_of_basicNull h).isMeagre⟩
   intro h
-  have hr := e.pullback_null ((full_meagre_iff R hc (e.map '' X)).mp (e.image_meagre h))
+  have hr : IsRamseyNullOnBasicNeighborhoods (S := S) (e.map ⁻¹' (e.map '' X)) :=
+    e.pullback_null ((full_meagre_iff R hc (e.map '' X)).mp (e.image_meagre h))
   rwa [Set.preimage_image_eq _ e.injective] at hr
 
 include e in
@@ -244,7 +246,9 @@ theorem window_souslin (R : AbstractRamseySpace A) (hc : A.IsMetricallyClosed)
     IsRamseyOnBasicNeighborhoods (S := S) (Souslin.operation F) := by
   have hA (s) : IsRamseyOnBasicNeighborhoods (S := A) (e.map '' F s) :=
     (full_baire_iff R hc _).mp (e.image_baire (baire_of_basicRamsey (h s)))
-  have hr := e.pullback_ramsey (basic_souslin R hc (fun s => e.map '' F s) hA)
+  have hr : IsRamseyOnBasicNeighborhoods (S := S)
+      (e.map ⁻¹' Souslin.operation (fun s => e.map '' F s)) :=
+    e.pullback_ramsey (basic_souslin R hc (fun s => e.map '' F s) hA)
   rw [souslin_preimage] at hr
   have he : (fun s => e.map ⁻¹' (e.map '' F s)) = F :=
     funext (fun s => Set.preimage_image_eq _ e.injective)
