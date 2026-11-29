@@ -1,3 +1,4 @@
+import DenseMatrixAppendix.ProjectedSplits
 import DenseMatrixAppendix.ProjectedLabels
 import DenseMatrixAppendix.IntrinsicLocal
 import DenseMatrixAppendix.ProjectionFaithfulness
@@ -102,3 +103,13 @@ import DenseMatrixAppendix.ProjectionFaithfulness
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_word_at_cut
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_continuation
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.label_normalEdge
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.active_oldClass
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.active_oldPair
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.active_one_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.active_pair_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.active_end_zero
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.active_end_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.select_one
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.select_pair
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Projection.capped_end_state
