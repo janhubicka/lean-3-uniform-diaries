@@ -405,3 +405,50 @@ generic transport from the actual vector geometry and the fixed
 vector corollaries, even if an unrelated module fails. The
 finite baseline and numerical branches are unchanged.
 Stage the full batch and advance the validation ref only once.
+
+## Batch 14: checked vector geometry and designated splits; expanded structure transfer
+
+Exact-head CI 46205271824 at 69b9955 passed 99 core, 15
+physical-event/spectator, and 13 vector-wedge endpoints (127
+total). ProjectedSplits compiled entirely, including selection of
+the actual designated splits and equality of capped end states;
+its 9 endpoints are now also included in the independent core audit.
+
+Repair AnchoredPast: prefix is a reserved Lean token, so rename
+the PastData field to prefix_agreement and update AnchoredLift.
+Avoid dependent rewriting of the capped source meet expression;
+compute the image minimum as a separate equality with the let-bound
+meet and use its inequality. The past-prefix interface is otherwise
+unchanged. In EllentuckWindow use the IsClosed constructor, insert
+the explicit topology instances for open_embedding, distinguish
+the preimage of an interior from the interior of a preimage, and
+include the window embedding in the four theorem declarations
+where it appears only in the proofs.
+
+New source modules ExpandedTransfer and ExpandedRamsey use the
+already checked CountableSupport.countable_support and
+SupportLanguage.preserves_lift theorems. The domain is the actual
+functions from an arbitrary infinite induced leaf set to the target
+leaf subtype, with injection and preservation/reflection of every
+finite-language support relation. The restriction of exact diary
+embeddings onto this domain is surjective; finitely many leaf
+coordinates have a finite source-prefix bound. Pull back arbitrary
+iterated Souslin operations, commute restriction with postcomposition,
+and apply the countable diary theorem. The transfer itself is
+independently audited; the unconditional countable expanded
+structure endpoint awaits the anchored theorem. The finite source
+case remains covered by BigRamseyStructure.expanded_ramsey.
+
+The vector geometry now checked uses exactly three coordinate
+trees, as required for the 3-uniform application. The manuscript
+states the general finite positive dimension version; its broader
+quantification still needs a dimension-generic adapter. The full
+fixed-stem topological result is pending compilation. The padded-copy
+existence and ideal obstruction remain open; the six conditional
+spectator endpoints are checked.
+
+Manifest grows to 195 endpoints, of which 127 have passed the
+previous independent axiom audits. This count measures the listed
+endpoints, not all mathematical obligations. New source proofs
+are not claimed as verified. One advance of the validation ref
+after staging; no finite/numerical branch changes.
