@@ -32,6 +32,7 @@ structure TailChoice (i : Nat) (hi : c ≤ i) where
       blockGraph.twoMeetLevel (leafAction B S H x) (leafAction B S H y)
         (leafAction B S H z) (leafAction B S H w) = vertex event)
 
+set_option maxHeartbeats 2000000 in
 theorem exists_tailChoice (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
     (D : RoleDiary H) (C : BaseFaithful B H) (M : BaseMarkers B H)
     (i : Nat) (hi : c ≤ i) : Nonempty (TailChoice B H S i hi) := by
@@ -73,7 +74,8 @@ theorem exists_tailChoice (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
             (activeLabel B H S i y hi hy.le)) :=
           fun h => hd ((hbit x hx hxL).symm.trans (h.trans (hbit y hy hyL)))
         rw [label_action B H S x (hi.trans hx.le),label_action B H S y (hi.trans hy.le)]
-        exact PhysicalEvent.one_meet_at m hm e _ _ hzero
+        exact PhysicalEvent.one_meet_at m hm e
+          (activeLabel B H S i x hi hx.le) (activeLabel B H S i y hi hy.le) hzero
           ((hclass x hx hxL).mpr hmemX) ((hclass y hy hyL).mpr hmemY) hdiff
     · intro h
       exact (ho.2.2 h.2.2).elim
@@ -116,7 +118,8 @@ theorem exists_tailChoice (hs : S.Extends) (hf : ∀ j < c, S.level j = j)
           label_action B H S y (hi.trans (hx.le.trans hxy.le)),
           label_action B H S z (hi.trans hz.le),
           label_action B H S w (hi.trans (hz.le.trans hzw.le))]
-        exact PhysicalEvent.pair_meet_at m hm e _ _ hzero
+        exact PhysicalEvent.pair_meet_at m hm e
+          (activePair B H S i x y hi hx.le hxy) (activePair B H S i z w hi hz.le hzw) hzero
           ((hclass x y hx hxy hxL hyL).mpr hmem.1)
           ((hclass z w hz hzw hzL hwL).mpr hmem.2) hdiff
 
@@ -159,7 +162,6 @@ theorem marker_correctCut : CorrectCut markerBase := by
 theorem block_correctCut (k : Nat) : CorrectCut (blockBase k) := by
   unfold CorrectCut
   congr 1
-  omega
 
 theorem fullAction_mono (hc : CorrectCut B) :
     StrictMono (fullAction B H S hs hf D C M) := by
@@ -178,9 +180,10 @@ theorem fullAction_mono (hc : CorrectCut B) :
       have hgrade := b.grade
       have hn : n ≤ mu (c := c) (n := n) S j := by unfold mu translate; omega
       have hcut : c ≤ vertex b.event := by
-        rw [show c = BlockBoundary.start (n-3) from hc]
         by_contra hn'
-        have h := (BlockBoundary.before_start_iff (n-3) b.event).mp (by omega)
+        have hbad : vertex b.event < c := Nat.lt_of_not_ge hn'
+        have hbad' : vertex b.event < BlockBoundary.start (n-3) := hbad.trans_eq hc
+        have h := (BlockBoundary.before_start_iff (n-3) b.event).mp hbad'
         omega
       exact (Nat.lt_of_not_ge hi).trans_le hcut
   · rw [fullAction_fixed B H S hs hf D C M j (by omega),
@@ -287,7 +290,8 @@ theorem fullAction_one_meets (hc : CorrectCut B) (P : PastData H c (leafAction B
       (fullAction_fixed B H S hs hf D C M) x y hx hy hi
   · by_cases hxy : x = y
     · subst y
-      rw [SplitImages.self_oneMeet,SplitImages.self_oneMeet]
+      rw [SplitImages.self_oneMeet]
+      exact congrArg f (SplitImages.self_oneMeet H x).symm
     · have hrole := D.singleton_meets x y hx hy hxy
       have hbefore := SplitImages.one_split_before hrole hx hy rfl
       have hic : c ≤ i := by omega
@@ -327,8 +331,7 @@ theorem fullAction_two_meets (hc : CorrectCut B) (P : PastData H c (leafAction B
         label_action B H S y (hxc.trans hxy.le),
         label_action B H S w (hxc.trans hzw.le)]
       have ht : H.SameTwoTypeBelow x x y x w := by
-        rw [← h]
-        exact H.twoMeetLevel_agree x y x w
+        simpa only [h] using H.twoMeetLevel_agree x y x w
       exact PhysicalEvent.capped_meet _ (by have hn := B.n_ge; unfold mu translate; omega)
         (activePair B H S x x y hxc le_rfl hxy)
         (activePair B H S x x w hxc le_rfl hzw) rfl rfl
