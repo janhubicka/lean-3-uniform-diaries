@@ -38,7 +38,7 @@ theorem schedule_after (c s i : Nat) (hc : 3 < c) (hi : c ≤ i) :
   simp [schedule,show ¬ i < 3 by omega,not_lt_of_ge hi]
 
 theorem schedule_gap_three (c s : Nat) (hc : 3 < c) :
-    3 < schedule c s 3 := by rw [schedule_before c s 3 le_rfl hc]; omega
+    3 < schedule c s 3 := by simp [schedule,hc]
 
 theorem schedule_interleaved (c x : Nat) (hc : 3 < c) (hx : c ≤ x) :
     schedule c 1 (x-1) < schedule c 0 x ∧ schedule c 0 x < schedule c 1 x := by
@@ -104,12 +104,12 @@ theorem common_end_one (k x : Nat) (hk : 3 ≤ k) (hkc : k < c)
     (hix : k < x) (hx : IsLeaf H x) :
     blockGraph.SameOneTypeBelow (commonEnd c k) (F0 x) (F1 x) := by
   have hr : 3 ≤ L0 k+1 := by have h := strictMono_nat_ge L0 M0 k; omega
-  have h0 : L0 k+1 ≤ L0 x := M0 hix
+  have h0 : L0 k+1 ≤ L0 x := Nat.succ_le_of_lt (M0 hix)
   have h1 : L0 k+1 ≤ L1 x := by
     rw [schedule_common c k hkc]
-    exact M1 hix
+    exact Nat.succ_le_of_lt (M1 hix)
   have he := one_child_common L0 L1 M0 M1 (schedule_zero c 0) (schedule_zero c 1)
-    zeroBit zeroBit zeroColumn (crossColumn c) (show k+1 ≤ x from hix)
+    zeroBit zeroBit zeroColumn (crossColumn c) (Nat.succ_le_of_lt hix)
     (fun j hj => schedule_common c j (hj.trans_lt hkc))
     (fun _ _ => rfl) (fun r hr => columns_common c k r hkc hr)
     (oneHistory H x x) h0 h1
@@ -123,20 +123,20 @@ theorem common_end_two (k x y : Nat) (hk : 3 ≤ k) (hkc : k < c)
     (hix : k < x) (hxy : x < y) (hx : IsLeaf H x) (hy : IsLeaf H y) :
     blockGraph.SameTwoTypeBelow (commonEnd c k) (F0 x) (F0 y) (F1 x) (F1 y) := by
   have hr : 3 ≤ L0 k+1 := by have h := strictMono_nat_ge L0 M0 k; omega
-  have h0 : L0 k+1 ≤ L0 x := M0 hix
-  have h1 : L0 k+1 ≤ L1 x := by rw [schedule_common c k hkc]; exact M1 hix
+  have h0 : L0 k+1 ≤ L0 x := Nat.succ_le_of_lt (M0 hix)
+  have h1 : L0 k+1 ≤ L1 x := by rw [schedule_common c k hkc]; exact Nat.succ_le_of_lt (M1 hix)
   have hlev : ∀ j ≤ k, L0 j = L1 j := fun j hj => schedule_common c j (hj.trans_lt hkc)
   have hcol : ∀ r < L0 k, zeroColumn r = crossColumn c r :=
     fun r hr => columns_common c k r hkc hr
   have he0 := one_child_common L0 L1 M0 M1 (schedule_zero c 0) (schedule_zero c 1)
-    zeroBit zeroBit zeroColumn (crossColumn c) (show k+1 ≤ x from hix)
+    zeroBit zeroBit zeroColumn (crossColumn c) (Nat.succ_le_of_lt hix)
     hlev (fun _ _ => rfl) hcol (oneHistory H x x) h0 h1
   have he1 := one_child_common L0 L1 M0 M1 (schedule_zero c 0) (schedule_zero c 1)
-    zeroBit zeroBit zeroColumn (crossColumn c) (show k+1 ≤ y from hix.trans hxy)
+    zeroBit zeroBit zeroColumn (crossColumn c) (Nat.succ_le_of_lt (hix.trans hxy))
     hlev (fun _ _ => rfl) hcol (oneHistory H y y)
     (h0.trans ((M0).monotone hxy.le)) (h1.trans ((M1).monotone hxy.le))
   have hep := pair_child_common L0 L1 M0 M1 (schedule_zero c 0) (schedule_zero c 1)
-    zeroBit zeroBit zeroColumn (crossColumn c) (show k+1 ≤ x from hix)
+    zeroBit zeroBit zeroColumn (crossColumn c) (Nat.succ_le_of_lt hix)
     hlev (fun _ _ => rfl) (pairHistory H x x y) h0 h1
   have ht := raw_two_type H S0 S1
     (selection_extends L0 M0 (schedule_zero c 0) zeroBit zeroColumn)
