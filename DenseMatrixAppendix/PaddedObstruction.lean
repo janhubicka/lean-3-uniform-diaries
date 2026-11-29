@@ -87,11 +87,11 @@ theorem block_tail_above (k B : Nat) :
   have hg := e.grade
   change e.event.1 + 3 = k+3+(l c-c) at hg
   have hl : l c = c+(B+1) := by simp [l,tailLevels]
-  have hbound := (strictMono_nat_ge BlockBoundary.start BlockBoundary.start_strictMono e.event.1).trans
-    (BlockBoundary.start_le e.event.1 e.event.2)
-  change B < f c
-  rw [he]
-  omega
+  have hbound : e.event.1 ≤ vertex e.event :=
+    (strictMono_nat_ge BlockBoundary.start BlockBoundary.start_strictMono e.event.1).trans
+      (BlockBoundary.start_le e.event.1 e.event.2)
+  have hgrade : B < e.event.1 := by omega
+  exact (hgrade.trans_le hbound).trans_eq he.symm
 
 theorem block_cut_branching (k d : Nat) (hd : BlockBoundary.start k < d) :
     IntrinsicBranching blockGraph (BlockBoundary.start k) d id id := by
@@ -110,7 +110,7 @@ theorem block_cut_branching (k d : Nat) (hd : BlockBoundary.start k < d) :
   · intro he
     have h := he.1 c hd
     change c = f c at h
-    omega
+    exact (ne_of_lt (show c < f c from hbig)) h
 
 theorem block_no_ideal (k d : Nat) (hc : 3 < BlockBoundary.start k)
     (hd : BlockBoundary.start k < d)
@@ -150,7 +150,7 @@ theorem block_tail_movable (k : Nat) : TailMovable blockGraph (BlockBoundary.sta
 
 /-- A.3(1) forces prefix containment at all the complete block
 depths, even for the marker-only approximation at index zero. -/
-def block_ambient_depth {L : Ordered3Graph Nat} {p : Nat → Nat}
+noncomputable def block_ambient_depth {L : Ordered3Graph Nat} {p : Nat → Nat}
     (hp : ExactTR blockGraph L 3 p) (c : Nat)
     (blocks : Nat → Nat) (depth : (Nat → Nat) → Option Nat)
     (hfinite : ∀ a, ExactTR blockGraph L 3 a → Set.range a ⊆ Set.range p →
