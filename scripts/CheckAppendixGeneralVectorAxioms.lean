@@ -1,0 +1,24 @@
+import DenseMatrixAppendix.GeneralVectorGeometry
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.generalWedge_rank
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralWedgeCoordinates.tag_injective
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralWedgeCoordinates.tag_root_child
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralWedgeCoordinates.tag_child
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralWedgeCoordinates.coordinate_sourceLevel
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralWedgeCoordinates.coordinate_refines
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralWedgeCoordinates.vector
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralWedgeCoordinates.stem_sourceLevel_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralWedgeCoordinates.root_of_fixedStem
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.tag_lt
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.tag_cover_reflect
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.bot_cover_tag_root
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.gluedLevels_strict
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.glue_root
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.vector_glue
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.glue_vector
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.rootedEquiv
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.glue_refines_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.glue_tag_initialPart
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.glue_bot_initialPart
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.glue_approx_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.GeneralVectorWedge.glue_neighborhood_iff
