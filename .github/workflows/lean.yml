@@ -173,6 +173,36 @@ jobs:
           }
           python3 scripts/check_axiom_log.py proof-audit/appendix-padding-base-axioms.log scripts/CheckAppendixPaddingBaseAxioms.lean
 
+      - name: Audit independent physical padding projection
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixPaddingProjectionAxioms.lean > proof-audit/appendix-padding-projection-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-padding-projection-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-padding-projection-axioms.log scripts/CheckAppendixPaddingProjectionAxioms.lean
+
+      - name: Audit independent common raw history prefix
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixPaddingCommonAxioms.lean > proof-audit/appendix-padding-common-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-padding-common-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-padding-common-axioms.log scripts/CheckAppendixPaddingCommonAxioms.lean
+
+      - name: Audit literal arbitrary local neighborhoods
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixLocalAxioms.lean > proof-audit/appendix-local-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-local-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-local-axioms.log scripts/CheckAppendixLocalAxioms.lean
+
       - name: Check every new exported endpoint
         run: |
           mkdir -p proof-audit
