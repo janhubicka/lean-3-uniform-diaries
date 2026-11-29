@@ -143,6 +143,36 @@ jobs:
           }
           python3 scripts/check_axiom_log.py proof-audit/appendix-ideal-axioms.log scripts/CheckAppendixIdealAxioms.lean
 
+      - name: Audit independent final positive diary Ramsey theorems
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixPositiveAxioms.lean > proof-audit/appendix-positive-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-positive-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-positive-axioms.log scripts/CheckAppendixPositiveAxioms.lean
+
+      - name: Audit external ambient and A3(1) prefix transport
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixAmbientAxioms.lean > proof-audit/appendix-ambient-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-ambient-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-ambient-axioms.log scripts/CheckAppendixAmbientAxioms.lean
+
+      - name: Audit independent raw padding selectors
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixPaddingBaseAxioms.lean > proof-audit/appendix-padding-base-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-padding-base-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-padding-base-axioms.log scripts/CheckAppendixPaddingBaseAxioms.lean
+
       - name: Check every new exported endpoint
         run: |
           mkdir -p proof-audit
