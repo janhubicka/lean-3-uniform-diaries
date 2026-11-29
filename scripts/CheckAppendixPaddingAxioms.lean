@@ -1,29 +1,7 @@
 import DenseMatrixAppendix.PaddedObstruction
 import DenseMatrixAppendix.PaddingProjection
 
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.marker_translate
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.marker_wordAt_bit
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_label_length
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_label_column_gap
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_pair_column_gap
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.paddedAction_exact
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.paddedAction_leaf
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.paddedAction_grade
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_no_spectator_edge
 
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extendHistory_congr
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extendHistory_heq
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.pairChild_heq
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.oneChild_heq
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.restrictHistory_heq
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.restrictHistory_cut_heq
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.root_heq
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.mapPair_common
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.mapOne_common
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.pair_child_readout
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.one_child_readout
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.pair_child_common
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.one_child_common
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.raw_table_prefix_heq
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.raw_table_agree
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.raw_word_readout
