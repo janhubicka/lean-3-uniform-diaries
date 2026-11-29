@@ -1,3 +1,4 @@
+import DenseMatrixAppendix.SpectatorTransport
 import DenseMatrixAppendix.PhysicalEvent
 import DenseMatrixAppendix.SpectatorObstruction
 
@@ -17,3 +18,11 @@ import DenseMatrixAppendix.SpectatorObstruction
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.one_meet_at
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.pair_meet_at
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.PhysicalEvent.capped_meet
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.cut_comp
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Frontier.sameApprox_precompose_fixed
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.SpectatorCertificate.same_approx
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.SpectatorCertificate.transport
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.SpectatorCertificate.transport_range0
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.SpectatorCertificate.transport_range1
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.spectator_certificate_obstruction
