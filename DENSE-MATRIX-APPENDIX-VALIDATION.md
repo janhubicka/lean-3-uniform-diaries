@@ -534,3 +534,50 @@ All 28 added manifest endpoints await CI. Manifest now 259
 endpoints; 197 previously axiom-checked, plus seven compiled
 anchored-lift endpoints awaiting audit. No validation credit for
 uncompiled source. One validation-ref update for this batch.
+
+## Batch 17: full vector Ellentuck compiled; concrete padded certificate
+
+Exact-head CI 46211350531 at 3749ae5 passed 123 core, 22 spectator,
+13 vector-wedge, 15 window, 10 fixed-vector/relative, 9 expanded,
+22 general-vector-geometry, and 7 ideal endpoints (221 total).
+Both FixedVectorEllentuck and GeneralFixedVectorEllentuck compiled,
+as did RelativeReservoir and GeneralVectorRelative. Add the seven
+general fixed-vector endpoints to the independent fixed-vector audit.
+AnchoredRamsey has only a parser error: a docstring cannot precede
+include A in. Make the source anchor an explicit argument.
+PaddingHistories failed only at local-notation field syntax in the
+two skipped readout theorems; use parenthesized notation there and
+in the downstream modules.
+
+New source modules:
+* PaddingCommonPrefix: equality of dependent selected raw histories
+  over a shared level schedule; locality of restriction to the
+  immediate child before the next selected level, even when the
+  later selected levels of the two maps differ.
+* PaddingPhysicalPrefix: read the actual block-diagram types from
+  the restricted raw histories, with the full normalized word and
+  actual table prefix, including marker bits.
+* PaddedCopies: concrete common initial schedule and interleaved
+  tails; recover identical earlier split events from their exact
+  meet witnesses, rather than claiming that two independently
+  chosen witness events are definitionally identical. Construct
+  the omitted length-three spectator, prove its within-copy
+  nonedges and a cross-edge, assemble the SpectatorCertificate.
+  The cross column can be filled at every unused block beyond
+  the common prefix, since only one such bit is needed.
+* PaddedObstruction: existence of a future leaf by universality;
+  assemble the negative self-copy depth/ideal conclusions.
+  At complete block cuts, use the already compiled anchored
+  lift with an arbitrarily large first skipped interval to
+  obtain actual branching. No abstract amalgamation assumption.
+
+67 new manifest entries (including supporting data
+definitions); all await their first compilation. The manifest has
+326 endpoints and 221 independently audited at the preceding
+revision. The full external-ambient version of the obstruction and
+the A.3(1)-forces-prefix remark are still separate obligations.
+The general vector proof is now compiled, but its seven endpoint
+axiom audit is pending. The specialized and general versions are
+retained until the whole appendix checks, then redundant proof
+implementations can be removed. One consolidated validation-ref
+advance, no changes to the finite/numerical branches.
