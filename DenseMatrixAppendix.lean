@@ -24,3 +24,5 @@ import DenseMatrixAppendix.ExpandedTransfer
 import DenseMatrixAppendix.ExpandedRamsey
 import DenseMatrixAppendix.GeneralVectorRelative
 import DenseMatrixAppendix.SpectatorTransport
+import DenseMatrixAppendix.PaddingProjection
+import DenseMatrixAppendix.SpectatorIdeal
