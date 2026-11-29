@@ -53,7 +53,7 @@ theorem neighborhood_image (n : Nat) (x B : S.Point) :
 theorem closed_range :
     @IsClosed A.Point A.ellentuckTopology (Set.range e.map) := by
   letI : TopologicalSpace A.Point := A.ellentuckTopology
-  apply isClosed_iff_compl_open.mpr
+  constructor
   apply (A.isOpen_ellentuck_iff _).mpr
   intro y hy
   refine ⟨d,A.approx d y,y,A.self_mem_levelNeighborhood d y,?_⟩
@@ -91,8 +91,10 @@ theorem continuous :
     (approx_le A ((e.approx_iff n t x).mpr ht.2) (by omega)).trans hxB.2⟩
 
 theorem open_embedding :
-    @Topology.IsOpenEmbedding S.Point A.Point S.ellentuckTopology A.ellentuckTopology e.map :=
-  Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap
+    @Topology.IsOpenEmbedding S.Point A.Point S.ellentuckTopology A.ellentuckTopology e.map := by
+  letI : TopologicalSpace S.Point := S.ellentuckTopology
+  letI : TopologicalSpace A.Point := A.ellentuckTopology
+  exact Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap
     e.continuous e.injective e.open_map
 
 /-- The closed image makes the category transfer particularly simple:
@@ -109,9 +111,12 @@ theorem image_nowhereDense {X : Set S.Point}
     closure_minimal (by rintro t ⟨x,_,rfl⟩; exact ⟨x,rfl⟩) e.closed_range
   obtain ⟨x,rfl⟩ := hcl (interior_subset hy)
   have hpre : e.map ⁻¹' interior (closure (e.map '' X)) ⊆ closure X := by
-    rw [e.open_embedding.isEmbedding.closure_eq_preimage_closure_image X]
     intro t ht
-    exact interior_subset ht
+    have hh : e.map t ∈ closure (e.map '' X) :=
+      interior_subset (show e.map t ∈ interior (closure (e.map '' X)) from ht)
+    have hh' : t ∈ e.map ⁻¹' closure (e.map '' X) := hh
+    rw [← e.open_embedding.isEmbedding.closure_eq_preimage_closure_image X] at hh'
+    exact hh'
   have hsub := interior_maximal hpre (isOpen_interior.preimage e.continuous)
   have hx : x ∈ interior (closure X) := hsub hy
   change interior (closure X) = ∅ at h
@@ -212,6 +217,7 @@ theorem pullback_null {X : Set A.Point}
     exact (Set.disjoint_left.mp hdis)
       ⟨(e.order_iff t z).mpr ht.1,(e.approx_iff n t x).mpr ht.2⟩ htX
 
+include e in
 theorem window_baire_iff (R : AbstractRamseySpace A) (hc : A.IsMetricallyClosed)
     (X : Set S.Point) :
     @BaireMeasurableSet S.Point S.ellentuckTopology X ↔
@@ -221,6 +227,7 @@ theorem window_baire_iff (R : AbstractRamseySpace A) (hc : A.IsMetricallyClosed)
   have hr := e.pullback_ramsey ((full_baire_iff R hc (e.map '' X)).mp (e.image_baire h))
   rwa [Set.preimage_image_eq _ e.injective] at hr
 
+include e in
 theorem window_meagre_iff (R : AbstractRamseySpace A) (hc : A.IsMetricallyClosed)
     (X : Set S.Point) :
     @IsMeagre S.Point S.ellentuckTopology X ↔
@@ -231,6 +238,7 @@ theorem window_meagre_iff (R : AbstractRamseySpace A) (hc : A.IsMetricallyClosed
   have hr := e.pullback_null ((full_meagre_iff R hc (e.map '' X)).mp (e.image_meagre h))
   rwa [Set.preimage_image_eq _ e.injective] at hr
 
+include e in
 theorem window_souslin (R : AbstractRamseySpace A) (hc : A.IsMetricallyClosed)
     (F : Souslin.Scheme S.Point) (h : ∀ s, IsRamseyOnBasicNeighborhoods (S := S) (F s)) :
     IsRamseyOnBasicNeighborhoods (S := S) (Souslin.operation F) := by
@@ -242,6 +250,7 @@ theorem window_souslin (R : AbstractRamseySpace A) (hc : A.IsMetricallyClosed)
     funext (fun s => Set.preimage_image_eq _ e.injective)
   rwa [he] at hr
 
+include e in
 theorem window_metric_souslin (R : AbstractRamseySpace A) (hc : A.IsMetricallyClosed)
     {X : Set S.Point} (h : MetricSouslin (S := S) X) :
     IsRamseyOnBasicNeighborhoods (S := S) X := by
