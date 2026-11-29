@@ -123,7 +123,7 @@ jobs:
           }
           python3 scripts/check_axiom_log.py proof-audit/appendix-general-vector-axioms.log scripts/CheckAppendixGeneralVectorAxioms.lean
 
-      - name: Audit independent padded history construction
+      - name: Audit concrete padded spectator certificate
         if: ${{ !cancelled() }}
         run: |
           mkdir -p proof-audit
@@ -202,6 +202,16 @@ jobs:
             exit 1
           }
           python3 scripts/check_axiom_log.py proof-audit/appendix-local-axioms.log scripts/CheckAppendixLocalAxioms.lean
+
+      - name: Audit final unconditional obstruction endpoints
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixFinalObstructionAxioms.lean > proof-audit/appendix-final-obstruction-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-final-obstruction-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-final-obstruction-axioms.log scripts/CheckAppendixFinalObstructionAxioms.lean
 
       - name: Check every new exported endpoint
         run: |
