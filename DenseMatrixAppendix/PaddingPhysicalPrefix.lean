@@ -154,7 +154,7 @@ theorem raw_leaf_eq (x : Nat) (hx : 3 ≤ x) (he : S.level x = T.level x)
     (h : HEq (S.mapOne x (oneHistory H x x)) (T.mapOne x (oneHistory H x x))) :
     leafAction markerBase S H x = leafAction markerBase T H x := by
   rw [label_action markerBase H S x hx,label_action markerBase H T x hx]
-  congr 1
+  apply congrArg leafVertex
   apply label_ext_heq
   · exact congrArg (Projection.translate (c := 3) (n := 3)) he
   · exact tableAt_heq (hx.trans (S.level_ge_index x)) (hx.trans (T.level_ge_index x)) he h
