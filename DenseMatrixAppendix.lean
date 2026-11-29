@@ -29,3 +29,4 @@ import DenseMatrixAppendix.SpectatorIdeal
 import DenseMatrixAppendix.PaddedObstruction
 import DenseMatrixAppendix.AmbientObstruction
 import DenseMatrixAppendix.ForcedPrefix
+import DenseMatrixAppendix.AmbientLocal
