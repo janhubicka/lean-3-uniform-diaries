@@ -1,0 +1,4 @@
+import DenseMatrixAppendix.AmbientLocal
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ambient_local_of_relative
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.block_ambient_local_souslin
