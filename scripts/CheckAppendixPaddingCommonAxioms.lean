@@ -1,0 +1,15 @@
+import DenseMatrixAppendix.PaddingCommonPrefix
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extendHistory_congr
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extendHistory_heq
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.pairChild_heq
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.oneChild_heq
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.restrictHistory_heq
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.restrictHistory_cut_heq
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.root_heq
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.mapPair_common
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.mapOne_common
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.pair_child_readout
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.one_child_readout
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.pair_child_common
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.one_child_common
