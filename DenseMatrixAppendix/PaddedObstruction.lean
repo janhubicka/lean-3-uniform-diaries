@@ -1,5 +1,6 @@
 import DenseMatrixAppendix.PaddedCopies
 import DenseMatrix.CountableUnavoidability
+import DenseMatrixAppendix.ForcedPrefix
 
 /-!
 # Negative appendix conclusions and genuine block branching
@@ -115,6 +116,80 @@ theorem block_no_ideal (k d : Nat) (hc : 3 < BlockBoundary.start k)
     IsEmpty (PrefixIdeal blockGraph (BlockBoundary.start k) d P) :=
   universal_no_ideal blockDiary block_universal_range _ d hc (by omega)
     (block_cut_branching k d hd) P
+
+/-- The manuscript's arbitrary external ambient version. Work in
+the fiber below the given exact copy p, not all ambient selfmaps. -/
+theorem universal_ambient_no_amalgamation {H L : Ordered3Graph Nat}
+    (D : RoleDiary H) (hu : UniversalRange H {x | IsLeaf H x})
+    {p : Nat → Nat} (hp : ExactTR H L 3 p) (c : Nat) (hc : 3 < c)
+    (P : AmbientPrefixDepth H L p c) :
+    ∃ a m, ExactTR H L 3 a ∧ Set.range a ⊆ Set.range p ∧ P.depth a = some m ∧
+      ∀ z, ExactTR H L 3 z → Set.range z ⊆ Set.range p →
+        SameApprox H L (P.cuts m) p z →
+        ¬ AmbientAt H L c a z ⊆ AmbientAt H L c a a := by
+  obtain ⟨W⟩ := universal_certificate D hu c hc
+  obtain ⟨b,hb,_⟩ := countable_unavoidability blockDiary D _ (fun _ h => h) hu
+  exact ambient_no_depth_amalgamation W hc.le hb hp P
+
+theorem universal_ambient_no_ideal {H L : Ordered3Graph Nat}
+    (D : RoleDiary H) (hu : UniversalRange H {x | IsLeaf H x})
+    {p : Nat → Nat} (hp : ExactTR H L 3 p) (c d : Nat) (hc : 3 < c)
+    (hd : 0 < d) (hbranch : IntrinsicBranching H c d id id)
+    (P : AmbientPrefixDepth H L p c) :
+    IsEmpty (AmbientPrefixIdeal H L p c d P) := by
+  obtain ⟨W⟩ := universal_certificate D hu c hc
+  obtain ⟨b,hb,_⟩ := countable_unavoidability blockDiary D _ (fun _ h => h) hu
+  exact ambient_no_ideal W hc.le hd hb hp hbranch P
+
+/-- Every complete block cut has a movable tail, including the
+marker-only cut start 0. -/
+theorem block_tail_movable (k : Nat) : TailMovable blockGraph (BlockBoundary.start k) :=
+  block_tail_above k
+
+/-- A.3(1) forces prefix containment at all the complete block
+depths, even for the marker-only approximation at index zero. -/
+def block_ambient_depth {L : Ordered3Graph Nat} {p : Nat → Nat}
+    (hp : ExactTR blockGraph L 3 p) (c : Nat)
+    (blocks : Nat → Nat) (depth : (Nat → Nat) → Option Nat)
+    (hfinite : ∀ a, ExactTR blockGraph L 3 a → Set.range a ⊆ Set.range p →
+      ∃ m, depth a = some m)
+    (hA3 : ∀ a m, ExactTR blockGraph L 3 a → Set.range a ⊆ Set.range p →
+      depth a = some m → NonemptyAtDepth blockGraph L p a c (BlockBoundary.start (blocks m))) :
+    AmbientPrefixDepth blockGraph L p c :=
+  ambientPrefixDepth_of_nonempty hp c (fun m => BlockBoundary.start (blocks m))
+    (fun m => BlockBoundary.start_ge_three (blocks m)) depth hfinite
+    (fun m => block_tail_movable (blocks m)) hA3
+
+theorem block_ambient_no_amalgamation_of_A3_1 {L : Ordered3Graph Nat}
+    {p : Nat → Nat} (hp : ExactTR blockGraph L 3 p) (k : Nat)
+    (hc : 3 < BlockBoundary.start k)
+    (blocks : Nat → Nat) (depth : (Nat → Nat) → Option Nat)
+    (hfinite : ∀ a, ExactTR blockGraph L 3 a → Set.range a ⊆ Set.range p →
+      ∃ m, depth a = some m)
+    (hA3 : ∀ a m, ExactTR blockGraph L 3 a → Set.range a ⊆ Set.range p →
+      depth a = some m → NonemptyAtDepth blockGraph L p a (BlockBoundary.start k)
+        (BlockBoundary.start (blocks m))) :
+    ∃ a m, ExactTR blockGraph L 3 a ∧ Set.range a ⊆ Set.range p ∧ depth a = some m ∧
+      ∀ z, ExactTR blockGraph L 3 z → Set.range z ⊆ Set.range p →
+        SameApprox blockGraph L (BlockBoundary.start (blocks m)) p z →
+        ¬ AmbientAt blockGraph L (BlockBoundary.start k) a z ⊆
+          AmbientAt blockGraph L (BlockBoundary.start k) a a :=
+  universal_ambient_no_amalgamation blockDiary block_universal_range hp _ hc
+    (block_ambient_depth hp _ blocks depth hfinite hA3)
+
+theorem block_ambient_no_ideal_of_A3_1 {L : Ordered3Graph Nat} {p : Nat → Nat}
+    (hp : ExactTR blockGraph L 3 p) (k d : Nat)
+    (hc : 3 < BlockBoundary.start k) (hd : BlockBoundary.start k < d)
+    (blocks : Nat → Nat) (depth : (Nat → Nat) → Option Nat)
+    (hfinite : ∀ a, ExactTR blockGraph L 3 a → Set.range a ⊆ Set.range p →
+      ∃ m, depth a = some m)
+    (hA3 : ∀ a m, ExactTR blockGraph L 3 a → Set.range a ⊆ Set.range p →
+      depth a = some m → NonemptyAtDepth blockGraph L p a (BlockBoundary.start k)
+        (BlockBoundary.start (blocks m))) :
+    IsEmpty (AmbientPrefixIdeal blockGraph L p (BlockBoundary.start k) d
+      (block_ambient_depth hp _ blocks depth hfinite hA3)) :=
+  universal_ambient_no_ideal blockDiary block_universal_range hp _ d hc (by omega)
+    (block_cut_branching k d hd) (block_ambient_depth hp _ blocks depth hfinite hA3)
 
 end Padding
 end ThreeUniformDiaries.DenseMatrix.Appendix
