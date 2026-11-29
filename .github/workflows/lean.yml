@@ -123,6 +123,26 @@ jobs:
           }
           python3 scripts/check_axiom_log.py proof-audit/appendix-general-vector-axioms.log scripts/CheckAppendixGeneralVectorAxioms.lean
 
+      - name: Audit independent padded history construction
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixPaddingAxioms.lean > proof-audit/appendix-padding-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-padding-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-padding-axioms.log scripts/CheckAppendixPaddingAxioms.lean
+
+      - name: Audit independent prefix-depth ideal obstruction
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixIdealAxioms.lean > proof-audit/appendix-ideal-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-ideal-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-ideal-axioms.log scripts/CheckAppendixIdealAxioms.lean
+
       - name: Check every new exported endpoint
         run: |
           mkdir -p proof-audit
