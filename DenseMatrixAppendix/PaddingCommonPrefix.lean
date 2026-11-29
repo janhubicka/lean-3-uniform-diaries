@@ -73,6 +73,17 @@ theorem restrictHistory_heq {F : Nat → Type} (parent : ∀ n, F (n+1) → F n)
   subst y
   rfl
 
+theorem restrictHistory_cut_heq {F : Nat → Type} (parent : ∀ n, F (n+1) → F n)
+    {i j k : Nat} (h : i = j) (hi : i ≤ k) (hj : j ≤ k) (x : F k) :
+    HEq (restrictHistory parent i k hi x) (restrictHistory parent j k hj x) := by
+  subst j
+  rfl
+
+theorem root_heq {F : Nat → Type} {i : Nat} (h : i = 0) (x : F 0) :
+    HEq (h.symm ▸ x : F i) x := by
+  subst i
+  rfl
+
 section Comparison
 
 variable (l0 l1 : Nat → Nat) (hm0 : StrictMono l0) (hm1 : StrictMono l1)
@@ -85,20 +96,14 @@ local notation "T" => selection l1 hm1 hz1 b1 q1
 through that level, never at the next level. -/
 theorem mapPair_common (k : Nat) (hlevel : ∀ i ≤ k, l0 i = l1 i)
     (hbit : ∀ r < l0 k, b0 r = b1 r) (p : PairHistory k) :
-    HEq (S.mapPair k p) (T.mapPair k p) := by
+    HEq ((S).mapPair k p) ((T).mapPair k p) := by
   induction k with
   | zero =>
-    have hp : HEq S.pairRoot (() : PairHistory 0) := by
-      unfold selection
-      simp
-    have hq : HEq T.pairRoot (() : PairHistory 0) := by
-      unfold selection
-      simp
-    exact hp.trans hq.symm
+    exact (root_heq (F := PairHistory) hz0 ()).trans (root_heq (F := PairHistory) hz1 ()).symm
   | succ k ih =>
     have hlev := hlevel k (Nat.le_succ k)
     have ih' (u : PairHistory k) :
-        HEq (S.mapPair k u) (T.mapPair k u) :=
+        HEq ((S).mapPair k u) ((T).mapPair k u) :=
       ih (fun i hi => hlevel i (hi.trans (Nat.le_succ k)))
         (fun r hr => hbit r (hr.trans (hm0 (Nat.lt_succ_self k)))) u
     simp only [HistorySelection.mapPair]
@@ -114,16 +119,10 @@ theorem mapPair_common (k : Nat) (hlevel : ∀ i ≤ k, l0 i = l1 i)
 theorem mapOne_common (k : Nat) (hlevel : ∀ i ≤ k, l0 i = l1 i)
     (hbit : ∀ r < l0 k, b0 r = b1 r)
     (hcol : ∀ r < l0 k, q0 r = q1 r) (p : OneHistory k) :
-    HEq (S.mapOne k p) (T.mapOne k p) := by
+    HEq ((S).mapOne k p) ((T).mapOne k p) := by
   induction k with
   | zero =>
-    have hp : HEq S.oneRoot (() : OneHistory 0) := by
-      unfold selection
-      simp
-    have hq : HEq T.oneRoot (() : OneHistory 0) := by
-      unfold selection
-      simp
-    exact hp.trans hq.symm
+    exact (root_heq (F := OneHistory) hz0 ()).trans (root_heq (F := OneHistory) hz1 ()).symm
   | succ k ih =>
     have hlev := hlevel k (Nat.le_succ k)
     have hlev' : ∀ i ≤ k, l0 i = l1 i :=
@@ -138,7 +137,7 @@ theorem mapOne_common (k : Nat) (hlevel : ∀ i ≤ k, l0 i = l1 i)
     · exact congrArg (fun r : Nat => r+1) hlev
     · exact hlevel _ le_rfl
     · exact oneChild_heq hlev (ih hlev' hbit' hcol' p.1)
-        (mapPair_common l0 l1 hm0 hm1 hz0 hz1 b0 b1 k hlev' hbit' p.2)
+        (mapPair_common l0 l1 hm0 hm1 hz0 hz1 b0 b1 q0 q1 k hlev' hbit' p.2)
     · intro n hn hn' x
       unfold oneStep
       rw [hcol n hn']
@@ -176,21 +175,19 @@ theorem pair_child_common {k i : Nat} (hi : k+1 ≤ i)
     (hbit : ∀ r < l0 k, b0 r = b1 r)
     (p : PairHistory i)
     (h0 : l0 k+1 ≤ l0 i) (h1 : l0 k+1 ≤ l1 i) :
-    restrictPair (l0 k+1) (l0 i) h0 (S.mapPair i p) =
-      restrictPair (l0 k+1) (l1 i) h1 (T.mapPair i p) := by
+    restrictPair (l0 k+1) (l0 i) h0 ((S).mapPair i p) =
+      restrictPair (l0 k+1) (l1 i) h1 ((T).mapPair i p) := by
   have hlev := hlevel k le_rfl
   have hS := pair_child_readout S (selection_extends l0 hm0 hz0 b0 q0) hi p
   have hT := pair_child_readout T (selection_extends l1 hm1 hz1 b1 q1) hi p
   let u := restrictPair (k+1) i hi p
   have he := pairChild_heq hlev u.2.2.2
-    (mapPair_common l0 l1 hm0 hm1 hz0 hz1 b0 b1 k hlevel hbit u.1)
-    (mapPair_common l0 l1 hm0 hm1 hz0 hz1 b0 b1 k hlevel hbit u.2.1)
-    (mapPair_common l0 l1 hm0 hm1 hz0 hz1 b0 b1 k hlevel hbit u.2.2.1)
-  have ht : HEq (restrictPair (l0 k+1) (l1 i) h1 (T.mapPair i p))
-      (restrictPair (l1 k+1) (l1 i) (by omega) (T.mapPair i p)) := by
-    generalize h : l0 k = a at hlev h1 ⊢
-    subst a
-    rfl
+    (mapPair_common l0 l1 hm0 hm1 hz0 hz1 b0 b1 q0 q1 k hlevel hbit u.1)
+    (mapPair_common l0 l1 hm0 hm1 hz0 hz1 b0 b1 q0 q1 k hlevel hbit u.2.1)
+    (mapPair_common l0 l1 hm0 hm1 hz0 hz1 b0 b1 q0 q1 k hlevel hbit u.2.2.1)
+  have ht : HEq (restrictPair (l0 k+1) (l1 i) h1 ((T).mapPair i p))
+      (restrictPair (l1 k+1) (l1 i) (by omega) ((T).mapPair i p)) := by
+    exact restrictHistory_cut_heq pairParent (congrArg (fun r : Nat => r+1) hlev) _ _ _
   exact eq_of_heq ((heq_of_eq hS).trans (he.trans ((heq_of_eq hT.symm).trans ht.symm)))
 
 theorem one_child_common {k i : Nat} (hi : k+1 ≤ i)
@@ -199,20 +196,18 @@ theorem one_child_common {k i : Nat} (hi : k+1 ≤ i)
     (hcol : ∀ r < l0 k, q0 r = q1 r)
     (p : OneHistory i)
     (h0 : l0 k+1 ≤ l0 i) (h1 : l0 k+1 ≤ l1 i) :
-    restrictOne (l0 k+1) (l0 i) h0 (S.mapOne i p) =
-      restrictOne (l0 k+1) (l1 i) h1 (T.mapOne i p) := by
+    restrictOne (l0 k+1) (l0 i) h0 ((S).mapOne i p) =
+      restrictOne (l0 k+1) (l1 i) h1 ((T).mapOne i p) := by
   have hlev := hlevel k le_rfl
   have hS := one_child_readout S (selection_extends l0 hm0 hz0 b0 q0) hi p
   have hT := one_child_readout T (selection_extends l1 hm1 hz1 b1 q1) hi p
   let u := restrictOne (k+1) i hi p
   have he := oneChild_heq hlev
     (mapOne_common l0 l1 hm0 hm1 hz0 hz1 b0 b1 q0 q1 k hlevel hbit hcol u.1)
-    (mapPair_common l0 l1 hm0 hm1 hz0 hz1 b0 b1 k hlevel hbit u.2)
-  have ht : HEq (restrictOne (l0 k+1) (l1 i) h1 (T.mapOne i p))
-      (restrictOne (l1 k+1) (l1 i) (by omega) (T.mapOne i p)) := by
-    generalize h : l0 k = a at hlev h1 ⊢
-    subst a
-    rfl
+    (mapPair_common l0 l1 hm0 hm1 hz0 hz1 b0 b1 q0 q1 k hlevel hbit u.2)
+  have ht : HEq (restrictOne (l0 k+1) (l1 i) h1 ((T).mapOne i p))
+      (restrictOne (l1 k+1) (l1 i) (by omega) ((T).mapOne i p)) := by
+    exact restrictHistory_cut_heq oneParent (congrArg (fun r : Nat => r+1) hlev) _ _ _
   exact eq_of_heq ((heq_of_eq hS).trans (he.trans ((heq_of_eq hT.symm).trans ht.symm)))
 
 end Comparison
