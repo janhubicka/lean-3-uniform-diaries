@@ -1,18 +1,6 @@
 import DenseMatrixAppendix.PaddedObstruction
 import DenseMatrixAppendix.PaddingProjection
 
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extend_self
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extend_step
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.restrict_extend_middle
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.restrict_extend
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extend_injective
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.bitHistory_bit
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extendPair_bit
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.extendOne_entry
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.selection
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.selection_extends
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.mappedPair_gap_bit
-#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.mappedOne_gap_entry
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.marker_translate
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.marker_wordAt_bit
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.padded_label_length
@@ -90,3 +78,10 @@ import DenseMatrixAppendix.PaddingProjection
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_tail_above
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_cut_branching
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_no_ideal
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.universal_ambient_no_amalgamation
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.universal_ambient_no_ideal
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_tail_movable
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_ambient_depth
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_ambient_no_amalgamation_of_A3_1
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_ambient_no_ideal_of_A3_1
