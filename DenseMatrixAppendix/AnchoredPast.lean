@@ -10,7 +10,7 @@ open Ordered3Graph DiaryLeafPriority BlockLabels
 namespace Projection
 
 structure PastData (H : Ordered3Graph Nat) (c : Nat) (f : Nat → Nat) : Prop where
-  prefix : SamePrefix H blockGraph c
+  prefix_agreement : SamePrefix H blockGraph c
   one : ∀ a b x, a < b → b < x → b < c → IsLeaf H x →
     (H.edge a b x ↔ blockGraph.edge a b (f x))
   pair : ∀ a x y, a < x → x < y → a < c → IsLeaf H x → IsLeaf H y →
@@ -194,10 +194,14 @@ theorem early_one (hfix : ∀ j < c, f j = j)
     rcases le_total x y with hxy | hyx
     · have he : m = x := h.trans (min_eq_left hxy)
       have hf := hfix x (he.symm.trans_lt hm)
-      exact le_antisymm (hle.trans (by rw [min_eq_left (hmono.monotone hxy),hf,← he])) hge
+      have hmin : min (f x) (f y) = m :=
+        (min_eq_left (hmono.monotone hxy)).trans (hf.trans he.symm)
+      exact le_antisymm (hle.trans hmin.le) hge
     · have he : m = y := h.trans (min_eq_right hyx)
       have hf := hfix y (he.symm.trans_lt hm)
-      exact le_antisymm (hle.trans (by rw [min_eq_right (hmono.monotone hyx),hf,← he])) hge
+      have hmin : min (f x) (f y) = m :=
+        (min_eq_right (hmono.monotone hyx)).trans (hf.trans he.symm)
+      exact le_antisymm (hle.trans hmin.le) hge
   · have hix : m+1 ≤ x := by omega
     have hiy : m+1 ≤ y := by omega
     have hn : ¬ blockGraph.SameOneTypeBelow (m+1) (f x) (f y) := by
@@ -228,10 +232,14 @@ theorem early_two (hfix : ∀ j < c, f j = j)
     rcases le_total x z with hxz | hzx
     · have he : m = x := h.trans (min_eq_left hxz)
       have hf := hfix x (he.symm.trans_lt hm)
-      exact le_antisymm (hle.trans (by rw [min_eq_left (hmono.monotone hxz),hf,← he])) hge
+      have hmin : min (f x) (f z) = m :=
+        (min_eq_left (hmono.monotone hxz)).trans (hf.trans he.symm)
+      exact le_antisymm (hle.trans hmin.le) hge
     · have he : m = z := h.trans (min_eq_right hzx)
       have hf := hfix z (he.symm.trans_lt hm)
-      exact le_antisymm (hle.trans (by rw [min_eq_right (hmono.monotone hzx),hf,← he])) hge
+      have hmin : min (f x) (f z) = m :=
+        (min_eq_right (hmono.monotone hzx)).trans (hf.trans he.symm)
+      exact le_antisymm (hle.trans hmin.le) hge
   · have hix : m+1 ≤ x := by omega
     have hiz : m+1 ≤ z := by omega
     have hn : ¬ blockGraph.SameTwoTypeBelow (m+1) (f x) (f y) (f z) (f w) := by
