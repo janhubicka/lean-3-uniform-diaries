@@ -197,8 +197,8 @@ theorem glue_vector (S : StrongSubtree (wedge3 T)) (hr : S.root = ⊥) :
   rcases z with _ | ⟨i,x⟩
   · constructor
     · intro _
-      rw [← hr]
-      exact S.root_mem
+      change (⊥ : wedge3 T) ∈ S.carrier
+      exact hr ▸ S.root_mem
     · intro _
       exact bot_mem_glued _ _
   · rfl
