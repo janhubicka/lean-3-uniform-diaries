@@ -113,6 +113,16 @@ jobs:
           }
           python3 scripts/check_axiom_log.py proof-audit/appendix-expanded-axioms.log scripts/CheckAppendixExpandedAxioms.lean
 
+      - name: Audit general positive-dimensional vector geometry
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixGeneralVectorAxioms.lean > proof-audit/appendix-general-vector-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-general-vector-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-general-vector-axioms.log scripts/CheckAppendixGeneralVectorAxioms.lean
+
       - name: Check every new exported endpoint
         run: |
           mkdir -p proof-audit
