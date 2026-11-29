@@ -1,0 +1,18 @@
+import DenseMatrixAppendix.PaddedObstruction
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.universal_future_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.universal_certificate
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.universal_no_depth_amalgamation
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.universal_no_ideal
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.tailLevels
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.tailLevels_strict
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.tailLevels_fixed
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_tail_above
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_cut_branching
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_no_ideal
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.universal_ambient_no_amalgamation
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.universal_ambient_no_ideal
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_tail_movable
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_ambient_depth
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_ambient_no_amalgamation_of_A3_1
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.Padding.block_ambient_no_ideal_of_A3_1
