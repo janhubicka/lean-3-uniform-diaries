@@ -689,3 +689,33 @@ A 79/79, B 8/8, C 101/101, D 32/32, E 60/133. Remaining 73 are
 the common-prefix and concrete padded-copy assembly endpoints.
 No expansion of the manifest and no finite/numerical branch changes.
 The negative theorem is still not certified unconditionally.
+
+## Batch 21: concrete spectator certificate compiled
+
+Exact-head CI 46216835069 at e7d01fc passed 293 independent
+endpoints (280 from the preceding head and 13 common raw-prefix
+endpoints). PaddingCommonPrefix, PaddingPhysicalPrefix and
+PaddedCopies all compiled, including the actual interleaved
+embeddings, equality of their earlier split vertices and ambient
+frontier types, the cross-edge and no-edge condition, and the
+concrete padded_certificate.
+
+Only PaddedObstruction failed: omega treated the sigma eta
+expansion of an event as a different vertex expression, and the
+let-bound block cut as distinct from BlockBoundary.start k.
+State the event inequality with its literal target, prove the
+grade inequality separately, and transport to f c. For branching
+use the strict inequality directly against the claimed equality.
+Mark block_ambient_depth noncomputable because it packages actual
+block boundaries. No statement is changed.
+
+Split the remaining 60 manifest endpoints into an independent
+certificate audit (44 endpoints, already compiled)
+and final obstruction audit (16 endpoints).
+This makes certification of the certificate independent of
+the final arithmetic/packaging step. Manifest unchanged at 353.
+A 79/79, B 8/8, C 101/101, D 32/32, E 73/133 independently
+audited at the preceding exact head. The 44 compiled but not
+yet independently audited endpoints are not counted as certified.
+One consolidated validation-ref update, finite/numerical proofs
+untouched.
