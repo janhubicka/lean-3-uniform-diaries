@@ -663,3 +663,29 @@ Separate positive results from all negative dependencies.
 The next batches should repair compiler errors, not add further
 helper theorems unless necessary to close a statement. No changes
 to the finite or numerical branches.
+
+## Batch 20: arbitrary local neighborhoods and physical padding audited
+
+Exact-head CI 46213464929 at 0a654a8 passed 280 unique manifest
+endpoints: the previous 250 plus 19 external-ambient and forced-prefix
+endpoints, 9 physical-padding endpoints, and both literal arbitrary
+local neighborhood endpoints. In particular the exact statement of
+the countable local Ramsey theorem now passes, not merely its
+representative-relative version. All four positive tracks are
+complete against their listed manifests.
+
+The only reported primary errors are the two applications of
+strict transitivity in the signatures of pair_child_readout and
+one_child_readout. The cut at the immediate child is a successor
+of the selected level; use the successor non-strict inequality
+and compose it with the monotone selected-level inequality. Make
+the corresponding transitivity applications explicit. In the
+downstream files use explicit successor inequalities and congrArg
+for equality of the physical labels. These are interface repairs,
+not new claims or changes to the combinatorial proof.
+
+Manifest remains 353 entries; 280 checked at the preceding head:
+A 79/79, B 8/8, C 101/101, D 32/32, E 60/133. Remaining 73 are
+the common-prefix and concrete padded-copy assembly endpoints.
+No expansion of the manifest and no finite/numerical branch changes.
+The negative theorem is still not certified unconditionally.
