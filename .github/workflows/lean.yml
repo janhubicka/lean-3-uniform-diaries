@@ -103,6 +103,16 @@ jobs:
           }
           python3 scripts/check_axiom_log.py proof-audit/appendix-fixed-vector-axioms.log scripts/CheckAppendixFixedVectorAxioms.lean
 
+      - name: Audit independent expanded structure transfer
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckAppendixExpandedAxioms.lean > proof-audit/appendix-expanded-axioms.log 2>&1 || {
+            tail -n 100 proof-audit/appendix-expanded-axioms.log
+            exit 1
+          }
+          python3 scripts/check_axiom_log.py proof-audit/appendix-expanded-axioms.log scripts/CheckAppendixExpandedAxioms.lean
+
       - name: Check every new exported endpoint
         run: |
           mkdir -p proof-audit
