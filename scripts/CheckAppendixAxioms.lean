@@ -202,3 +202,14 @@ import DenseMatrixAppendix
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.prefixOpen_trace
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.metricSouslin_trace
 #print axioms ThreeUniformDiaries.DenseMatrix.Appendix.relative_reservoir_colouring
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ExpandedTransfer.supportEquiv
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ExpandedTransfer.supportEquiv_relation
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ExpandedTransfer.restrict
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ExpandedTransfer.restrict_surjective
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ExpandedTransfer.restrict_preimage_open
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ExpandedTransfer.restrict_preimage_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ExpandedTransfer.postcompose
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ExpandedTransfer.restrict_postcompose
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ExpandedTransfer.expanded_of_diary
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.ExpandedTransfer.countable_expanded_souslin
