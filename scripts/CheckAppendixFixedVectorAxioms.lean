@@ -1,0 +1,12 @@
+import DenseMatrixAppendix.RelativeReservoir
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.fixedSystem
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.fixed_approx_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.fixed_range_of_approx
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.fixedWindow
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.vector_full_ellentuck
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.vector_metric_souslin
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.VectorWedge.vector_relative_colouring
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.prefixOpen_trace
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.metricSouslin_trace
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.relative_reservoir_colouring
