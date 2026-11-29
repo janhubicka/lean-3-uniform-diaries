@@ -98,11 +98,11 @@ theorem factor_same_approx {H K : Ordered3Graph Nat} {p z : Nat → Nat}
       · intro i hi
         exact (hj.2.1 i hi).symm
       · intro x hx _
-        have he : cut id c = c := by unfold cut; omega
+        have he : cut id c = c := by change c-1+1 = c; omega
         rw [he]
         exact one_fixed c hj x hx
       · intro x y hx hxy _ _
-        have he : cut id c = c := by unfold cut; omega
+        have he : cut id c = c := by change c-1+1 = c; omega
         rw [he]
         exact two_fixed c hj x y hx hxy
     exact (sameApprox_postcompose_iff (by omega : 0 < c) strictMono_id hj3.1 hp).mp hfix
