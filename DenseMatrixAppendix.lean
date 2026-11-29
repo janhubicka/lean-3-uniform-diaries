@@ -17,3 +17,6 @@ import DenseMatrixAppendix.AnchoredLift
 import DenseMatrixAppendix.AnchoredRamsey
 import DenseMatrixAppendix.SpectatorObstruction
 import DenseMatrixAppendix.VectorWedge
+import DenseMatrixAppendix.EllentuckWindow
+import DenseMatrixAppendix.FixedVectorEllentuck
+import DenseMatrixAppendix.RelativeReservoir
