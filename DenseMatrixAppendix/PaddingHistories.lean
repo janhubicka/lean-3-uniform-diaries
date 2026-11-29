@@ -186,7 +186,10 @@ theorem mappedPair_gap_bit {u i a : Nat}
   have h := hl.monotone hui
   have ha : a < l i := hau.trans_le h
   have hr := pairBit_restrict h hau ((S).mapPair i p)
-  rw [(S).mapPair_restrict (selection_extends l hl h0 b col) hui] at hr
+  have hre : restrictPair (l (u+1)) (l i) (hl.monotone hui) ((S).mapPair i p) =
+      (S).mapPair (u+1) (restrictPair (u+1) i hui p) :=
+    (S).mapPair_restrict (selection_extends l hl h0 b col) hui p
+  rw [hre] at hr
   rw [← hr]
   change pairBit (l (u+1))
     ((S).mapPair (u+1) (restrictPair (u+1) i hui p)) a = b a
@@ -201,7 +204,10 @@ theorem mappedOne_gap_entry {u i a : Nat}
     oneEntry (l i) ((S).mapOne i p) a (hau.trans_le (hl.monotone hui)) =
       bitHistory (col a) a := by
   have hr := oneEntry_restrict (hl.monotone hui) hau ((S).mapOne i p)
-  rw [(S).mapOne_restrict (selection_extends l hl h0 b col) hui] at hr
+  have hre : restrictOne (l (u+1)) (l i) (hl.monotone hui) ((S).mapOne i p) =
+      (S).mapOne (u+1) (restrictOne (u+1) i hui p) :=
+    (S).mapOne_restrict (selection_extends l hl h0 b col) hui p
+  rw [hre] at hr
   rw [← hr]
   change oneEntry (l (u+1))
     ((S).mapOne (u+1) (restrictOne (u+1) i hui p)) a hau = _
