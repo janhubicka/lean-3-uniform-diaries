@@ -1,0 +1,23 @@
+import DenseMatrixAppendix.DiscreteDiary
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.leafLength
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.separatingColumn
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.bits
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.tableFrom
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.tableFrom_permitted
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.tableFrom_read
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.earlyLabel
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.earlyLabel_read
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.bits_at_sep
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.bits_at_leaf
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.earlyLeaf
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.earlyLeaf_mono
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.earlyLeaf_role
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.earlyLeaf_edges
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.earlyLeaf_embedding
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.earlyLeaf_meet
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.exists_early_meet_diary
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.fixed_below
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.first_leaf_stabiliser
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.exists_isolated_diary
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.DiscreteDiary.singleton_neighborhood
