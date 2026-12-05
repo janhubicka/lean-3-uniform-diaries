@@ -283,7 +283,7 @@ theorem first_leaf_stabiliser {K : Ordered3Graph Nat} (e : Nat → Nat)
         have hbad := hearly (i+1) j (by omega) hlt
         have hbad' : K.oneMeetLevel (e (i+1)) (e j) < e i := by
           simpa using hbad
-        omega
+        exact (not_lt_of_ge (show e i ≤ K.oneMeetLevel (e (i+1)) (e j) from hm)) hbad'
       rw [← heq] at hj
       exact hj.symm
   funext v
