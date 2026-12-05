@@ -1,10 +1,13 @@
-name: Discrete diary research audit
+name: Relative diary research audit
 on:
   push:
     branches:
       - research/relative-canonical-diaries-20261205
     paths:
       - 'DenseMatrixAppendix/DiscreteDiary.lean'
+      - 'DenseMatrixAppendix/RootedDiagrams.lean'
+      - 'DenseMatrixAppendix/RootedProfiles.lean'
+      - 'scripts/CheckRootedDiagramsAxioms.lean'
       - 'scripts/CheckDiscreteDiaryAxioms.lean'
       - '.github/workflows/discrete-diary.yml'
   workflow_dispatch:
@@ -48,6 +51,14 @@ jobs:
           mkdir -p proof-audit
           lake env lean scripts/CheckDiscreteDiaryAxioms.lean | tee proof-audit/discrete-diary-axioms.log
           python3 scripts/check_axiom_log.py proof-audit/discrete-diary-axioms.log scripts/CheckDiscreteDiaryAxioms.lean
+      - name: Build rooted diagram and finite profile modules
+        if: ${{ !cancelled() }}
+        run: lake build DenseMatrixAppendix.RootedProfiles
+      - name: Audit rooted diagram and finite profile endpoints
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckRootedDiagramsAxioms.lean | tee proof-audit/rooted-diagrams-axioms.log
+          python3 scripts/check_axiom_log.py proof-audit/rooted-diagrams-axioms.log scripts/CheckRootedDiagramsAxioms.lean
       - uses: actions/upload-artifact@v4
         if: always()
         with:
