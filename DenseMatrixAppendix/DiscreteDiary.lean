@@ -243,6 +243,8 @@ theorem fixed_below {f : Nat → Nat} (hf : StrictMono f) (c : Nat)
     by_cases he : i = c+1
     · simpa only [he] using hc
     · have hlt := hf (Nat.lt_succ_self c)
+      change f c < f (c+1) at hlt
+      change f (c+1) = c+1 at hc
       have hge := strictMono_nat_ge f hf c
       have hfix : f c = c := by omega
       exact ih hfix i (by omega)
@@ -262,6 +264,7 @@ theorem first_leaf_stabiliser {K : Ordered3Graph Nat} (e : Nat → Nat)
       have hl := (leaf_role_iff hf.embedding hf.2.1 (hLeaf (i+1)).1).mp
         (hLeaf (i+1))
       obtain ⟨j,hj⟩ := hsurj _ hl
+      change e j = f (e (i+1)) at hj
       have hge := strictMono_nat_ge f hf.1 (e (i+1))
       have hge' : i+1 ≤ j := by
         apply hem.le_iff_le.mp
