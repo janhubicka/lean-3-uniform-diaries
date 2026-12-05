@@ -1,0 +1,56 @@
+name: Discrete diary research audit
+on:
+  push:
+    branches:
+      - research/relative-canonical-diaries-20261205
+    paths:
+      - 'DenseMatrixAppendix/DiscreteDiary.lean'
+      - 'scripts/CheckDiscreteDiaryAxioms.lean'
+      - '.github/workflows/discrete-diary.yml'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v5
+        with:
+          path: ~/.elan/toolchains
+          key: lean-toolchain-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}
+      - uses: actions/cache/restore@v5
+        id: lake-cache
+        with:
+          path: .lake
+          key: dense-matrix-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            dense-matrix-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned dependencies
+        run: lake update
+      - name: Download Mathlib cache
+        run: lake exe cache get
+      - name: Build new structural counterexample
+        id: build
+        run: lake build DenseMatrixAppendix.DiscreteDiary
+      - uses: actions/cache/save@v5
+        if: ${{ !cancelled() && steps.build.outcome != 'skipped' && steps.build.outcome != '' && steps.lake-cache.outputs.cache-hit != 'true' }}
+        with:
+          path: .lake
+          key: ${{ steps.lake-cache.outputs.cache-primary-key }}
+      - name: Audit new endpoints
+        run: |
+          mkdir -p proof-audit
+          lake env lean scripts/CheckDiscreteDiaryAxioms.lean | tee proof-audit/discrete-diary-axioms.log
+          python3 scripts/check_axiom_log.py proof-audit/discrete-diary-axioms.log scripts/CheckDiscreteDiaryAxioms.lean
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: discrete-diary-axioms
+          path: proof-audit
+          if-no-files-found: ignore
