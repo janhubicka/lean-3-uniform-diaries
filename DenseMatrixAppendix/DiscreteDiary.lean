@@ -192,6 +192,7 @@ theorem exists_early_meet_diary (H : Ordered3Graph Nat) :
   let X : Set Nat := Set.range e.toFun
   have hX : ∀ x ∈ X, IsLeaf blockGraph x := by
     rintro _ ⟨i,rfl⟩
+    change IsLeaf blockGraph (e.toFun i)
     rw [he]
     exact earlyLeaf_role H i
   have hinf : X.Infinite := Set.infinite_range_of_injective e.strictMono.injective
