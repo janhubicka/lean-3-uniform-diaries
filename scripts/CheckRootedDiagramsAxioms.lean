@@ -1,0 +1,32 @@
+import DenseMatrixAppendix.RootedProfiles
+
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.exists_cut
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.unionMap
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.marking
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.unionMap_fixed
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.unionMap_tail
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.marking_fixed
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.marking_tail
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.unionMap_mono
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.marking_mono
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.union_marking
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.marking_surj_tail
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.reflect_one
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.reflect_two
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.prefix_union_exact
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.diagram
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.unionEmb
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.markEmb
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.union_exact
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.marking_exact
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.finite_one_all
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.finite_two_all
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.finite_all_cuts
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.ProfileEq
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.old_lt_iff
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.old_eq
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.ProfileCode
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.profileCode
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.profileCode_prefix
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.profileCode_complete
+#print axioms ThreeUniformDiaries.DenseMatrix.Appendix.RootedDiagrams.profile_diagram_eq
